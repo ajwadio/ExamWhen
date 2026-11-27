@@ -1,0 +1,84 @@
+ExamWhen? Anna University coverage — 22 November 2026 (IST)
+
+Scope
+Affiliated non-autonomous colleges, full-time B.E./B.Tech. November/December
+2026. Some papers from the named cycle run into January 2027. University
+departments, autonomous colleges, part-time, training-integrated and PG
+timetables are outside this import.
+
+Verified publication
+765 routes, including 32 verified regular theory timetables and 733 registered-paper
+lists. Registered-paper lists show official listings by regulation, branch and
+semester. All papers appear initially. Students can remove papers outside
+their hall ticket and restore them with Undo. The countdown uses visible rows.
+The same course may appear on multiple appropriate branch routes. There are
+7,074 rendered paper rows across all these routes, including shared subjects
+and overlap between regular and registered views.
+
+R2025  S1: 54 registered lists + 8 regular; S2: 53 registered;
+       S3: 50 registered + 8 regular. Regular options cover CSE, IT, ECE, EEE,
+       Mechanical, Civil, CSE (AI & ML), and AI & Data Science.
+R2021  S1–S8 registered lists: 52 / 52 / 53 / 51 / 50 / 43 / 44 / 1.
+       S5 and S7 each have eight verified regular fixed-theory timetables.
+R2017  S1–S8 registered lists: 13 / 15 / 19 / 38 / 36 / 36 / 40 / 33.
+Availability is branch-specific. These counts do not imply that Regulation
+2021 or 2017 supports a current regular cohort in every semester.
+The July–November 2026 academic schedule and each regulation's admission
+window determine the standard cohort mapping. Revised R2021 curricula allow
+some S7 theory to move to S8 for an internship-first plan. The new R2021
+regular routes therefore list fixed theory papers and point to available
+hall-ticket paper lists for other registrations.
+
+Official sources checked
+https://aucoe.annauniv.edu/timetable.php
+https://aucoe.annauniv.edu/
+https://aucoe.annauniv.edu/ND2026/UG/aucr2025_rev.pdf (58 pages)
+https://aucoe.annauniv.edu/ND2026/UG/aucr2021.pdf (158 pages)
+https://aucoe.annauniv.edu/ND2026/UG/aucr2017.pdf (57 pages)
+https://aucoe.annauniv.edu/PDF_ADDITION_ND26/ADDITIONUGND26.pdf (1 page)
+https://cac.annauniv.edu/aidetails/revision_ai_ug_cands_2025ft.html
+https://cac.annauniv.edu/aidetails/ai_ug_cands_2021ft.html
+https://acoe.annauniv.edu/Home/examination (separate university-department scope)
+
+R2025 prints Revised 27 October 2026. R2021 and R2017 visible issue dates
+were not established. PDF metadata and discovery dates are not issue dates.
+The canonical coe.annauniv.edu robots policy disallows automated crawling.
+The public aucoe.annauniv.edu HTML pages and PDF URLs were reachable locally.
+No RSS was needed. GitHub runner access remains to be verified.
+
+Amendments and unresolved data
+Applied the official addition for R2017 Agriculture Engineering S3,
+MF8491 Thermodynamics, 7 December 2026, FN. The addition does not specify
+clock times. That row displays a date-only countdown. Base PDF timing notes
+establish 10:00–13:00 FN and 14:00–17:00 AN for their applicable paper rows.
+The older April/May official correction PDF was parsed to validate the
+old/new session format. Its three rows cannot alter the November/December cycle.
+Two R2021 Mechanical Engineering S5/S6 registered-paper lists were held because
+their source rows for CME333 contain a truncated title. The verified S5 core
+theory route is available. Rendering all chosen
+electives as required papers was avoided. Official elective registration
+eligibility is not inferred from a combined timetable.
+
+Checks
+Official layouts parsed deterministically with pypdf. Record-level evidence
+keeps the exact document URL, SHA-256, page, row location, raw course code
+and title. R2025 regular lists were cross-checked against official approved
+curriculum theory codes and the non-autonomous affiliated scope.
+Live monitor checked four official notices with no source or extraction
+failures and no AI request. Mocked pipeline tests exercise changed hashes,
+unchanged documents, robots blocks, official additions and SDK fallback.
+Node validates all 765 routes and selected reference papers. Browser checks
+cover desktop/mobile, official PDFs, regular and registered choices,
+reload, theme, preparation rows, an FN-only addition, and legacy KTU/VTU routes.
+PR and production deployment are pending the intended GitHub destination.
+
+Files changed
+Frontend: landing.jsx, landing.css, main.jsx, src.jsx, style.css,
+timetable-data.mjs, vite.config.js, package.json and package-lock.json.
+Generation and tests: scripts/prerender.mjs, anna.test.mjs, and new
+scripts/anna_adapter.py, anna_backfill.py, anna-seed.json,
+anna-requirements.txt and test_anna_monitor.py.
+Data: public/data/anna-university/index.json and 765 timetable JSON files.
+R2021 fixed theory backfill: scripts/anna_regular_2021.py.
+Monitoring: scripts/vtu_monitor.py, .github/workflows/timetable-monitor.yml.
+Setup and audit: README.txt, .gitignore, this report.

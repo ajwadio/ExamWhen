@@ -1,0 +1,146 @@
+body{font-family:var(--font-family-body,system-ui);background:var(--color-background-body,Canvas);color:var(--color-text-primary,CanvasText)}
+.topbar{border-bottom:thin solid var(--color-border)}
+.nav,.page{max-width:72rem;margin-inline:auto}
+.nav{padding:var(--spacing-4) var(--spacing-6)}
+.page{padding:var(--spacing-10) var(--spacing-6) var(--spacing-6)}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase}
+.page-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.15}
+.timetable-logo{font-size:1.35rem!important;font-weight:600!important;letter-spacing:-.04em;padding-inline:0!important}
+.timetable-logo em{color:var(--color-text-accent);font-style:normal;display:inline-block;transform:rotate(8deg)}
+.publication,.choice-note{font-size:.8125rem;color:var(--color-text-secondary)}
+.publication a{color:inherit;text-underline-offset:.15em}
+.back-to-branches{padding-inline:0!important}
+.hero{padding:var(--spacing-8);border:thin solid var(--color-border);border-block-start:.2rem solid var(--timetable-accent);border-radius:var(--radius-container);background:var(--color-background-surface)}
+.hero h2{letter-spacing:-.025em}
+.timer{flex-shrink:0}
+.unit{position:relative;min-width:4rem}
+.unit [data-type="display-3"]{font-size:2.8rem;letter-spacing:-.045em}
+.unit [data-type="supporting"]{font-size:.75rem}
+.timer .unit:not(:last-child)::after{content:':';position:absolute;inset-inline-end:calc(-1 * var(--spacing-2));inset-block-start:0;font-size:2.8rem;line-height:1.2;color:var(--color-text-secondary);transform:translateX(50%)}
+.footer{border-top:thin solid var(--color-border);padding-top:var(--spacing-5)}
+.footer>*{font-size:.75rem}
+.print-title{display:none}
+.sr-only{position:absolute;inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.gap-toggle{min-height:2.75rem}
+.gap-chevron{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform 220ms ease}
+.gap-chevron[data-expanded="true"]{transform:rotate(180deg)}
+.removed-papers{color:var(--color-text-secondary);font-size:.875rem}
+.removed-papers summary{cursor:pointer;width:fit-content;padding-block:var(--spacing-2)}
+.removed-papers ul{margin:var(--spacing-2) 0;padding-inline-start:var(--spacing-5)}
+.removed-papers li{margin-block:var(--spacing-1)}
+.schedule{container-type:inline-size;min-width:0;overflow-x:auto;border-top:thin solid var(--timetable-accent)}
+.schedule:empty{display:none}
+.schedule-table{width:100%;min-width:36rem;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:start}
+.schedule-table :is(th,td){padding:var(--spacing-4) var(--spacing-4);border-bottom:thin solid var(--color-border);text-align:start;vertical-align:middle;font-weight:400;overflow-wrap:anywhere}
+.schedule-table thead th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary)}
+.column-head th:first-child{width:17%}
+.column-head th:nth-child(3){width:17%}
+.column-head th:nth-child(4){width:14%}
+.column-head th.action-cell{width:3.75rem}
+.schedule-table .remaining{text-align:end;white-space:normal}
+.schedule-table .action-cell{text-align:end;padding-inline:var(--spacing-1)}
+.schedule-table .exam-row>*,.schedule-table .window-row>*{background:var(--color-background-surface)}
+.schedule-table .window-row>*{border-bottom-style:dashed}
+.schedule-table .leave-row:not(.today) .subject-cell{color:var(--color-text-secondary)}
+.schedule-table .today>*{background:var(--color-accent-muted)}
+.schedule-table .today>:first-child{box-shadow:inset .18rem 0 var(--timetable-accent)}
+.schedule-table .leave-row>*{border:0;padding-block:0;box-shadow:inset 0 -1px var(--color-border)}
+.schedule-table .leave-row.today>:first-child{
+  box-shadow:inset .18rem 0 var(--timetable-accent),inset 0 -1px var(--color-border)
+}
+/* Expanding the cell contents reflows the whole table on the same curve. */
+.leave-reveal{display:grid!important;grid-template-rows:0fr}
+.leave-clip{min-block-size:0;overflow:hidden}
+.leave-clip>*{padding-block:var(--spacing-1)}
+.leave-row{opacity:0}
+[data-preparation-expanded="true"] .leave-reveal{grid-template-rows:1fr}
+[data-preparation-expanded="true"] .leave-row{opacity:1}
+@media screen and (prefers-reduced-motion:no-preference){
+  .leave-reveal{transition:grid-template-rows 320ms cubic-bezier(.25,.1,.25,1)}
+  .leave-row{transition:opacity 240ms ease}
+}
+.today-label{font-size:.75rem;color:var(--color-text-accent)}
+.exam-marker{font-size:.65rem;color:var(--color-text-accent)}
+.leave-marker{color:var(--color-border-emphasized)}
+.date-cell time{font-size:.875rem;font-weight:600}
+.time-cell time{font-variant-numeric:tabular-nums}
+.pending-time{display:block}
+.mobile-field{display:none}
+.elective{max-width:22rem}
+.paper-remove{min-inline-size:2.75rem;min-block-size:2.75rem}
+
+@media(max-width:60rem){.hero{flex-direction:column;align-items:flex-start}.timer{width:100%;justify-content:space-between}}
+@media screen and (max-width:42rem),screen and (pointer:coarse) and (max-width:60rem){
+  .timetable-logo,.back-to-branches,.schedule-toolbar button,.removed-papers summary,.removed-papers button,
+  .publication a,.nav .astryx-selector,.elective .astryx-selector,.astryx-selector [role="combobox"],
+  .astryx-selector-option-row,.astryx-toast button{min-block-size:2.75rem}
+  .nav .astryx-selector,.elective .astryx-selector{padding-block:0}
+  .publication a{display:inline-flex;align-items:center}
+  .removed-papers summary{box-sizing:border-box;align-content:center}
+  .removed-papers li button{max-inline-size:100%;block-size:auto;white-space:normal;text-align:start}
+}
+@media screen and (max-width:42rem){
+  .page{width:100%;min-width:0;padding:var(--spacing-5) var(--spacing-4);gap:var(--spacing-6)}
+  .nav{padding:var(--spacing-2) var(--spacing-4);flex-wrap:wrap}
+  .page-title{font-size:clamp(1.6rem,7vw,2.2rem)}
+  .hero{width:100%;min-width:0;padding:var(--spacing-4);gap:var(--spacing-4);overflow-wrap:anywhere}
+  .timer{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-2)}
+  .unit{min-width:0;gap:var(--spacing-1)}
+  .unit [data-type="display-3"]{font-size:clamp(1.6rem,8vw,2.2rem)}
+  .unit [data-type="supporting"]{font-size:.75rem}
+  .timer .unit:not(:last-child)::after{inset-inline-end:calc(-1 * var(--spacing-1));font-size:clamp(1.6rem,8vw,2.2rem)}
+  .footer{justify-content:center!important;text-align:center}
+}
+@container (width < 40rem){
+  .schedule-table,.schedule-table tbody{display:block;min-width:0}
+  .schedule-table thead{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .schedule-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-2);padding:var(--spacing-3);border-bottom:thin solid var(--color-border)}
+  .schedule--removable tbody .exam-row{grid-template-columns:minmax(0,1fr) 2.75rem}
+  .schedule-table tbody :is(th,td){padding:0;border:0;background:transparent;min-width:0}
+  .schedule-table .date-cell,.schedule-table .subject-cell{grid-column:1}
+  .date-and-day{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--spacing-2)}
+  .schedule-table .time-cell,.schedule-table .remaining{grid-column:1/-1;text-align:start}
+  .window-row :is(.date-cell,.subject-cell)>[data-type="supporting"]{display:block}
+  .time-cell time{white-space:nowrap}
+  .schedule-table .action-cell{grid-column:2;grid-row:1/span 2;align-self:start}
+  .schedule-table .action-cell:empty{display:none}
+  .schedule-table .exam-row,.schedule-table .window-row{background:var(--color-background-surface)}
+  .schedule-table .today{background:var(--color-accent-muted);box-shadow:inset .18rem 0 var(--timetable-accent)}
+  .schedule-table .today>:first-child{box-shadow:none}
+  .schedule-table tbody .leave-row{
+    grid-template-columns:auto minmax(0,1fr);align-items:center;padding-block:0;border:0;
+    box-shadow:inset 0 -1px var(--color-border)
+  }
+  .schedule-table tbody .leave-row.today{
+    box-shadow:inset .18rem 0 var(--timetable-accent),inset 0 -1px var(--color-border)
+  }
+  .schedule-table .leave-row>*,.schedule-table .leave-row.today>:first-child{box-shadow:none}
+  .leave-clip>*{padding-block:var(--spacing-2)}
+  .schedule-table .leave-row .subject-cell{grid-column:2}
+  .leave-description{flex-wrap:wrap}
+  .schedule-table .leave-row :is(.time-cell,.remaining,.action-cell){display:none}
+  .mobile-field{display:inline;margin-inline-end:var(--spacing-2)}
+}
+@media(prefers-reduced-motion:reduce){.gap-chevron{transition:none}}
+@media(forced-colors:active){
+  .today{outline:thin solid Highlight;outline-offset:-1px}
+  .exam-marker,.today-label,.publication a{forced-color-adjust:auto}
+}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body,#root{margin:0!important;padding:0!important;background:white!important;color:black!important}
+  .topbar,.screen-intro,.hero,.schedule-toolbar,.footer,.today-label,.remaining,.elective,.action-cell,.mobile-field,.removed-papers,.astryx-toast,.leave-row,.schedule-choices,.choice-note{display:none!important}
+  .print-title{display:block!important;font-size:24pt!important;line-height:1.15!important;font-weight:700!important;color:black!important;margin-bottom:4mm!important}
+  .page{width:100%!important;max-width:none!important;padding:0!important;gap:0!important}
+  .page>section{gap:0!important}
+  #schedule-heading{display:none}
+  .schedule{container-type:normal;overflow:visible}
+  .schedule-table{display:table!important;min-width:0!important;font-size:8pt;line-height:1.2}
+  .schedule-table thead{position:static!important;display:table-header-group!important;inline-size:auto!important;block-size:auto!important;overflow:visible!important;clip-path:none!important}
+  .schedule-table tbody{display:table-row-group!important}
+  .schedule-table tr{display:table-row!important;break-inside:avoid;box-shadow:none!important;background:white!important}
+  .schedule-table :is(td,th){padding:2mm!important;border-bottom:thin solid #ddd!important;background:white!important;color:black!important;box-shadow:none!important}
+  .schedule-table :is(td,th) *{font-size:8pt!important;line-height:1.2!important;color:black!important}
+  .schedule-table .column-head th:first-child{width:28mm}
+  .schedule-table .column-head th:nth-child(3){width:32mm}
+}

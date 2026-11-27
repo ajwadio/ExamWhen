@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2024",
+  "semester": 5,
+  "branch": {
+    "id": "it",
+    "label": "IT",
+    "name": "Information Technology"
+  },
+  "cycle": {
+    "label": "November 2026",
+    "year": 2026,
+    "examTypes": [
+      "regular"
+    ]
+  },
+  "source": {
+    "file": "B.TechS5(R)ExamNovemberAPPROVED.pdf",
+    "noticeNumber": "KTU/EX-II#1/1833/2025",
+    "publishedOn": "2026-11-07",
+    "documentDate": "2026-11-07",
+    "revisedOn": null,
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date at top of notification; notification says timetable is published herewith"
+    },
+    "dateExtraction": "visual reading of printed notice, not PDF filesystem metadata",
+    "officialPdfStatus": "public-url-unverified",
+    "archivedPdf": "/sources/ktu/2024-s5-november-2026.pdf",
+    "sha256": "225b8a71ca0853d5b24128549e824d8e5dee280b2ceddb46eeabffb536bc9d80",
+    "latestRevisionStatus": "no-conflict-in-16-november-calendar",
+    "history": [
+      {
+        "kind": "calendar-cross-check",
+        "documentDate": "2026-11-16",
+        "appliesTo": "B.Tech 2024 Scheme",
+        "findings": "Existing regular timetable slots and S3 supplementary slots match the revised calendar. Additional calendar slots are outside these detailed theory sheets."
+      }
+    ]
+  },
+  "applicabilitySources": [
+    {
+      "url": "https://ee.cet.ac.in/program/btech/KTUEO_2024/curriculum2024.pdf",
+      "purpose": "Group A/B/C membership and shared-paper applicability",
+      "pages": [
+        2,
+        8
+      ]
+    }
+  ],
+  "verification": {
+    "status": "verified-listed-papers",
+    "method": "visually checked against all relevant pages of supplied scanned PDF",
+    "lastVerifiedAt": "2026-11-20T18:57:12.619798+00:00",
+    "updatedAt": "2026-11-21T17:20:34.768Z",
+    "notes": []
+  },
+  "exams": [
+    {
+      "id": "PCITT501",
+      "code": "PCITT501",
+      "name": "MACHINE LEARNING",
+      "slot": "A",
+      "date": "2026-11-23",
+      "startTime": "13:30",
+      "endTime": "16:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "PCITT502",
+      "code": "PCITT502",
+      "name": "ALGORITHM ANALYSIS AND DESIGN",
+      "slot": "B",
+      "date": "2026-11-27",
+      "startTime": "14:00",
+      "endTime": "16:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "PCITT503",
+      "code": "PCITT503",
+      "name": "SOFTWARE ENGINEERING",
+      "slot": "C",
+      "date": "2026-12-01",
+      "startTime": "13:30",
+      "endTime": "16:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "PBITT504",
+      "code": "PBITT504",
+      "name": "WEB APPLICATION DEVELOPMENT",
+      "slot": "D",
+      "date": "2026-12-03",
+      "startTime": "13:30",
+      "endTime": "16:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        5
+      ],
+      "verification": "verified-against-scan"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "elective-e",
+      "label": "Programme elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "PEITT521",
+          "code": "PEITT521",
+          "name": "SOFT COMPUTING",
+          "slot": "E",
+          "date": "2026-12-07",
+          "startTime": "13:30",
+          "endTime": "16:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            8
+          ],
+          "verification": "verified-against-scan"
+        },
+        {
+          "id": "PEITT522",
+          "code": "PEITT522",
+          "name": "INTERNETWORKING USING TCP/IP",
+          "slot": "E",
+          "date": "2026-12-07",
+          "startTime": "13:30",
+          "endTime": "16:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            8
+          ],
+          "verification": "verified-against-scan"
+        },
+        {
+          "id": "PEITT523",
+          "code": "PEITT523",
+          "name": "CLOUD COMPUTING",
+          "slot": "E",
+          "date": "2026-12-07",
+          "startTime": "13:30",
+          "endTime": "16:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            8
+          ],
+          "verification": "verified-against-scan"
+        },
+        {
+          "id": "PEITT524",
+          "code": "PEITT524",
+          "name": "DATA MINING AND WAREHOUSING",
+          "slot": "E",
+          "date": "2026-12-07",
+          "startTime": "13:30",
+          "endTime": "16:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            8
+          ],
+          "verification": "verified-against-scan"
+        },
+        {
+          "id": "PEITT525",
+          "code": "PEITT525",
+          "name": "FORMAL LANGUAGES AND AUTOMATA THEORY",
+          "slot": "E",
+          "date": "2026-12-07",
+          "startTime": "13:30",
+          "endTime": "16:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            8
+          ],
+          "verification": "verified-against-scan"
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "additionalNotices": [
+    {
+      "id": "swayam-july-2026",
+      "title": "SWAYAM examination",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-12",
+      "startTime": null,
+      "durationMinutes": 180,
+      "status": "exact-date-unannounced",
+      "source": {
+        "type": "user-provided-announcement-image",
+        "file": "codex-clipboard-a2fafa83-0b53-4409-b0fb-959a8479acf8.png",
+        "documentDate": "2026-10-09"
+      },
+      "note": "Existing personal S5 IT notice; not part of the KTU PDFs and not assigned to other branches."
+    }
+  ],
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  }
+}

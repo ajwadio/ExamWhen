@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 7,
+  "branch": {
+    "id": "ise",
+    "label": "ISE",
+    "name": "Information Science and Engineering",
+    "programmeCode": "IS"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ],
+    "curriculumTrack": "A"
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/11/41960/",
+    "sha256": "9fb500be42b3819a983f72f7b52402c52ad32d6e0aa62476c7d8a9b1bfecc224",
+    "classification": "revised",
+    "revisedOn": "2026-11-04",
+    "documentDate": "2026-11-04",
+    "announcementPublishedAt": "2026-11-05T09:06:45Z",
+    "supersedes": "https://vtu.ac.in/2026/10/41852/",
+    "publishedOn": "2026-10-22",
+    "sourcePages": [
+      1
+    ]
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-11-21",
+    "method": "Revision table visually reviewed; programme PDF text matched by paper code."
+  },
+  "exams": [
+    {
+      "id": "BIS701",
+      "code": "BIS701",
+      "name": "Big Data Analytics",
+      "slot": "701",
+      "date": "2026-12-11",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+        "page": 10
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCS702",
+      "code": "BCS702",
+      "name": "Parallel Computing",
+      "slot": "702",
+      "date": "2026-12-14",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+        "page": 10
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BIS703",
+      "code": "BIS703",
+      "name": "Information & Network Security",
+      "slot": "703",
+      "date": "2026-12-16",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+        "page": 10
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BAD714D",
+          "code": "BAD714D",
+          "name": "Social Network Analysis",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+            "page": 10
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCS714A",
+          "code": "BCS714A",
+          "name": "Deep Learning",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+            "page": 10
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BIS714B",
+          "code": "BIS714B",
+          "name": "Software Quality Assurance",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+            "page": 10
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BIS714C",
+          "code": "BIS714C",
+          "name": "Embedded Systems",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38issch.pdf",
+            "page": 10
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme A theory papers. The 21 December open elective requires your registered course code. Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2026-12-21",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "pattern": "B**755*",
+      "slot": "755",
+      "sourcePages": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/vtu/2022/s7/cse/2026-dec-2027-jan-regular",
+    "branch": "cse",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/ece/2026-dec-2027-jan-regular",
+    "branch": "ece",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/ise/2026-dec-2027-jan-regular",
+    "branch": "ise",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/aiml/2026-dec-2027-jan-regular",
+    "branch": "aiml",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/eee/2026-dec-2027-jan-regular",
+    "branch": "eee",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/cv/2026-dec-2027-jan-regular",
+    "branch": "cv",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/me/2026-dec-2027-jan-regular",
+    "branch": "me",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/cse-ds/2026-dec-2027-jan-regular",
+    "branch": "cse-ds",
+    "semester": 7,
+    "label": "2022 \u00b7 Dec 2026 / Jan 2027 \u00b7 Scheme A"
+  }
+]

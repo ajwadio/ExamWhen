@@ -1,0 +1,52 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {applicableSchedules} from './selection.mjs';
+import {parseRoute, resolveExams, usesRegisteredPapers, validateTimetable} from './timetable-data.mjs';
+import {isPublishedVtu, vtuPickerContext} from './vtu-picker.mjs';
+import cycleSettings from './public/data/vtu/cycles.json' with {type:'json'};
+const entries = JSON.parse(fs.readFileSync('public/data/vtu/index.json'));
+assert.equal(entries.length,8);
+for (const entry of entries) {
+  const data = JSON.parse(fs.readFileSync('public/data'+entry.path+'.json'));
+  validateTimetable(data,parseRoute(entry.path));
+  assert.equal(isPublishedVtu(data),true);
+  assert.equal(data.source.url,'https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf');
+  const rows = resolveExams(data);
+  assert.deepEqual(rows.map(row=>row.date),['2026-12-11','2026-12-14','2026-12-16','2026-12-18','2026-12-21']);
+  assert.ok(rows.every(row=>row.startTime==='14:00'&&row.endTime==='17:00'));
+  assert.equal(rows[3].needsChoice,true);
+  assert.equal(rows[4].isUnresolved,true);
+  const option=data.choiceGroups[0].options[0].code;
+  assert.equal(resolveExams(data,{pec:option})[3].code,option);
+  assert.throws(()=>validateTimetable(data,parseRoute(entry.path.replace('2026-dec','2027-dec'))));
+}
+
+const [cycle] = cycleSettings.cycles;
+const regularOnly = {...cycleSettings,cycles:[{...cycle,modes:{regular:[7]}}]};
+const regular = vtuPickerContext(regularOnly,{});
+assert.equal(regular.mode,'regular');
+assert.deepEqual(regular.displaySemesters,[1,3,5,7]);
+assert.deepEqual(regular.semesters,[7]);
+assert.deepEqual(regular.examTypes[1],{value:'arrear',label:'Backlogs',disabled:true,description:'Timetable pending'});
+assert.equal(vtuPickerContext(regularOnly,{mode:'arrear'}).mode,'regular');
+
+const approved = JSON.parse(fs.readFileSync('public/data'+entries[0].path+'.json'));
+const mock = {...approved,semester:4,selectionMode:'arrear',cycle:{...approved.cycle,id:cycle.id+'-arrear',examTypes:['arrear']},
+  publication:{status:'approved',classification:'final'},source:{...approved.source,classification:'final',examCategory:'arrear'}};
+assert.ok(isPublishedVtu(mock) && usesRegisteredPapers(mock));
+assert.equal(isPublishedVtu({...mock,publication:undefined}),false);
+assert.equal(isPublishedVtu({...mock,source:{...mock.source,classification:'draft'}}),false);
+assert.equal(isPublishedVtu({...mock,publication:{status:'approved',classification:'draft'}}),false);
+assert.equal(isPublishedVtu({...mock,source:{...mock.source,examCategory:'on-demand'}}),false);
+assert.equal(isPublishedVtu({...mock,selectionMode:undefined,cycle:{...mock.cycle,examTypes:['regular','arrear']}}),false);
+assert.equal(isPublishedVtu({...mock,verification:{status:'requires-source-review'}}),false);
+const withBacklogs = {...regularOnly,cycles:[{...cycle,modes:{regular:[7],arrear:[4]}}]};
+assert.equal(vtuPickerContext(withBacklogs,{}).mode,'regular');
+const backlog = vtuPickerContext(withBacklogs,{mode:'arrear'});
+assert.equal(backlog.examTypes[1].disabled,false);
+assert.deepEqual(backlog.displaySemesters,[4]);
+assert.deepEqual(applicableSchedules([{cycle:cycle.id,mode:'regular'},{cycle:cycle.id,mode:'arrear',curriculum:'2022'},
+  {cycle:cycle.id,mode:'arrear',curriculum:'2025'},{cycle:'prior',mode:'arrear'}],backlog).map(entry=>entry.curriculum), ['2022','2025']);
+const evenCycle = {id:'2027-jun-2027-jul',regularSemesters:[2,4,6,8],modes:{regular:[6]}};
+assert.deepEqual(vtuPickerContext({...withBacklogs,cycles:[...withBacklogs.cycles,evenCycle]},{cycle:evenCycle.id}).displaySemesters,[2,4,6,8]);
+console.log('Verified revised VTU datasets, elective and scheme selection, approved backlog gating, and cycle-scoped semesters.');

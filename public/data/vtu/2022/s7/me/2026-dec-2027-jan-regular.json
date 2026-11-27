@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 7,
+  "branch": {
+    "id": "me",
+    "label": "ME",
+    "name": "Mechanical Engineering",
+    "programmeCode": "ME"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ],
+    "curriculumTrack": "A"
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/11/41960/",
+    "sha256": "9fb500be42b3819a983f72f7b52402c52ad32d6e0aa62476c7d8a9b1bfecc224",
+    "classification": "revised",
+    "revisedOn": "2026-11-04",
+    "documentDate": "2026-11-04",
+    "announcementPublishedAt": "2026-11-05T09:06:45Z",
+    "supersedes": "https://vtu.ac.in/2026/10/41852/",
+    "publishedOn": "2026-10-22",
+    "sourcePages": [
+      1
+    ]
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-11-21",
+    "method": "Revision table visually reviewed; programme PDF text matched by paper code."
+  },
+  "exams": [
+    {
+      "id": "BME701",
+      "code": "BME701",
+      "name": "Finite Element Methods",
+      "slot": "701",
+      "date": "2026-12-11",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BME702",
+      "code": "BME702",
+      "name": "Hydraulics and Pneumatics",
+      "slot": "702",
+      "date": "2026-12-14",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BME703",
+      "code": "BME703",
+      "name": "Control Engineering",
+      "slot": "703",
+      "date": "2026-12-16",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+        "page": 5
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BME714A",
+          "code": "BME714A",
+          "name": "Additive manufacturing",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BME714B",
+          "code": "BME714B",
+          "name": "Product Design and Management",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BME714C",
+          "code": "BME714C",
+          "name": "IC Engines",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BME714D",
+          "code": "BME714D",
+          "name": "Cryogenics",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58mecsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BME714E",
+          "code": "BME714E",
+          "name": "Operations Research",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/wp-content/uploads/2026/06/1466-Operations-Research-BME714E-P-Elective.pdf",
+            "page": 1
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme A theory papers. The 21 December open elective requires your registered course code. Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2026-12-21",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "pattern": "B**755*",
+      "slot": "755",
+      "sourcePages": [
+        1
+      ]
+    }
+  ]
+}

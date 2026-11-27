@@ -1,0 +1,34 @@
+:root{color-scheme:light dark}
+:root[data-examwhen-scheme="light"]{color-scheme:light}
+:root[data-examwhen-scheme="dark"]{color-scheme:dark}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:Canvas;color:CanvasText}
+.published,.enhancement-status{box-sizing:border-box;max-width:72rem;margin-inline:auto;padding:1.25rem clamp(.75rem,4vw,2rem);font:1rem/1.55 system-ui,sans-serif}
+.published h1,.published h2,.published h3{line-height:1.2;overflow-wrap:anywhere}
+.published a{color:LinkText;text-underline-offset:.15em}
+.published .published-table{overflow:auto}
+.published table{border-collapse:collapse;text-align:start;width:100%}
+.published :is(td,th){padding:.45rem;text-align:start;border-bottom:thin solid GrayText;overflow-wrap:anywhere}
+.published .published-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+.published[data-page="info"]{max-width:42rem;margin-block-start:clamp(1rem,9vh,5rem)}
+.published[data-page="info"] form,.published[data-page="info"] form label{display:grid;gap:.5rem}
+.published[data-page="info"] form{gap:1rem;margin-block-start:1.5rem}
+.published[data-page="info"] form :is(input,textarea,button){font:inherit;padding:.55em;color:CanvasText;background:Canvas;border:thin solid GrayText;border-radius:.35em}
+.published[data-page="info"] form button{justify-self:start;cursor:pointer}
+.enhancement-status{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.enhancement-status p{margin:0}
+@media screen and (max-width:42rem){
+  .published nav a,.published .published-links a,.published[data-page="directory"] li a{
+    display:inline-block;box-sizing:border-box;min-block-size:2.75rem;padding-block:.6rem;overflow-wrap:anywhere
+  }
+  .published .published-links{row-gap:0}
+  .published[data-page="directory"] summary{box-sizing:border-box;min-block-size:2.75rem;padding-block:.6rem}
+  .published[data-page="directory"] ul{margin-block:0 .75rem;padding-inline-start:1.25rem}
+  .published .published-table time{white-space:nowrap}
+  .published :is(td,th){padding-inline:.3rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:120ms}
+}
+@media print{.enhancement-status,.published nav,.published .published-note{display:none!important}.published{padding:0;color:black}.published tr{break-inside:avoid}}

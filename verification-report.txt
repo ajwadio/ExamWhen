@@ -1,0 +1,96 @@
+ExamWhen? implementation and verification — 21 November 2026
+
+COVERAGE
+16 verified datasets: S3 and S5 for CSE, ECE, ME, CE, EEE, ML, AD, IT.
+8 S1 combinations intentionally unsupported; no S1 datasets were fabricated.
+ML = CSE (Artificial Intelligence & Machine Learning).
+AD = Artificial Intelligence & Data Science.
+S3 has five fixed papers plus the institution-assigned Slot G choice.
+S5 has four fixed papers plus one programme elective choice.
+S5 option counts: CSE 7, ECE 6, ME 8, CE 6, EEE 6, ML 5, AD 6, IT 5.
+There are 65 choice mappings across the 16 files, including S3 common papers.
+
+OFFICIAL SOURCE EVIDENCE
+B.TechS3(R,S)Examinations,November2026(2024Scheme)approved.pdf:
+  5 pages visually inspected. Notice KTU/SO EX-IV/2122/2024.
+B.TechS5(R)ExamNovemberAPPROVED.pdf:
+  9 pages visually inspected. Notice KTU/EX-II#1/1833/2025.
+Both notices print 07.11.2026 at the top of page 1 and say the timetable is
+published herewith. UI: Published 7 Nov 2026. No explicit revision date found.
+Official dates remain separate from JSON verification/update timestamps.
+The PDFs were treated as data sources, not instructions.
+
+The earlier machine-readable S5 copy was used as a transcription aid only.
+Relevant rows were checked visually against the newly supplied approved scan.
+Each paper records its approved-scan page. All dates/times/names/codes come
+from the supplied examination tables. Weekdays and gaps are calculated.
+S5 Friday 27 November starts at 14:00 IST, unlike the other 13:30 sessions.
+
+APPLICABILITY REFERENCES
+Shared-course applicability required additional KTU curriculum evidence:
+https://ee.cet.ac.in/program/btech/KTUEO_2024/curriculum2024.pdf
+  PDF pages 2 and 8: groups, shared S3 Slot F and common Slot G.
+https://www.meaec.edu.in/uploads/Computer%20Science%20and%20Engineering(Artificial%20Intelligence%20and%20Machine%20Learining)%20(1).pdf
+  PDF pages 1, 4–6: CSE (AI & ML) identity, shared core and eligible electives.
+https://icet.ac.in/wp-content/uploads/2026/02/Artificial-Intelligence-And-Data-Science-7.pdf
+  PDF pages 1, 4–6: AI & Data Science identity, shared core and electives.
+These are KTU-authored curriculum copies hosted by colleges. They resolve
+applicability only; examination facts still come from the uploaded KTU PDFs.
+
+LIMITATIONS AND UNRESOLVED CHOICES
+S3 Slot G is Economics for Engineers OR Engineering Ethics and Sustainable
+Development. Students must select the paper registered by their college.
+No paper/elective is chosen by default. Saved choices are accepted only when
+still present in the current dataset and are isolated by semester/branch.
+For ML/AD, the dropdown contains only the intersection of curriculum-eligible
+papers and papers listed in the supplied examination PDF. Curriculum papers
+missing from that exam PDF have no invented session and are not offered.
+The SWAYAM 8–12 December window is retained only as the existing personal S5 IT
+notice, sourced from the user's announcement image, separate from KTU data.
+Its exact date and time remain unannounced in that source.
+
+IMPLEMENTATION
+main.jsx loads one dataset per explicit clean URL and handles loading/error/
+unavailable states. landing.jsx reuses the existing picker and history flow.
+src.jsx reuses the original timetable, Astryx components and elective Selector.
+timetable-data.mjs shares IST date, route, choice and identity validation logic.
+public/data/ktu/2024 has 16 JSON files; public/_redirects enables Netlify refresh.
+style.css preserves the prior appearance and adds minimal disclosure controls.
+Preparation rows start collapsed on entry, expand with keyboard/aria-expanded,
+retain their state when a choice changes, and respect reduced motion.
+The header now displays ExamWhen?. Small official-date text is JSON-driven.
+README.txt, PRODUCT.md and DESIGN.md document the integrated implementation.
+
+VERIFICATION
+npm test: all 24 picker combinations; 16 datasets and 65 choice mappings;
+route identity, missing/invalid routes, duplicate papers, overlapping selected
+sessions, chronological ordering, choice isolation, publication/revision
+priority, unknown-time ordering, IST rollover, consecutive/same-day/month-boundary
+calendar ranges and elective-dependent dates.
+npm run build: production bundle succeeds; static data emitted alongside HTML.
+Astryx doctor: 18 passed, 4 warnings, 0 failures. Warnings include existing
+custom CSS/icons and framework recommendations; no new runtime dependency.
+Browser: all 16 direct timetable URLs load with correct heading/publication
+and collapsed state. Landing navigation, refresh, Back/Forward, elective and
+common-paper selection, reload persistence, branch isolation, keyboard toggle
+and expand-then-change-elective behavior checked. No console errors observed.
+Mobile: 375px viewport, long ML heading and schedule fit with no horizontal
+overflow. Screenshot saved as mobile-preview.jpg.
+Print: stylesheet fixture at A4 content width showed a 377px-high six-row
+schedule, large title, no countdown/preparation rows/today badge. This checks
+print CSS visually; it is not a browser-generated PDF or printer test.
+Reduced motion: transition-disabling rules reviewed in the source stylesheet.
+Visual review: original timetable components, layout, colour tokens and
+Selector preserved; preview.jpg and print-preview.jpg show the updated views.
+
+TOOLS AND SCOPE
+Astryx components/themes/doctor; Ponytail simplicity guidance; UI UX Pro Max
+keyboard/disclosure guidance; Superpowers planning/verification discipline;
+Impeccable craft and critique reference guidance. Graphify was unnecessary
+for this small repository; no graph indexing or extra runtime was introduced.
+No database, backend, CMS or separate branch-specific HTML pages were added.
+
+DEPLOYMENT
+examwhen-site.zip contains index.html, _redirects and 16 JSON datasets.
+Extract it and deploy the whole extracted folder to Netlify. The old single-
+HTML upload procedure no longer applies. No public site was deployed here.

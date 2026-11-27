@@ -1,0 +1,81 @@
+{
+  "notices": {
+    "41960": {
+      "id": "41960",
+      "url": "https://vtu.ac.in/2026/11/41960/",
+      "title": "CIRCULAR – Revised Time Table for VII – Semester of B.E./B.Tech. Examination Dec.2026/Jan.2027",
+      "rssPublishedAt": "2026-11-05T09:06:45+00:00",
+      "pdfs": [
+        "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf"
+      ],
+      "activeUntil": "2027-01-31",
+      "classification": "revised"
+    },
+    "41852": {
+      "id": "41852",
+      "url": "https://vtu.ac.in/2026/10/41852/",
+      "title": "CIRCULAR – Time Table for Eligible students of UG courses, Semester End Examination, Dec. 2026/Jan 2027",
+      "rssPublishedAt": "2026-10-23T06:10:54+00:00",
+      "pdfs": [
+        "https://vtu.ac.in/wp-content/uploads/2026/10/TT_UG_D26J27-1.pdf"
+      ],
+      "activeUntil": "2027-01-31",
+      "classification": "final-candidate"
+    },
+    "42072": {
+      "id": "42072",
+      "url": "https://vtu.ac.in/2026/11/42072/",
+      "title": "CIRCULAR – Draft Time Table for Eligible students of UG and PG Courses, Semester End Examination, Dec. 2026/Jan. 2027",
+      "rssPublishedAt": "2026-11-18T12:05:32+00:00",
+      "pdfs": [
+        "https://vtu.ac.in/wp-content/uploads/2026/11/DTT_UG_PG_1361_18_11_26.pdf"
+      ],
+      "activeUntil": "2027-01-31",
+      "classification": "draft"
+    }
+  },
+  "documents": {
+    "33ab83473041bedf": {
+      "noticeId": "41960",
+      "url": "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+      "sha256": "9fb500be42b3819a983f72f7b52402c52ad32d6e0aa62476c7d8a9b1bfecc224",
+      "classification": "revised",
+      "status": "reviewed-revision",
+      "documentDate": "2026-11-04",
+      "cycle": "December 2026 / January 2027",
+      "scope": [
+        "2022:s7",
+        "2021:s7"
+      ],
+      "supersedes": "41852",
+      "lastSuccessfulCheck": "2026-11-21T00:00:00+05:30"
+    },
+    "8e33c15f045b9cec": {
+      "noticeId": "41852",
+      "url": "https://vtu.ac.in/wp-content/uploads/2026/10/TT_UG_D26J27-1.pdf",
+      "sha256": "7269e0704ae5671fb767f07e7f8f8639a6de08c3933f4492abf9ce65a3457151",
+      "classification": "final-candidate",
+      "status": "superseded-s7",
+      "documentDate": "2026-10-22",
+      "cycle": "December 2026 / January 2027",
+      "scope": [
+        "2022:s7",
+        "2021:s7"
+      ],
+      "supersedes": null,
+      "lastSuccessfulCheck": "2026-11-21T00:00:00+05:30"
+    },
+    "42fb8d2b91d24614": {
+      "noticeId": "42072",
+      "url": "https://vtu.ac.in/wp-content/uploads/2026/11/DTT_UG_PG_1361_18_11_26.pdf",
+      "sha256": "18b6491dd956be657f49db7f54d7904b9e70c54a9c4207a38b7ab04c51dce6c0",
+      "classification": "draft",
+      "status": "draft-tracked",
+      "documentDate": "2026-11-18",
+      "cycle": "December 2026 / January 2027",
+      "scope": [],
+      "supersedes": null,
+      "lastSuccessfulCheck": "2026-11-21T00:00:00+05:30"
+    }
+  }
+}

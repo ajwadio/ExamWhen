@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 7,
+  "branch": {
+    "id": "ece",
+    "label": "ECE",
+    "name": "Electronics and Communication Engineering",
+    "programmeCode": "EC"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ],
+    "curriculumTrack": "A"
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/11/41960/",
+    "sha256": "9fb500be42b3819a983f72f7b52402c52ad32d6e0aa62476c7d8a9b1bfecc224",
+    "classification": "revised",
+    "revisedOn": "2026-11-04",
+    "documentDate": "2026-11-04",
+    "announcementPublishedAt": "2026-11-05T09:06:45Z",
+    "supersedes": "https://vtu.ac.in/2026/10/41852/",
+    "publishedOn": "2026-10-22",
+    "sourcePages": [
+      1
+    ]
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-11-21",
+    "method": "Revision table visually reviewed; programme PDF text matched by paper code."
+  },
+  "exams": [
+    {
+      "id": "BEC701",
+      "code": "BEC701",
+      "name": "Microwave Engineering and Antenna Theory",
+      "slot": "701",
+      "date": "2026-12-11",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BEC702",
+      "code": "BEC702",
+      "name": "Computer Networks and Protocols",
+      "slot": "702",
+      "date": "2026-12-14",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BEC703",
+      "code": "BEC703",
+      "name": "Wireless Communication Systems",
+      "slot": "703",
+      "date": "2026-12-16",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BEC714A",
+          "code": "BEC714A",
+          "name": "Application Specific Integrated Circuit",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEC714B",
+          "code": "BEC714B",
+          "name": "Cyber Security",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEC714C",
+          "code": "BEC714C",
+          "name": "Automative Electronics",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEC714D",
+          "code": "BEC714D",
+          "name": "Radar Communication",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme A theory papers. The 21 December open elective requires your registered course code. Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2026-12-21",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "pattern": "B**755*",
+      "slot": "755",
+      "sourcePages": [
+        1
+      ]
+    }
+  ]
+}

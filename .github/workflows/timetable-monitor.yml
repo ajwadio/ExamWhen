@@ -1,0 +1,117 @@
+name: Monitor university timetables
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      archive_pages:
+        description: Pages per archive (0–10)
+        type: number
+        default: 3
+concurrency:
+  group: vtu-timetable-monitor
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  monitor:
+    strategy:
+      fail-fast: false
+      matrix:
+        university: [vtu, ktu, anna]
+    env:
+      UNIVERSITY: ${{ matrix.university }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/vtu-requirements.txt
+      - if: matrix.university == 'anna'
+        run: pip install -r scripts/anna-requirements.txt
+      - name: Read durable state
+        run: |
+          mkdir -p .${UNIVERSITY}-work
+          if git ls-remote --exit-code --heads origin "${UNIVERSITY}-monitor-state"; then
+            git fetch origin "${UNIVERSITY}-monitor-state"
+            git show FETCH_HEAD:state.json > .${UNIVERSITY}-work/state.json
+          else
+            status=$?
+            if [ "$status" != 2 ]; then exit "$status"; fi
+          fi
+      - name: Check official sources and prepare candidate updates
+        id: monitor
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          ANNA_GEMINI_FALLBACK_MODEL: ${{ vars.ANNA_GEMINI_FALLBACK_MODEL }}
+          ARCHIVE_PAGES: ${{ inputs.archive_pages }}
+        run: |
+          if [ -z "$ARCHIVE_PAGES" ]; then
+            ARCHIVE_PAGES=1
+            if [ "$(date -u +%H)" = 00 ]; then ARCHIVE_PAGES=3; fi
+          fi
+          python scripts/vtu_monitor.py --university "$UNIVERSITY" --archive-pages "$ARCHIVE_PAGES"
+      - name: Open or update review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          test -d .${UNIVERSITY}-work/review || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="automation/${UNIVERSITY}-timetable-review"
+          pr=$(gh pr list --head "$branch" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch origin "$branch"
+            git switch --detach FETCH_HEAD
+            git merge --no-edit "origin/$BASE_BRANCH"
+          else
+            status=$?
+            if [ "$status" != 2 ]; then exit "$status"; fi
+            git switch --detach "origin/$BASE_BRANCH"
+          fi
+          mkdir -p review/$UNIVERSITY
+          cp .${UNIVERSITY}-work/review/*.json review/$UNIVERSITY/
+          git add review/$UNIVERSITY
+          if git diff --cached --quiet && [ -n "$pr" ]; then exit 0; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Prepare $UNIVERSITY timetable source review"
+          fi
+          git push origin "HEAD:refs/heads/$branch"
+          if [ -z "$pr" ]; then
+            gh pr create --draft --base "$BASE_BRANCH" --head "$branch" --title "Review $UNIVERSITY timetable changes" --body "Review each proposed row against its official university PDF and programme catalogue. Files under review/$UNIVERSITY include scope, source hashes, comparisons and unresolved mappings. Promote only verified datasets into public/data before requesting approval."
+          fi
+      - name: Persist monitor state
+        run: |
+          set -euo pipefail
+          test -s .${UNIVERSITY}-work/state.json || exit 1
+          state_worktree=$(mktemp -d)
+          cd "$state_worktree"
+          git init -q
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth=$(git -C "$GITHUB_WORKSPACE" config --get "http.$GITHUB_SERVER_URL/.extraheader")
+          if git -c "http.$GITHUB_SERVER_URL/.extraheader=$auth" ls-remote --exit-code --heads origin "${UNIVERSITY}-monitor-state"; then
+            git -c "http.$GITHUB_SERVER_URL/.extraheader=$auth" fetch origin "${UNIVERSITY}-monitor-state"
+            git checkout --detach FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" != 2 ]; then exit "$status"; fi
+          fi
+          cp "$GITHUB_WORKSPACE/.${UNIVERSITY}-work/state.json" state.json
+          git add state.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Record $UNIVERSITY check state"
+          git -c "http.$GITHUB_SERVER_URL/.extraheader=$auth" push origin "HEAD:refs/heads/${UNIVERSITY}-monitor-state"
+      - name: Flag incomplete monitoring
+        if: steps.monitor.outcome == 'failure'
+        run: |
+          echo "::error::$UNIVERSITY reported a source or processing problem. See the check log and rerun the workflow."
+          exit 1

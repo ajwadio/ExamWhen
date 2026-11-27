@@ -1,0 +1,242 @@
+[
+  {
+    "path": "/ktu/2019/s7/cse/november-2026-regular",
+    "branch": "cse",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/cse/november-2026-supplementary",
+    "branch": "cse",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ece/november-2026-regular",
+    "branch": "ece",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ece/november-2026-supplementary",
+    "branch": "ece",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/me/november-2026-regular",
+    "branch": "me",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/me/november-2026-supplementary",
+    "branch": "me",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ce/november-2026-regular",
+    "branch": "ce",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ce/november-2026-supplementary",
+    "branch": "ce",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/eee/november-2026-regular",
+    "branch": "eee",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/eee/november-2026-supplementary",
+    "branch": "eee",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ml/november-2026-regular",
+    "branch": "ml",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ml/november-2026-supplementary",
+    "branch": "ml",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ad/november-2026-regular",
+    "branch": "ad",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/ad/november-2026-supplementary",
+    "branch": "ad",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/it/november-2026-regular",
+    "branch": "it",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2019/s7/it/november-2026-supplementary",
+    "branch": "it",
+    "semester": 7,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/cse",
+    "branch": "cse",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/cse/november-2026-supplementary",
+    "branch": "cse",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ece",
+    "branch": "ece",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ece/november-2026-supplementary",
+    "branch": "ece",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/me",
+    "branch": "me",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/me/november-2026-supplementary",
+    "branch": "me",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ce",
+    "branch": "ce",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ce/november-2026-supplementary",
+    "branch": "ce",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/eee",
+    "branch": "eee",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/eee/november-2026-supplementary",
+    "branch": "eee",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ml",
+    "branch": "ml",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ml/november-2026-supplementary",
+    "branch": "ml",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ad",
+    "branch": "ad",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/ad/november-2026-supplementary",
+    "branch": "ad",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/it",
+    "branch": "it",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s3/it/november-2026-supplementary",
+    "branch": "it",
+    "semester": 3,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/cse",
+    "branch": "cse",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/ece",
+    "branch": "ece",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/me",
+    "branch": "me",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/ce",
+    "branch": "ce",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/eee",
+    "branch": "eee",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/ml",
+    "branch": "ml",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/ad",
+    "branch": "ad",
+    "semester": 5,
+    "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s5/it",
+    "branch": "it",
+    "semester": 5,
+    "label": "November 2026"
+  }
+]

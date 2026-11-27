@@ -1,0 +1,186 @@
+{
+  "archivedPdf": "/sources/ktu/2019-s7-november-2026.pdf",
+  "sha256": "bf18207ea4dbbc409747040e68c9a0ccc94a98e195df2e8630f8605ef2d7988d",
+  "mirrors": [
+    "https://ktuspecial.in/wp-content/uploads/2026/11/KTU-Notification-1-3.pdf",
+    "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/detailed-timetable-of-b-tech-s7-r-s-examinations-november-20-1794048779.pdf"
+  ],
+  "noticeNumber": "KTU/SOEX-IV/2122/2024",
+  "issued": "2026-11-07",
+  "checked": "2026-11-22",
+  "calendar": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+  "sessions": {
+    "A": "2026-11-23",
+    "B": "2026-11-25",
+    "C": "2026-11-27",
+    "D": "2026-12-02"
+  },
+  "start": "09:30",
+  "end": "12:30",
+  "openElectivePages": [
+    7,
+    8,
+    9
+  ],
+  "branches": {
+    "cse": {
+      "core": "CST401",
+      "electives": [
+        "CST413",
+        "CST423",
+        "CST433",
+        "CST443",
+        "CST463",
+        "CST473"
+      ],
+      "sources": [
+        "https://dnbca6q7do6n.cloudfront.net/media/SyllabusPDFS/1629672737BTech2019Curriculum_ytMnBDh.pdf"
+      ]
+    },
+    "ece": {
+      "core": "ECT401",
+      "electives": [
+        "ECT413",
+        "ECT423",
+        "ECT433",
+        "ECT443",
+        "ECT453",
+        "ECT463",
+        "ECT473"
+      ],
+      "sources": [
+        "https://dnbca6q7do6n.cloudfront.net/media/SyllabusPDFS/5_-_Electronics__Communication_-_EC_.pdf",
+        "https://cemuttathara.ac.in/pdf/Modifications%20of%20courses%20in%20B.Tech%20Curriculum%20%28%202019%20Scheme%29.pdf"
+      ]
+    },
+    "me": {
+      "core": "MET401",
+      "electives": [
+        "MET413",
+        "MET423",
+        "MET443",
+        "MET453",
+        "MET463",
+        "MET473"
+      ],
+      "sources": [
+        "https://me.cet.ac.in/downloads/14-03-2024/BTech%202019%20Curriculum-Mechanical%20Engineering.pdf"
+      ]
+    },
+    "ce": {
+      "core": "CET401",
+      "electives": [
+        "CET413",
+        "CET423",
+        "CET433",
+        "CET443",
+        "CET453",
+        "CET463",
+        "CET473"
+      ],
+      "sources": [
+        "https://tistcochin.edu.in/wp-content/uploads/2024/01/KTU-2019-SCHEME-CURRICULUM-CIVIL-ENGINEERING.pdf"
+      ]
+    },
+    "eee": {
+      "core": "EET401",
+      "electives": [
+        "EET413",
+        "EET423",
+        "EET433",
+        "EET443",
+        "EET453",
+        "EET463",
+        "EET473"
+      ],
+      "sources": [
+        "https://ajce.in/home/curriculum/EEEKTU2019.pdf"
+      ]
+    },
+    "ml": {
+      "core": "AIT401",
+      "electives": [
+        "CST423"
+      ],
+      "sources": [
+        "https://sbce.ac.in/assets/documents/accreditation/Cycle3/AIML-Course-outcomes-2019-scheme-AIML-DIGI.pdf"
+      ]
+    },
+    "ad": {
+      "core": "AIT401",
+      "electives": [
+        "CST423",
+        "CST433",
+        "ADT453",
+        "CST463",
+        "CST473"
+      ],
+      "sources": [
+        "https://vjec.ac.in/academics/syllabus",
+        "https://vjec.ac.in/crm/public/uploads/syllabus_pdf/8tj9Z1XhkjNISI7GWO135HcLCdrD6w.pdf"
+      ]
+    },
+    "it": {
+      "core": "ITT401",
+      "electives": [
+        "ITT413",
+        "ITT423",
+        "ITT433",
+        "ITT443",
+        "ITT453"
+      ],
+      "sources": [
+        "https://www.rajagiritech.ac.in/home/IT/Handouts/BTech%20IT%20APJ%20KTU%20%282019%20scheme%29.pdf"
+      ]
+    }
+  },
+  "papers": [
+    {"code": "AIT401", "name": "FOUNDATIONS OF DEEP LEARNING", "slot": "A", "page": 2},
+    {"code": "CET401", "name": "DESIGN OF STEEL STRUCTURES", "slot": "A", "page": 2},
+    {"code": "CST401", "name": "ARTIFICIAL INTELLIGENCE", "slot": "A", "page": 2},
+    {"code": "ECT401", "name": "MICROWAVES AND ANTENNAS", "slot": "A", "page": 2},
+    {"code": "EET401", "name": "ADVANCED CONTROL SYSTEMS", "slot": "A", "page": 2},
+    {"code": "ITT401", "name": "DATA ANALYTICS", "slot": "A", "page": 3},
+    {"code": "MET401", "name": "DESIGN OF MACHINE ELEMENTS", "slot": "A", "page": 3},
+    {"code": "ADT453", "name": "INFORMATION EXTRACTION AND RETRIEVAL", "slot": "B", "page": 3},
+    {"code": "CET413", "name": "PRESTRESSED CONCRETE", "slot": "B", "page": 4},
+    {"code": "CET423", "name": "GROUND IMPROVEMENT TECHNIQUES", "slot": "B", "page": 4},
+    {"code": "CET433", "name": "HIGHWAY MATERIALS AND DESIGN", "slot": "B", "page": 4},
+    {"code": "CET443", "name": "APPLIED HYDROLOGY", "slot": "B", "page": 4},
+    {"code": "CET453", "name": "CONSTRUCTION PLANNING AND MANAGEMENT", "slot": "B", "page": 4},
+    {"code": "CET463", "name": "ADVANCED ENVIRONMENTAL ENGINEERING", "slot": "B", "page": 4},
+    {"code": "CET473", "name": "OPTIMISATION TECHNIQUES IN CIVIL ENGINEERING", "slot": "B", "page": 4},
+    {"code": "CST413", "name": "MACHINE LEARNING", "slot": "B", "page": 4},
+    {"code": "CST423", "name": "CLOUD COMPUTING", "slot": "B", "page": 4},
+    {"code": "CST433", "name": "SECURITY IN COMPUTING", "slot": "B", "page": 5},
+    {"code": "CST443", "name": "MODEL BASED SOFTWARE DEVELOPMENT", "slot": "B", "page": 5},
+    {"code": "CST463", "name": "WEB PROGRAMMING", "slot": "B", "page": 5},
+    {"code": "CST473", "name": "NATURAL LANGUAGE PROCESSING", "slot": "B", "page": 5},
+    {"code": "ECT413", "name": "OPTICAL FIBER COMMUNICATION", "slot": "B", "page": 5},
+    {"code": "ECT423", "name": "COMPUTER NETWORKS", "slot": "B", "page": 5},
+    {"code": "ECT433", "name": "OPTO-ELECTRONIC DEVICES", "slot": "B", "page": 5},
+    {"code": "ECT443", "name": "INSTRUMENTATION", "slot": "B", "page": 5},
+    {"code": "ECT453", "name": "ERROR CONTROL CODES", "slot": "B", "page": 5},
+    {"code": "ECT463", "name": "MACHINE LEARNING", "slot": "B", "page": 5},
+    {"code": "ECT473", "name": "DSP ARCHITECTURES", "slot": "B", "page": 5},
+    {"code": "EET413", "name": "ELECTRIC DRIVES", "slot": "B", "page": 5},
+    {"code": "EET423", "name": "DIGITAL CONTROL SYSTEMS", "slot": "B", "page": 5},
+    {"code": "EET433", "name": "MODERN OPERATING SYSTEMS", "slot": "B", "page": 5},
+    {"code": "EET443", "name": "DATA STRUCTURES", "slot": "B", "page": 5},
+    {"code": "EET453", "name": "DIGITAL SIGNAL PROCESSING", "slot": "B", "page": 5},
+    {"code": "EET463", "name": "ILLUMINATION TECHNOLOGY", "slot": "B", "page": 5},
+    {"code": "EET473", "name": "DIGITAL PROTECTION OF POWER SYSTEMS", "slot": "B", "page": 5},
+    {"code": "ITT413", "name": "MOBILE COMPUTING", "slot": "B", "page": 6},
+    {"code": "ITT423", "name": "ARTIFICIAL INTELLIGENCE", "slot": "B", "page": 6},
+    {"code": "ITT433", "name": "OBJECT ORIENTED MODELING AND DESIGN", "slot": "B", "page": 6},
+    {"code": "ITT443", "name": "ADVANCED DATABASE MANAGEMENT SYSTEMS", "slot": "B", "page": 6},
+    {"code": "ITT453", "name": "MACHINE LEARNING", "slot": "B", "page": 6},
+    {"code": "MET413", "name": "ADVANCED METHODS IN NONDESTRUCTIVE TESTING", "slot": "B", "page": 6},
+    {"code": "MET423", "name": "OPTIMIZATION TECHNIQUES AND APPLICATIONS", "slot": "B", "page": 6},
+    {"code": "MET443", "name": "AEROSPACE ENGINEERING", "slot": "B", "page": 6},
+    {"code": "MET453", "name": "HYBRID AND ELECTRIC VEHICLES", "slot": "B", "page": 6},
+    {"code": "MET463", "name": "OPERATIONS MANAGEMENT", "slot": "B", "page": 6},
+    {"code": "MET473", "name": "AIR CONDITIONING AND REFRIGERATION", "slot": "B", "page": 6},
+    {"code": "MCN401", "name": "INDUSTRIAL SAFETY ENGINEERING", "slot": "D", "page": 9}
+  ]
+}

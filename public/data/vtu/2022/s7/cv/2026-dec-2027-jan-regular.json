@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 7,
+  "branch": {
+    "id": "cv",
+    "label": "CV",
+    "name": "Civil Engineering",
+    "programmeCode": "CV"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ],
+    "curriculumTrack": "A"
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/11/41960/",
+    "sha256": "9fb500be42b3819a983f72f7b52402c52ad32d6e0aa62476c7d8a9b1bfecc224",
+    "classification": "revised",
+    "revisedOn": "2026-11-04",
+    "documentDate": "2026-11-04",
+    "announcementPublishedAt": "2026-11-05T09:06:45Z",
+    "supersedes": "https://vtu.ac.in/2026/10/41852/",
+    "publishedOn": "2026-10-22",
+    "sourcePages": [
+      1
+    ]
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-11-21",
+    "method": "Revision table visually reviewed; programme PDF text matched by paper code."
+  },
+  "exams": [
+    {
+      "id": "BCV701",
+      "code": "BCV701",
+      "name": "Design of Steel Structures",
+      "slot": "701",
+      "date": "2026-12-11",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCV702",
+      "code": "BCV702",
+      "name": "Estimation and Contract Management",
+      "slot": "702",
+      "date": "2026-12-14",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCV703",
+      "code": "BCV703",
+      "name": "Prestressed Concrete",
+      "slot": "703",
+      "date": "2026-12-16",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+        "page": 5
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCV714A",
+          "code": "BCV714A",
+          "name": "Intelligent Transportation Systems",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCV714B",
+          "code": "BCV714B",
+          "name": "Earthquake Resistant Structures",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCV714C",
+          "code": "BCV714C",
+          "name": "Design and Execution of Pile Foundations",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCV714D",
+          "code": "BCV714D",
+          "name": "Building services-hvac,acoustics and fire safety",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 5
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme A theory papers. The 21 December open elective requires your registered course code. Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2026-12-21",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "pattern": "B**755*",
+      "slot": "755",
+      "sourcePages": [
+        1
+      ]
+    }
+  ]
+}

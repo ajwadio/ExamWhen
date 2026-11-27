@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2019",
+  "semester": 7,
+  "branch": {
+    "id": "ce",
+    "label": "CE",
+    "name": "Civil Engineering"
+  },
+  "source": {
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-07",
+    "publishedOn": "2026-11-07",
+    "revisedOn": null,
+    "archivedPdf": "/sources/ktu/2019-s7-november-2026.pdf",
+    "sha256": "bf18207ea4dbbc409747040e68c9a0ccc94a98e195df2e8630f8605ef2d7988d",
+    "officialPdfStatus": "public-url-unverified",
+    "mirrorUrls": [
+      "https://ktuspecial.in/wp-content/uploads/2026/11/KTU-Notification-1-3.pdf",
+      "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/detailed-timetable-of-b-tech-s7-r-s-examinations-november-20-1794048779.pdf"
+    ],
+    "documentKind": "detailed-timetable",
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date of the Controller of Examinations notification"
+    },
+    "latestRevisionStatus": "no-conflict-in-16-november-calendar",
+    "history": [
+      {
+        "kind": "calendar-cross-check",
+        "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+        "documentDate": "2026-11-16",
+        "appliesTo": "2019 Scheme S7 (R, S)",
+        "findings": "Theory slots A–D retain the same dates and forenoon sessions. Slot M is outside the detailed theory timetable."
+      }
+    ]
+  },
+  "applicabilitySources": [
+    {
+      "url": "https://tistcochin.edu.in/wp-content/uploads/2024/01/KTU-2019-SCHEME-CURRICULUM-CIVIL-ENGINEERING.pdf",
+      "purpose": "2019 Scheme S7 programme and course mapping"
+    }
+  ],
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-11-22",
+    "method": "Reviewed the KTU-issued timetable in two mirrors, checked slot boundaries against the scan, and cross-checked curricula and the revised calendar."
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "exams": [
+    {
+      "id": "CET401",
+      "code": "CET401",
+      "name": "DESIGN OF STEEL STRUCTURES",
+      "slot": "A",
+      "date": "2026-11-23",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        2
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "MCN401",
+      "code": "MCN401",
+      "name": "INDUSTRIAL SAFETY ENGINEERING",
+      "slot": "D",
+      "date": "2026-12-02",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        9
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET413",
+      "code": "CET413",
+      "name": "PRESTRESSED CONCRETE",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET423",
+      "code": "CET423",
+      "name": "GROUND IMPROVEMENT TECHNIQUES",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET433",
+      "code": "CET433",
+      "name": "HIGHWAY MATERIALS AND DESIGN",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET443",
+      "code": "CET443",
+      "name": "APPLIED HYDROLOGY",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET453",
+      "code": "CET453",
+      "name": "CONSTRUCTION PLANNING AND MANAGEMENT",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET463",
+      "code": "CET463",
+      "name": "ADVANCED ENVIRONMENTAL ENGINEERING",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    },
+    {
+      "id": "CET473",
+      "code": "CET473",
+      "name": "OPTIMISATION TECHNIQUES IN CIVIL ENGINEERING",
+      "slot": "B",
+      "date": "2026-11-25",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "FN",
+      "sourcePages": [
+        4
+      ],
+      "verification": "verified-against-scan"
+    }
+  ],
+  "choiceGroups": [],
+  "coverageNote": "Select only the papers listed on your hall ticket. The published dates below apply to the listed papers. Slot C open electives share the 27 November forenoon session. Confirm the registered code and college offering in the linked PDF.",
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "selectionMode": "supplementary",
+  "cycle": {
+    "label": "November 2026",
+    "year": 2026,
+    "examTypes": [
+      "regular",
+      "supplementary"
+    ],
+    "id": "november-2026-supplementary"
+  }
+}

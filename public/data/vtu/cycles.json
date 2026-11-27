@@ -1,0 +1,10 @@
+{
+  "defaultCycle": "2026-dec-2027-jan",
+  "cycles": [
+    {
+      "id": "2026-dec-2027-jan",
+      "label": "December 2026 / January 2027",
+      "regularSemesters": [1, 3, 5, 7]
+    }
+  ]
+}

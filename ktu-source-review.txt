@@ -1,0 +1,102 @@
+ExamWhen? KTU verification — 21 November 2026 (IST)
+
+Coverage and source provenance
+KTU B.Tech 2024 Scheme, November 2026:
+- S3 regular/supplementary, eight branches. Notification
+  KTU/SO EX-IV/2122/2024 dated 7 November 2026 (five pages).
+- S5 regular, eight branches. Notification KTU/EX-II#1/1833/2025
+  dated 7 November 2026 (nine pages).
+- S1 is unavailable. A broad exam calendar does not establish the
+  detailed course assignments and sessions required for a timetable.
+
+The two issued PDFs supplied with the project are preserved byte-for-byte
+in public/sources/ktu. Every S3/S5 route links to its archived PDF and
+records its filename, notice number, provenance, source pages, SHA-256
+and date evidence. A KTU-hosted public attachment URL could not be verified
+for either notice. The UI explicitly labels these PDF links as archived copies.
+
+Checked the KTU 16 November revised examination calendar against the existing
+regular S3/S5 cohort columns. All eleven listed A–G/A–E theory sessions
+retain their date and afternoon designation. The calendar has other slots
+(M/H) outside these detailed source sheets. This check leaves those slots,
+verified course names, clock times, elective mappings and publication dates
+as published in the existing dataset. A new detailed revision remains
+subject to source review. The exact time of S5 Slot B remains 14:00–16:30 IST.
+
+Official channels checked:
+  https://ktu.edu.in/Menu/announcements
+  https://ktu.edu.in/exam/notification
+  https://ktu.edu.in/eu/core/announcements.htm (legacy route)
+The portal needs JS and browser verification to populate notice listings.
+Both current official pages are checked without attempting to circumvent it.
+No unauthenticated official feed or browser-independent listing was verified.
+The live run explicitly reported source unavailable. Official URL watchlist
+entries and manually obtained official PDFs can be processed independently.
+
+Verification
+- Live first-party discovery attempted with no AI and failed closed.
+- Actual current-cycle text S5 PDF replay produced 257 course rows. The
+  review result covered all eight published S5 branches with no missing
+  previously published papers, date changes or time changes.
+- Node suite and seven Python monitor regression tests passed. Tests verify
+  actual approved S1 data enables its route while a draft fixture leaves it
+  unavailable, source hashes match, scopes stay isolated, and unchanged files
+  skip extraction. They exercise first-party link discovery using a fixture.
+- Browser verified an actual disabled S1 control, unavailable deep link,
+  KTU S3 and S5 archived PDF references, local S5 elective keyboard selection,
+  light and dark themes, mobile width, and the existing VTU source links.
+- Production build succeeded. Astryx doctor reported zero failures.
+- The workflow is supplied for GitHub review. A hosted run and PR still
+  require the destination repository and its Actions permissions. The optional
+  Gemini fallback uses GEMINI_API_KEY and gemini-3.5-flash-lite.
+
+Changes
+landing.jsx and landing.css handle unavailable choices. main.jsx and
+timetable-data.mjs enforce the approved route index. scripts/ktu-index.mjs
+builds the index, which scripts/prerender.mjs also uses. src.jsx shows the
+source reference in the shared timetable template. The 16 KTU datasets
+carry approved status and revised provenance checks. scripts/ktu_adapter.py,
+ktu-notices.json, ktu-seed.json, and the regression tests support KTU within
+the existing scripts/vtu_monitor.py engine. The timetable-monitor.yml
+workflow replaces vtu-monitor.yml and keeps VTU's existing remote branches.
+
+KTU regular and supply expansion — 22 November 2026 (IST)
+
+Full-time B.Tech theory coverage for the eight ExamWhen? branches:
+  S1 regular and supply: pending a verified KTU-issued detailed timetable.
+  S3 regular and supply: 2024 Scheme, KTU/SO EX-IV/2122/2024, 7 November.
+  S5 regular: 2024 Scheme, KTU/EX-II#1/1833/2025, 7 November. This notice
+    covers regular exams only.
+  S7 regular and supply: 2019 Scheme, KTU/SOEX-IV/2122/2024, 7 November.
+  S2, S4, S6 and S8 supply: no current full-time detailed source verified.
+
+S7 full-time theory runs 23, 25 and 27 November and 2 December, 09:30–12:30 IST.
+The revised 16 November calendar agrees on dates and forenoon sessions for
+slots A–D. Its separate slot M is outside the detailed S7 theory PDF. The S7
+source also names Working Professionals. The published branch schedules use
+the verified full-time curricula. The newer S7 part-time S/FE notice covers
+a different programme. FE and supplementary eligibility remain distinct.
+Registration notices for S1/S2 and S6 in December and S5 in January give no
+verified course-level sessions for the full-time supply picker.
+
+S7 course names, slots and dates were checked against the issued scan and an
+independent mirror. The archived PDF retains the mirror watermark. Its SHA-256
+and paper-page evidence are in scripts/ktu-reviewed-s7.json. The university
+portals did not expose a canonical PDF URL. The student-prepared S1 PDF on the
+KSU CET site did not establish KTU-issued detailed coverage.
+
+Sources:
+  https://ktu.edu.in/Menu/announcements
+  https://ktu.edu.in/exam/timetable
+  https://app.ktu.edu.in/
+  https://ktuspecial.in/wp-content/uploads/2026/11/KTU-Notification-1-3.pdf (S7 source mirror)
+  https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/detailed-timetable-of-b-tech-s7-r-s-examinations-november-20-1794048779.pdf (second S7 source mirror)
+  https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf (issued calendar on a mirror)
+  https://ktunotes.in/detailed-time-table-of-b-tech-s7-pt-s-fe-exam-nov-2026-2019-scheme/ (part-time notice discovery)
+  public/sources/ktu/2024-s3-november-2026.pdf (issued S3 PDF supplied to ExamWhen?)
+
+Regular S7 shows the verified common Slot C session. Check the college
+offering and the registered open-elective code against the source PDF.
+Supply paper selection includes individually verified programme papers. Slot C
+open electives currently require the linked PDF and hall ticket. The AIML
+Slot B list contains the elective confirmed by the reviewed programme evidence.

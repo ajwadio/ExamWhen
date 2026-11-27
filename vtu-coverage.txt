@@ -1,0 +1,56 @@
+ExamWhen? VTU coverage as of 21 November 2026 (IST)
+
+Available: Semester 7, 2022 Scheme A, B.E./B.Tech. December 2026 / January
+2027 university theory exams, all eight requested branches. Each branch
+shows 3 mapped fixed papers, a professional elective selector, and the
+confirmed 21 December open-elective session with course registration guidance.
+
+Branch routes: cse, ece, ise, aiml, eee, cv, me, cse-ds.
+VTU programme identifiers from the official catalogues: CS, EC, IS, AI,
+EE, CV, ME, CD, respectively. Shared papers keep their original VTU course
+codes, e.g. the CSE Data Science route uses BDS701, BAD702 and BCS703.
+
+Revised dates for 2022 Scheme (14:00–17:00 IST)
+  11 Dec 2026 — B**701
+  14 Dec 2026 — B**702
+  16 Dec 2026 — B**703
+  18 Dec 2026 — B**714* professional elective
+  21 Dec 2026 — B**755* open elective for Scheme A
+The revision also lists B**715* at the last session. The Scheme B and 2021
+programme mappings are outside this import. The open-elective subject and
+eligibility depend on the student's registered code. Treat that row as a
+confirmed session with unconfirmed course details. Confirm local registration,
+especially where semesters are swapped or elective options have changed.
+
+Sources and version relationships
+  Original signed circular 1191, dated 22 October and posted 23 October
+  https://vtu.ac.in/2026/10/41852/
+  https://vtu.ac.in/wp-content/uploads/2026/10/TT_UG_D26J27-1.pdf (pp. 1–2)
+  Revision 1277, dated 4 November and posted 5 November
+  https://vtu.ac.in/2026/11/41960/
+  https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf
+  Draft circular 1361, dated/posted 18 November
+  https://vtu.ac.in/2026/11/42072/
+  Scheme catalogue directory
+  https://vtu.ac.in/b-e-scheme-syllabus/
+  Elective registration circular
+  https://vtu.ac.in/2026/10/41886/
+
+The original includes other programmes outside requested engineering scope.
+The five S7 dates move from 24/26/30/17/19 November in the original to
+11/14/16/18/21 December, respectively. The broader draft does not displace
+the final S7 revision. No current final engineering schedule was verified
+for S1–S6 or S8 in the inspected sources. Expired past cycles are outside the
+initial import. S7 datasets store the printed dates, announcement timestamp,
+official PDF hash and separate verification date.
+
+Verification
+Both real RSS feeds returned HTTP 200. The English timetable archive was
+accessible and parsed. The official base and revision scans were visually
+compared. All eight programme PDF tables were mapped with pypdf and verified
+against their official code slots. Local tests cover timetable integrity,
+scheme isolation, wildcard matching, monitor state, source changes, mocked
+Gemini reuse, and KTU regressions. Browser checked university navigation,
+VTU elective persistence, direct refresh, collapsed preparation rows and
+375px phone width. An actual hosted workflow run and PR need the destination
+GitHub repository and its workflow permissions.

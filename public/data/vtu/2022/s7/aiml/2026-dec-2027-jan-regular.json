@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 7,
+  "branch": {
+    "id": "aiml",
+    "label": "AIML",
+    "name": "Artificial Intelligence and Machine Learning",
+    "programmeCode": "AI"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ],
+    "curriculumTrack": "A"
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/11/RTT_UG_VII_D26J27_04_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/11/41960/",
+    "sha256": "9fb500be42b3819a983f72f7b52402c52ad32d6e0aa62476c7d8a9b1bfecc224",
+    "classification": "revised",
+    "revisedOn": "2026-11-04",
+    "documentDate": "2026-11-04",
+    "announcementPublishedAt": "2026-11-05T09:06:45Z",
+    "supersedes": "https://vtu.ac.in/2026/10/41852/",
+    "publishedOn": "2026-10-22",
+    "sourcePages": [
+      1
+    ]
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-11-21",
+    "method": "Revision table visually reviewed; programme PDF text matched by paper code."
+  },
+  "exams": [
+    {
+      "id": "BAI701",
+      "code": "BAI701",
+      "name": "Deep Learning & Reinforcement Learning",
+      "slot": "701",
+      "date": "2026-12-11",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+        "page": 9
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BAI702",
+      "code": "BAI702",
+      "name": "Machine Learning -II",
+      "slot": "702",
+      "date": "2026-12-14",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+        "page": 9
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BAD703",
+      "code": "BAD703",
+      "name": "Data Security & Privacy",
+      "slot": "703",
+      "date": "2026-12-16",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+        "page": 9
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BAD714B",
+          "code": "BAD714B",
+          "name": "Business Analytics",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 9
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BAD714C",
+          "code": "BAD714C",
+          "name": "Data Engineering & MLOps",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 9
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BAD714D",
+          "code": "BAD714D",
+          "name": "Social Network Analysis",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 9
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCS714D",
+          "code": "BCS714D",
+          "name": "Big Data Analytics",
+          "slot": "714",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            1
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 9
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme A theory papers. The 21 December open elective requires your registered course code. Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2026-12-21",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "pattern": "B**755*",
+      "slot": "755",
+      "sourcePages": [
+        1
+      ]
+    }
+  ]
+}
