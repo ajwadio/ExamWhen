@@ -1,0 +1,34 @@
+{
+  "noticeId": "41354",
+  "url": "https://vtu.ac.in/wp-content/uploads/2026/08/TT_Summer_Makeup_JJ26_27_08_26.pdf",
+  "sha256": "4ee3e07b00b383183095df4fdda2b10343d7ec5a2419680f947f9cf2da07181f",
+  "previousSha256": null,
+  "classification": "final-candidate",
+  "discoveredAt": "2026-11-28T01:31:43.075966+00:00",
+  "lastSuccessfulCheck": "2026-11-28T01:31:43.075966+00:00",
+  "examCategory": "makeup",
+  "notice": {
+    "id": "41354",
+    "url": "https://vtu.ac.in/2026/08/41354/",
+    "title": "CIRCULAR – Time Table for Eligible students of SUMMER – MAKEUP Examination, June/July 2026",
+    "rssPublishedAt": "2026-08-27T10:37:42+00:00",
+    "pdfs": [
+      "https://vtu.ac.in/wp-content/uploads/2026/08/TT_Summer_Makeup_JJ26_27_08_26.pdf"
+    ],
+    "localOnly": false,
+    "classification": "final-candidate",
+    "firstSeenAt": "2026-11-28T01:31:43.075966+00:00",
+    "lastSuccessfulCheck": "2026-11-28T01:31:43.075966+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}

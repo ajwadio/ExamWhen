@@ -1,0 +1,34 @@
+{
+  "noticeId": "41335",
+  "url": "https://vtu.ac.in/wp-content/uploads/2026/08/TT_17CS563_JJ26_24_08_2026.pdf",
+  "sha256": "0c07745f05f402175a884691fa5c2669a0bfdf7c6b367abf4da94548fddc9bc7",
+  "previousSha256": null,
+  "classification": "final-candidate",
+  "discoveredAt": "2026-11-28T01:31:43.075966+00:00",
+  "lastSuccessfulCheck": "2026-11-28T01:31:43.075966+00:00",
+  "examCategory": "unspecified",
+  "notice": {
+    "id": "41335",
+    "url": "https://vtu.ac.in/2026/08/41335/",
+    "title": "CIRCULAR – Time Table for Subject of B.E./B.Tech.(2017 Scheme), Semester End Examination, June/July 2026.",
+    "rssPublishedAt": "2026-08-24T04:57:49+00:00",
+    "pdfs": [
+      "https://vtu.ac.in/wp-content/uploads/2026/08/TT_17CS563_JJ26_24_08_2026.pdf"
+    ],
+    "localOnly": false,
+    "classification": "final-candidate",
+    "firstSeenAt": "2026-11-28T01:31:43.075966+00:00",
+    "lastSuccessfulCheck": "2026-11-28T01:31:43.075966+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}
