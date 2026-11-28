@@ -1,0 +1,83 @@
+{
+  "notices": {
+    "173e175179a49970": {
+      "id": "173e175179a49970",
+      "url": "https://aucoe.annauniv.edu/timetable.php",
+      "title": "Affiliated UG timetable · Regulation 2025",
+      "pdfs": [
+        "https://aucoe.annauniv.edu/ND2026/UG/aucr2025_rev.pdf"
+      ],
+      "rssPublishedAt": null,
+      "documentKind": "base"
+    },
+    "e04800ea76b05e1b": {
+      "id": "e04800ea76b05e1b",
+      "url": "https://aucoe.annauniv.edu/timetable.php",
+      "title": "Affiliated UG timetable · Regulation 2021",
+      "pdfs": [
+        "https://aucoe.annauniv.edu/ND2026/UG/aucr2021.pdf"
+      ],
+      "rssPublishedAt": null,
+      "documentKind": "base"
+    },
+    "a3088ffd0eefecb6": {
+      "id": "a3088ffd0eefecb6",
+      "url": "https://aucoe.annauniv.edu/timetable.php",
+      "title": "Affiliated UG timetable · Regulation 2017",
+      "pdfs": [
+        "https://aucoe.annauniv.edu/ND2026/UG/aucr2017.pdf"
+      ],
+      "rssPublishedAt": null,
+      "documentKind": "base"
+    },
+    "45112b72923493f6": {
+      "id": "45112b72923493f6",
+      "url": "https://aucoe.annauniv.edu/",
+      "title": "Affiliated Colleges : - Nov / Dec 2026 Examinations - Additions - I in Time Table - UG NEW",
+      "pdfs": [
+        "https://aucoe.annauniv.edu/PDF_ADDITION_ND26/ADDITIONUGND26.pdf"
+      ],
+      "rssPublishedAt": null,
+      "documentKind": "amendment"
+    }
+  },
+  "documents": {
+    "173e175179a49970": {
+      "noticeId": "173e175179a49970",
+      "url": "https://aucoe.annauniv.edu/ND2026/UG/aucr2025_rev.pdf",
+      "sha256": "f5119a001a615d202fb363ebebb965b1b596a661d43a6f24c7ebe8e181fc1006",
+      "classification": "final-candidate",
+      "status": "reviewed-backfill",
+      "cycle": "nov-dec-2026",
+      "documentKind": "base"
+    },
+    "e04800ea76b05e1b": {
+      "noticeId": "e04800ea76b05e1b",
+      "url": "https://aucoe.annauniv.edu/ND2026/UG/aucr2021.pdf",
+      "sha256": "31b9c50848ad88d04ca92979a83fbab8b577c017e6072ce427355f49094122c8",
+      "classification": "final-candidate",
+      "status": "reviewed-backfill",
+      "cycle": "nov-dec-2026",
+      "documentKind": "base"
+    },
+    "a3088ffd0eefecb6": {
+      "noticeId": "a3088ffd0eefecb6",
+      "url": "https://aucoe.annauniv.edu/ND2026/UG/aucr2017.pdf",
+      "sha256": "ce00561400a7caf7a887c20b75fdeaece39287093500174f76caae83c6d7b748",
+      "classification": "final-candidate",
+      "status": "reviewed-backfill",
+      "cycle": "nov-dec-2026",
+      "documentKind": "base"
+    },
+    "45112b72923493f6": {
+      "noticeId": "45112b72923493f6",
+      "url": "https://aucoe.annauniv.edu/PDF_ADDITION_ND26/ADDITIONUGND26.pdf",
+      "sha256": "d9f64c8efbd407a24abb5974e48ee99c138229e699e5f57c5e0e4f8ea5b69119",
+      "classification": "final-candidate",
+      "status": "reviewed-backfill",
+      "cycle": "nov-dec-2026",
+      "documentKind": "amendment"
+    }
+  },
+  "discoveryStatus": "source-unavailable"
+}
