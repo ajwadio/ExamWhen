@@ -1,0 +1,48 @@
+{
+  "notices": {
+    "2024-s3-nov-2026": {
+      "id": "2024-s3-nov-2026",
+      "title": "Detailed Timetable of B.Tech S3 Exam November 2026 (2024 Scheme)",
+      "url": "https://ktu.edu.in/Menu/announcements",
+      "pdfs": [],
+      "rssPublishedAt": null,
+      "localOnly": true,
+      "classification": "final-candidate",
+      "officialDate": "2026-11-07"
+    },
+    "2024-s5-nov-2026": {
+      "id": "2024-s5-nov-2026",
+      "title": "Detailed Timetable of B.Tech S5 Exam November 2026 (2024 Scheme)",
+      "url": "https://ktu.edu.in/Menu/announcements",
+      "pdfs": [],
+      "rssPublishedAt": null,
+      "localOnly": true,
+      "classification": "final-candidate",
+      "officialDate": "2026-11-07"
+    }
+  },
+  "documents": {
+    "a6da7a518f6a5923": {
+      "noticeId": "2024-s3-nov-2026",
+      "url": null,
+      "sha256": "c24de5e077d8b9095ee73bdfb72eeb81733376e1773100a3d90f5a88386f483a",
+      "classification": "final-candidate",
+      "status": "reviewed-archived-copy",
+      "scope": [
+        "2024:s3:regular",
+        "2024:s3:supplementary"
+      ]
+    },
+    "c6616cce970eb363": {
+      "noticeId": "2024-s5-nov-2026",
+      "url": null,
+      "sha256": "225b8a71ca0853d5b24128549e824d8e5dee280b2ceddb46eeabffb536bc9d80",
+      "classification": "final-candidate",
+      "status": "reviewed-archived-copy",
+      "scope": [
+        "2024:s5:regular"
+      ]
+    }
+  },
+  "discoveryStatus": "official-listing-unavailable"
+}
