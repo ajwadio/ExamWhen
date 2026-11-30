@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, applicableSchedules} from './selection.mjs';
 import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
+import {reportUrl, reportContext, sendReport} from './report.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
@@ -12,6 +13,12 @@ assert.match(home, /KTU and VTU/);
 assert.match(home, /<a href="\/timetables\/">/);
 assert.match(directory, /data-page="directory"/);
 assert.ok(directory.includes(universityNames));
+const report = file('report/index.html');
+assert.match(home, /href="\/report\/">Report an issue<\/a>/);
+assert.match(report, /<form action="https:\/\/formspree\.io\/f\/mjywqepl" method="POST">/);
+assert.match(report, /<input id="published-report-email" name="email" type="email" autocomplete="email"[^>]+ required>/);
+assert.match(report, /<textarea id="published-report-message" name="message"[^>]+maxlength="4000"[^>]+ required>/);
+assert.match(file('privacy/index.html'), /href="https:\/\/formspree\.io\/legal\/privacy-policy\/"/);
 for (const {id,label,enabled} of UNIVERSITIES) {
   if (enabled!==false) continue;
   assert.ok(!directory.includes(label));
@@ -68,6 +75,7 @@ for (const {id} of PICKER_UNIVERSITIES) {
       assert.match(html, /<th scope="col">Session \(IST\)<\/th>/);
       const data = json('data' + path + '.json');
       assert.ok(html.includes(pickerUrl(timetableScope(data)).replaceAll('&','&amp;')), 'Missing return to branch picker');
+      assert.ok(html.includes('href="' + reportUrl(path) + '">Report an issue'), 'Missing contextual report link');
     }
   }
 }
@@ -90,4 +98,41 @@ if (siteUrl) {
   assert.ok(sitemap.includes(origin + '/timetables/'));
   assert.ok(sitemap.includes(origin + '/vtu/2022/s7/cse/2026-dec-2027-jan-regular/'));
 }
-console.log('Verified generated fallback schedules, picker data, IST midnight, and configured metadata.');
+const originalFetch = globalThis.fetch;
+const form = new FormData();
+form.set('email', 'student@example.com');
+form.set('message', 'Please check this exam date.');
+form.set('registration', 'ignored');
+const ktuReportUrl = reportUrl('/ktu/2024/s5/it/');
+let result = {next:'/thanks'};
+let status = 200;
+let posted;
+try {
+  globalThis.fetch = async (url, options) => {
+    if (url === '/data/ktu/2024/s5/it.json') return Response.json(json(url.slice(1)));
+    assert.equal(url, 'https://formspree.io/f/mjywqepl');
+    assert.equal(options.method, 'POST');
+    assert.equal(options.headers.Accept, 'application/json');
+    assert.equal(options.referrerPolicy, 'no-referrer');
+    posted = Object.fromEntries(options.body);
+    return Response.json(result, {status});
+  };
+  assert.deepEqual(await sendReport(form, ktuReportUrl.split('?')[1] + '&hall_ticket=ignored'), {sent:true});
+  assert.deepEqual(posted, {email:'student@example.com', message:'Please check this exam date.', _gotcha:'',
+    subject:'ExamWhen? — New issue report', university:'KTU', semester:'S5', branch:'Information Technology',
+    scheme:'2024', exam_type:'Regular', exam_cycle:json('data/ktu/2024/s5/it.json').cycle.label, timetable_route:'/ktu/2024/s5/it'});
+  assert.equal(reportUrl('/ktu/2024/s5/it?token=ignored'), '/report/');
+  assert.deepEqual(await reportContext('?timetable=%2F..%2Fsecret'), {});
+  result = {errors:[{field:'email',message:'server-only details'}]};
+  status = 422;
+  assert.deepEqual((await sendReport(form, '')).fields, {email:'Please check your email address.'});
+  assert.equal(posted.timetable_route, undefined);
+  status = 429;
+  assert.match((await sendReport(form, '')).message, /submission limit/);
+  result = {error:'unexpected',next:'/thanks'};
+  status = 200;
+  assert.equal((await sendReport(form, '')).sent, undefined);
+} finally {
+  globalThis.fetch = originalFetch;
+}
+console.log('Verified generated fallback schedules, picker data, IST midnight, metadata and mocked issue reporting.');

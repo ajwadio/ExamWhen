@@ -13,6 +13,7 @@ import {timetableTheme} from './timetable';
 import {useThemeChoice} from './app-theme.js';
 import ThemeChoice from './theme-choice.jsx';
 import {PICKER_UNIVERSITIES, pickerUrl, timetableScope} from './selection.mjs';
+import {reportUrl} from './report.mjs';
 import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, timetableCoverageNote, usesRegisteredPapers, ktuSupply, selectedSupplyExams} from './timetable-data.mjs';
 import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
 import './timetable.css';
@@ -359,6 +360,7 @@ function TimetableContent({data,theme,registered}) {
         {data.registeredPapersPath && <Text type="supporting" className="publication"><a href={data.registeredPapersPath+'/'}>
           View all hall-ticket papers
         </a></Text>}
+        <Text type="supporting" className="publication"><a href={reportUrl(location.pathname)}>Report an issue</a></Text>
       </VStack>
       <Countdown exams={exams} showYear={showYear} emptySchedule={emptySchedule} selectSupplyPapers={supply&&!exams.length}/>
       <VStack as="section" gap={4} aria-labelledby="schedule-heading">

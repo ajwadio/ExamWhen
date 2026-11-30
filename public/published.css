@@ -11,10 +11,12 @@ html,body{margin:0;min-height:100%;background:Canvas;color:CanvasText}
 .published :is(td,th){padding:.45rem;text-align:start;border-bottom:thin solid GrayText;overflow-wrap:anywhere}
 .published .published-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
 .published[data-page="info"]{max-width:42rem;margin-block-start:clamp(1rem,9vh,5rem)}
-.published[data-page="info"] form,.published[data-page="info"] form label{display:grid;gap:.5rem}
-.published[data-page="info"] form{gap:1rem;margin-block-start:1.5rem}
-.published[data-page="info"] form :is(input,textarea,button){font:inherit;padding:.55em;color:CanvasText;background:Canvas;border:thin solid GrayText;border-radius:.35em}
-.published[data-page="info"] form button{justify-self:start;cursor:pointer}
+.published[data-page="report"]{max-width:29rem;margin-block-start:clamp(1rem,8vh,5rem)}
+.published[data-page="report"] form,.published[data-page="report"] form label{display:grid;gap:.5rem}
+.published[data-page="report"] form{gap:1rem;margin-block-start:1.5rem}
+.published[data-page="report"] form :is(input,textarea,button){box-sizing:border-box;min-width:0;font:inherit;padding:.55em;color:CanvasText;background:Canvas;border:thin solid GrayText;border-radius:.35em}
+.published[data-page="report"] form textarea{resize:vertical}
+.published[data-page="report"] form button{min-block-size:2.75rem;cursor:pointer}
 .enhancement-status{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 .enhancement-status p{margin:0}
 @media screen and (max-width:42rem){

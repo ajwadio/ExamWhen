@@ -2,8 +2,8 @@ export const SEMESTERS = ['S1', 'S3', 'S5'];
 export const BRANCHES = ['CSE', 'ECE', 'ME', 'CE', 'EEE', 'ML', 'AD', 'IT'];
 export const initialSelection = {semester: null, branch: null};
 export const UNIVERSITIES = [
-  {id: 'ktu', label: 'KTU'},
-  {id: 'vtu', label: 'VTU'},
+  {id: 'ktu', label: 'KTU', name: 'APJ Abdul Kalam Technological University', state: 'Kerala'},
+  {id: 'vtu', label: 'VTU', name: 'Visvesvaraya Technological University', state: 'Karnataka'},
   {id: 'anna-university', label: 'Anna University', enabled: false},
 ];
 export const PICKER_UNIVERSITIES = UNIVERSITIES.filter(university=>university.enabled!==false);

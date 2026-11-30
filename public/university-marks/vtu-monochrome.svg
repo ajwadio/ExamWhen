@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">VTU-inspired Karnataka emblem</title>
+  <g stroke="#B7AAA0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="29"/>
+    <circle cx="32" cy="32" r="25"/>
+    <path d="M41 12 43 16 40 20 41 24 37 28 38 31 33 35 32 39 36 42 40 40 45 45 42 48 38 47 35 52 30 53 27 48 22 45 20 39 17 35 19 30 17 26 22 23 25 23 28 19 33 18 35 14 39 14Z"/>
+  </g>
+</svg>

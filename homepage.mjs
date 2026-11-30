@@ -6,14 +6,11 @@ export const taglines = [
   "You've got this :)"
 ];
 
-// Set public destinations for this deployment. See README.txt for issue form setup.
 export const githubUrl = 'https://github.com/ajwadio/ExamWhen';
-export const issueUrl = '';
-export const netlifyIssueForm = false;
 
 export const homeLinks = [
   ['About', '/about/'],
   ['GitHub', githubUrl || '/github/', Boolean(githubUrl)],
-  ['Report an issue', issueUrl || '/report/'],
+  ['Report an issue', '/report/'],
   ['Privacy', '/privacy/']
 ];

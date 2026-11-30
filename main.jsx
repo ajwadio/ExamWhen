@@ -15,14 +15,16 @@ async function enhance() {
   if (page === 'directory') return;
   if (page === 'timetable') {
     showStatus('Loading the live countdown and personal schedule…');
-  } else if (route && route !== '/index.html') {
+  } else if (page !== 'report' && route && route !== '/index.html') {
     showStatus('This timetable is unavailable. Browse published timetables to find a verified schedule.');
     return;
   }
   try {
-    const {mount} = page === 'timetable'
-      ? await import('./timetable-entry.jsx')
-      : await import('./picker-entry.jsx');
+    let entry;
+    if (page === 'timetable') entry = await import('./timetable-entry.jsx');
+    else if (page === 'report') entry = await import('./report-entry.jsx');
+    else entry = await import('./picker-entry.jsx');
+    const {mount} = entry;
     await mount({
       route,
       root: document.getElementById('root'),

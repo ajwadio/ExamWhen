@@ -175,7 +175,7 @@ export default function Landing() {
       a.branchLabel.localeCompare(b.branchLabel);
   }) : isVtu && mode === 'arrear' ? [...byBranch.keys()] : (isVtu ? vtuBranches : BRANCHES).map(value => value.toLowerCase());
   const choices = !university ? PICKER_UNIVERSITIES.map(item => ({
-    key: item.id, label: item.label, next: {university: item.id},
+    ...item, key: item.id, next: {university: item.id},
   })) : !validSemester ? displaySemesters.map(label => {
     const value = Number(label.slice(1));
     return {key:label,label,next:{...scope,semester:value},unavailable:!validSemesters.includes(value)};
@@ -280,16 +280,23 @@ export default function Landing() {
   function renderChoice(option, revealed = false) {
     return <Button key={option.key}
       ref={element => {if (element) buttons.current.set(option.key, element); else buttons.current.delete(option.key)}}
-      className={option.key === 'anna-university' ? 'choice anna-choice' : 'choice'}
+      className={option.name ? 'choice university-choice' : option.key === 'anna-university' ? 'choice anna-choice' : 'choice'}
+      data-university={option.name ? option.id : undefined}
       data-revealed-branch={revealed ? '' : undefined}
-      label={option.label} isDisabled={option.unavailable} variant="secondary"
+      label={option.name ? `${option.label}, ${option.name}, ${option.state}` : option.label}
+      isDisabled={option.unavailable} variant="secondary"
       href={option.href || (option.next && pickerUrl(option.next))}
       aria-current={choosingVariant && option.key===branch ? 'true' : undefined}
       onClick={option.href ? undefined : event => {
         setVariantPath('');
         navigate(option.next,option.next.branch ? 'variants' : true,event);
       }}>
-      <Text className="choice-label" type="inherit">{option.label}</Text>
+      {option.name ? <VStack as="span" className="university-card" hAlign="center">
+        <Text as="span" aria-hidden="true" className="university-logo"/>
+        <Text className="choice-label" type="inherit">{option.label}</Text>
+        <Text className="university-name" color="secondary">{option.name}</Text>
+        <Text className="university-state" color="secondary">{option.state}</Text>
+      </VStack> : <Text className="choice-label" type="inherit">{option.label}</Text>}
     </Button>;
   }
 

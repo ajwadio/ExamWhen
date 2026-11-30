@@ -3,7 +3,8 @@ import path from 'node:path';
 import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, timetableScope} from '../selection.mjs';
 import {timetableCoverageNote, examDateTime, parseRoute, validateTimetable} from '../timetable-data.mjs';
 import {isPublishedVtu} from '../vtu-picker.mjs';
-import {homeLinks, githubUrl, issueUrl, netlifyIssueForm} from '../homepage.mjs';
+import {homeLinks, githubUrl} from '../homepage.mjs';
+import {reportEndpoint, reportSubject, reportMessageLimit, reportPrivacyNote, reportUrl, reportPath} from '../report.mjs';
 import ktu from '../public/data/ktu/index.json' with {type:'json'};
 import ktuCycles from '../public/data/ktu/cycles.json' with {type:'json'};
 import annaUniversity from '../public/data/anna-university/index.json' with {type:'json'};
@@ -104,20 +105,22 @@ siteInfo('/about/', 'About ExamWhen?', 'An independent exam timetable tool for s
 siteInfo('/privacy/', 'Privacy', 'How ExamWhen? handles browser preferences and issue reports.',
   '<p>ExamWhen? stores your theme, elective choices, selected supply papers, and hidden papers in this browser’s local storage. These settings are specific to this browser. Clear this site’s data in your browser to remove them.</p>' +
   '<p>The site itself has no accounts or analytics scripts. The hosting provider may log standard requests. External links, including university sources, are subject to the destination site’s privacy practices.</p>' +
-  (!issueUrl && netlifyIssueForm
-    ? '<p>Issue reports submitted here go to Netlify Forms and are available to the project maintainer. The form asks for the problem and an optional timetable link. Please leave out personal information.</p>'
-    : issueUrl ? '<p>The issue-reporting link opens an external service that handles any information you submit there.</p>' : ''));
+  '<p>If you send an issue report, you voluntarily share your email address and issue description with Formspree. When you report from a timetable, the form may include published timetable details. The maintainer uses reports to investigate problems and respond when appropriate. See ' +
+  link('https://formspree.io/legal/privacy-policy/', 'Formspree’s Privacy Policy') + '.</p>');
 
 if (!githubUrl) siteInfo('/github/', 'GitHub', 'Public source for ExamWhen?.',
   '<p>A public GitHub link is not available yet.</p>');
 
-if (!issueUrl) siteInfo('/report/', 'Report an issue', 'Report a wrong exam date, missing subject, broken link, or bug.',
-  '<p>Report an incorrect date, a missing subject, a broken source link, or a site bug. For timetable corrections, include the university, semester, course code, and official notice if available.</p>' +
-  (netlifyIssueForm
-    ? '<form name="examwhen-issue" method="POST" data-netlify="true"><label>Timetable URL (optional)<input name="timetable" type="url"></label>' +
-      '<label>What needs fixing?<textarea name="details" rows="5" required></textarea></label>' +
-      '<p>Leave out hall-ticket numbers and other personal information.</p><button type="submit">Send report</button></form>'
-    : '<p>Issue submissions are not available on this copy of ExamWhen? yet.</p>'));
+renderPage(reportPath, 'report', 'Report an issue · ExamWhen?', 'Report a wrong exam date, missing subject, broken link, or bug.',
+  '<nav aria-label="Site navigation"><a href="/" aria-label="ExamWhen? home">ExamWhen?</a></nav><h1>Report an issue</h1>' +
+  '<p>Something wrong? Let me know.</p>' +
+  '<form action="' + escape(reportEndpoint) + '" method="POST">' +
+  '<label for="published-report-email">Your email<input id="published-report-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>' +
+  '<label for="published-report-message">What&#39;s the issue?<textarea id="published-report-message" name="message" rows="6" maxlength="' + reportMessageLimit +
+  '" placeholder="Tell me what went wrong..." required></textarea></label>' +
+  '<input name="subject" type="hidden" value="' + escape(reportSubject) + '">' +
+  '<input name="_gotcha" type="text" hidden tabindex="-1" autocomplete="off">' +
+  '<button type="submit">Submit report</button></form><p>' + escape(reportPrivacyNote) + ' ' + link('/privacy/', 'Privacy') + '</p>');
 
 renderPage('/timetables/', 'directory', 'Published Exam Timetables · ExamWhen?',
   'Browse verified published examination timetables for ' + universityNames + '.',
@@ -158,7 +161,7 @@ for (const route of routes) {
     '<nav class="published-links" aria-label="Timetable navigation">' +
     link(pickerUrl(timetableScope(data)), 'Choose another branch') +
     (data.registeredPapersPath ? link(data.registeredPapersPath+'/', 'View all hall-ticket papers') : '') +
-    link('/timetables/#' + universityId, 'Browse published timetables') + '</nav>' +
+    link('/timetables/#' + universityId, 'Browse published timetables') + link(reportUrl(route), 'Report an issue') + '</nav>' +
     '<h1>' + escape(title) + '</h1><p>' + escape(description) + '</p><p>' + escape(timetableCoverageNote(data)) + '</p>' +
     '<p class="published-note">This is the published listing. Personal filters and the live countdown require the interactive view.</p>' +
     '<p class="published-links">' + sources.join('') + '</p>' +
@@ -168,7 +171,7 @@ for (const route of routes) {
 }
 
 if (site) {
-  const addresses = ['/', '/about/', '/privacy/', '/timetables/', ...routes.map(route=>route + '/')];
+  const addresses = ['/', '/about/', '/privacy/', '/timetables/', reportPath, ...routes.map(route=>route + '/')];
   writeFile('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     addresses.map(address=>'<url><loc>' + escape(site+address) + '</loc></url>').join('') + '</urlset>\n');
 }

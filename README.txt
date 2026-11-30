@@ -18,11 +18,9 @@ available if its JavaScript or data request fails.
 
 Homepage footer
   Set githubUrl in homepage.mjs to the public repository or maintainer profile.
-  Set issueUrl to a verified public issue tracker or reporting form.
-  Alternatively, for Netlify hosting, enable Form detection in Netlify, set
-  netlifyIssueForm to true in homepage.mjs, and rebuild/redeploy. Reports then
-  arrive in the Netlify Forms dashboard as examwhen-issue. With neither option
-  configured, the report page explains that this deployment cannot receive reports.
+  The Report an issue page submits to Formspree. The public endpoint and subject
+  are configured in report.mjs. In Formspree, enable an email notification and
+  choose the verified recipient. The email field supplies the Reply-To address.
 
 Initial import
 The published 22 Oct 2026 notice (posted 23 Oct) supplies the base B.E./B.Tech.
