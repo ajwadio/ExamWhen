@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {PICKER_UNIVERSITIES, pickerUrl, pickerContext, semesterPickerContext, timetableScope, applicableSchedules} from './selection.mjs';
+import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, applicableSchedules} from './selection.mjs';
 import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 
@@ -8,9 +8,17 @@ const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
 const home = file('index.html');
 const directory = file('timetables/index.html');
-assert.match(home, /KTU, VTU, and Anna University/);
+assert.match(home, /KTU and VTU/);
 assert.match(home, /<a href="\/timetables\/">/);
 assert.match(directory, /data-page="directory"/);
+assert.ok(directory.includes(universityNames));
+for (const {id,label,enabled} of UNIVERSITIES) {
+  if (enabled!==false) continue;
+  assert.ok(!directory.includes(label));
+  assert.ok(!fs.existsSync('dist/' + id));
+  assert.ok(!fs.existsSync('dist/data/' + id));
+  assert.ok(fs.existsSync('public/data/' + id + '/index.json'));
+}
 
 for (const {id} of PICKER_UNIVERSITIES) {
   const index = json('data/' + id + '/index.json');
@@ -63,10 +71,12 @@ for (const {id} of PICKER_UNIVERSITIES) {
     }
   }
 }
-const anna = file('anna-university/affiliated/r2017/s3/agriculture-engineering-108/nov-dec-2026-registered-papers/index.html');
-assert.match(anna, /MF8491/);
-assert.match(anna, /<time datetime="2026-12-07">/);
-assert.match(anna, /Official addition/);
+if (PICKER_UNIVERSITIES.some(({id})=>id==='anna-university')) {
+  const anna = file('anna-university/affiliated/r2017/s3/agriculture-engineering-108/nov-dec-2026-registered-papers/index.html');
+  assert.match(anna, /MF8491/);
+  assert.match(anna, /<time datetime="2026-12-07">/);
+  assert.match(anna, /Official addition/);
+}
 assert.equal(examDateTime('2026-12-07'), '2026-12-07');
 assert.equal(examDateTime('2026-12-07','14:00'), '2026-12-07T14:00:00+05:30');
 assert.equal(dateKey(Date.parse('2026-12-06T18:29:59Z')), '2026-12-06');

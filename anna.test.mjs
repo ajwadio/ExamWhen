@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {nextExam,examDaysAway,parseRoute,validateTimetable,officialDate} from './timetable-data.mjs';
+import {nextExam,examDaysAway,parseRoute,validateTimetable,officialDate,resolveExams} from './timetable-data.mjs';
 const entries=JSON.parse(fs.readFileSync('public/data/anna-university/index.json'));
 const read=entry=>JSON.parse(fs.readFileSync('public/data'+entry.path+'.json'));
 assert.equal(new Set(entries.map(item=>item.path)).size,entries.length);
@@ -18,11 +18,38 @@ for(const entry of entries) {
   assert.equal(data.selectionMode,entry.mode);
   assert.ok(data.exams.every(exam=>exam.sourcePages[0]>0&&exam.evidence.sha256.length===64));
   if(entry.mode==='regular') assert.ok(data.exams.every(exam=>exam.curriculumEvidence?.page>0));
-  if(entry.mode==='regular'&&entry.semester===7) assert.match(data.coverageNote,/internship/);
+  if(entry.mode==='regular'&&entry.semester===7) {
+    assert.match(data.coverageNote,/internship/);
+    assert.deepEqual(data.choiceGroups.map(group=>group.label),['Open Elective II','Open Elective III','Open Elective IV']);
+    const registered = new Map(read({path:data.registeredPapersPath}).exams.map(paper=>[paper.code,paper]));
+    for (const group of data.choiceGroups) {
+      assert.equal(group.kind,'open-elective');
+      assert.ok(group.options.length>0);
+      for (const {curriculumEvidence,...paper} of group.options) {
+        assert.equal(curriculumEvidence.url,data.curriculumSource);
+        assert.ok(curriculumEvidence.page>0);
+        assert.deepEqual(paper,registered.get(paper.code));
+      }
+    }
+  }
 }
 const r2021 = read(regular.find(item=>item.branch==='cse'&&item.semester===5));
 assert.deepEqual(r2021.exams.map(row=>row.code),['CB3491','CS3591','CS3501','CS3551']);
 assert.ok(r2021.registeredPapersPath.endsWith('-registered-papers'));
+assert.deepEqual(r2021.choiceGroups,[]);
+const itS7=read(regular.find(item=>item.branch==='it'&&item.semester===7));
+const itElective=resolveExams(itS7).find(paper=>paper.choiceGroup==='open-elective-iii');
+assert.equal(itElective.date,'2026-11-30');
+assert.equal(itElective.session,'FN');
+assert.equal(itElective.needsChoice,true);
+const civilS7=read(regular.find(item=>item.branch==='civil'&&item.semester===7));
+const civilElective=civilS7.choiceGroups[0];
+assert.ok(!resolveExams(civilS7).some(paper=>paper.choiceGroup===civilElective.id));
+for (const option of civilElective.options) {
+  const chosen=resolveExams(civilS7,{[civilElective.id]:option.code}).find(paper=>paper.choiceGroup===civilElective.id);
+  assert.equal(chosen.date,option.date);
+  assert.equal(chosen.session,option.session);
+}
 const cse=read(entries.find(item=>item.branch==='cse'&&item.regulation==='2025'&&item.semester===1&&item.mode==='regular'));
 assert.equal(cse.branch.programmeCode,'104');
 assert.deepEqual(officialDate(cse),{label:'Revised',value:'2026-10-27'});

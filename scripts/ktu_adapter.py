@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 PORTAL = "https://ktu.edu.in/Menu/announcements"
 DISCOVERY_URLS = (PORTAL, "https://ktu.edu.in/exam/notification")
+DISCOVERY_UNAVAILABLE = "KTU announcements require the public browser's verification flow. No machine-readable official listing was available."
 HOSTS = {"ktu.edu.in", "www.ktu.edu.in", "app.ktu.edu.in", "api.ktu.edu.in"}
 CODE = re.compile(r"\b([A-Z]{5}\d{3})\s*[-–]\s*([^\r\n]+)")
 SESSION = re.compile(r"(?m)^\s*([A-Z]\d?)\s+(\d{2}[.\-/]\d{2}[.\-/]\d{4})\s+"
@@ -58,7 +59,7 @@ def discover(fetch, links, configured):
         except (OSError, ValueError) as error:
             errors.append(f"{url}: {type(error).__name__}")
     if not open_listing:
-        errors.append("KTU announcements require the public browser's verification flow. No machine-readable official listing was available.")
+        errors.append(DISCOVERY_UNAVAILABLE)
     for entry in configured:
         fields = {key:entry[key] for key in ("officialDate","activeUntil") if key in entry}
         rows.append(notice(entry["url"],entry["title"],entry["pdfs"],entry.get("id"),**fields))

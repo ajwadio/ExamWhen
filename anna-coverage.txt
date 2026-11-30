@@ -26,8 +26,11 @@ Availability is branch-specific. These counts do not imply that Regulation
 The July–November 2026 academic schedule and each regulation's admission
 window determine the standard cohort mapping. Revised R2021 curricula allow
 some S7 theory to move to S8 for an internship-first plan. The new R2021
-regular routes therefore list fixed theory papers and point to available
-hall-ticket paper lists for other registrations.
+regular routes list fixed theory papers. The eight R2021 S7 routes also
+cross-reference the programme's Open Elective II–IV catalogues with its
+CoE S7 exam list by course code. When options have different sessions, the
+row shows a date only after selection. In these curricula, Open Elective I
+belongs to S6. Hall-ticket lists remain available for other registrations.
 
 Official sources checked
 https://aucoe.annauniv.edu/timetable.php

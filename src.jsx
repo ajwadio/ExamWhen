@@ -101,7 +101,7 @@ function Countdown({exams, showYear, emptySchedule, selectSupplyPapers}) {
     <VStack gap={3}>
       {exam ? <>
         <Text type="supporting" className="eyebrow">{ongoing ? 'Exam in progress · time until finish' : exam.startTime ? 'Time until next exam' : 'Days until exam date'}</Text>
-        <Heading level={2}>{title(exam.name)}</Heading>
+        <Heading level={2}>{exam.needsChoice ? exam.name : title(exam.name)}</Heading>
         <Text type="supporting">{day(exam.date)}, <ExamDate value={exam.date} showYear={showYear}/> · {exam.startTime
           ? <><ExamTime exam={exam}/> IST</>
           : <>{sessionLabel(exam.session)} · exact time pending</>}{exam.slot ? ' · Slot ' + exam.slot : ''}</Text>
@@ -131,6 +131,12 @@ function FooterClock() {
 }
 
 function ChoiceSelector({group,value,onChange}) {
+  if (group.kind==='open-elective') return <Selector label={group.label} isLabelHidden size="sm"
+    placeholder="Choose your open elective" searchPlaceholder="Search by course name or code"
+    hasSearch hasClear presentation="adaptive" value={value || null}
+    options={group.options.map(exam=>({value:exam.code,label:exam.code+' · '+title(exam.name)}))}
+    onChange={onChange} containerClassName="elective"/>;
+
   return <Selector label={group.label} isLabelHidden size="sm"
     placeholder={group.kind==='programme-elective' ? 'Choose your elective' : 'Choose your registered paper'}
     value={value||''} options={group.options.map(exam=>({value:exam.code,label:title(exam.name)}))}
@@ -144,6 +150,8 @@ function SourceLinks({data}) {
     {source.noticeUrl && <a href={source.noticeUrl} target="_blank" rel="noopener noreferrer">Official notice</a>}
     {source.noticeUrl && pdf && ' · '}
     {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer">{source.url ? 'Source PDF' : 'Source PDF (archived copy)'}</a>}
+    {data.curriculumSource && data.choiceGroups.some(group=>group.kind==='open-elective') &&
+      <> · <a href={data.curriculumSource} target="_blank" rel="noopener noreferrer">Elective curriculum</a></>}
     {data.universityId === 'anna-university' && source.history?.map((item,index)=><React.Fragment key={item.url}>
       {' · '}<a href={item.url} target="_blank" rel="noopener noreferrer">
         {item.kind==='addition' ? 'Official addition' : 'Official amendment'}{index ? ' ' + (index+1) : ''}
@@ -154,26 +162,31 @@ function SourceLinks({data}) {
 
 function ExamRow({exam, today, now, showYear, group, selected, choose, remove}) {
   const current = exam.date === today;
-  const name = title(exam.name);
+  const openElective = group?.kind === 'open-elective';
+  const name = openElective && !exam.code ? group.label : title(exam.name);
   return <tr role="row" className={`exam-row ${current ? 'today' : ''}`} aria-current={current ? 'date' : undefined}>
-    <td role="cell" className="date-cell"><VStack gap={1} className="date-and-day"><ExamDate value={exam.date} showYear={showYear} withDay/></VStack></td>
+    <td role="cell" className="date-cell"><VStack gap={1} className="date-and-day">
+      {exam.date ? <ExamDate value={exam.date} showYear={showYear} withDay/> : <Text type="supporting">Choose a paper</Text>}
+    </VStack></td>
     <th role="rowheader" scope="row" className="subject-cell">
       <VStack gap={2}>
         <HStack vAlign="center" gap={2}><Text className="exam-marker" aria-hidden="true">◆</Text><Text type="label">{name}</Text></HStack>
-        <Text type="code" color="secondary">{exam.code||exam.pattern||'Select registered paper'}{exam.slot?' · Slot '+exam.slot:''}</Text>
+        {(!openElective || exam.code) && <Text type="code" color="secondary">
+          {exam.code||exam.pattern||'Select registered paper'}{openElective ? ' · '+group.label : exam.slot?' · Slot '+exam.slot:''}
+        </Text>}
         {group && <ChoiceSelector group={group} value={selected} onChange={value=>choose(group,value)}/>}
         {exam.isUnresolved && <Text type="supporting" className="choice-note">Check your registered subject code.</Text>}
-        {exam.needsChoice && <Text type="supporting" className="choice-note">{group.kind==='programme-elective'
+        {exam.needsChoice && !openElective && <Text type="supporting" className="choice-note">{group.kind==='programme-elective'
           ? 'Select your elective; all listed options share this session.' : 'Confirm the common paper assigned by your college.'}</Text>}
       </VStack>
     </th>
     <td role="cell" className="time-cell">
       <Text type="supporting" className="mobile-field" aria-hidden="true">Time · IST</Text>
-      {exam.startTime ? <><ExamTime exam={exam}/>{exam.endTime && <Text type="supporting"> to <ExamTime exam={exam} end/></Text>}</> :
+      {!exam.date ? '—' : exam.startTime ? <><ExamTime exam={exam}/>{exam.endTime && <Text type="supporting"> to <ExamTime exam={exam} end/></Text>}</> :
         <>{sessionLabel(exam.session)}<Text type="supporting" className="pending-time">Exact time pending</Text></>}
     </td>
     <td role="cell" className="remaining"><Text type="supporting" className="mobile-field" aria-hidden="true">Time left</Text>
-      <Text type="label" hasTabularNumbers>{remaining(exam,now,today)}</Text>
+      <Text type="label" hasTabularNumbers>{exam.date ? remaining(exam,now,today) : '—'}</Text>
     </td>
     {remove && <td role="cell" className="action-cell"><IconButton id={removeButtonId(exam.id)} className="paper-remove"
       icon={<Icon icon="close"/>} label={['Remove',exam.code,name].filter(Boolean).join(' ')}
@@ -211,6 +224,10 @@ function NoticeRow({notice, showYear, registered}) {
 }
 
 function Schedule({exams,data,preferences,choose,remove,registered,expanded,today,now,showYear}) {
+  const scheduledChoices = new Set(exams.map(exam=>exam.choiceGroup));
+  const undatedElectives = data.choiceGroups
+    .filter(group=>group.kind==='open-elective' && !scheduledChoices.has(group.id))
+    .map(group=>({name:group.label,choiceGroup:group.id}));
   const rows = useMemo(() => {
     const byDate = new Map();
     for (const exam of exams) {
@@ -220,7 +237,7 @@ function Schedule({exams,data,preferences,choose,remove,registered,expanded,toda
     return calendarDays(exams,today).flatMap(value=>byDate.get(value) || [value]);
   }, [exams,today]);
   return <section id="daily-schedule" className={registered ? 'schedule schedule--removable' : 'schedule'} aria-label="Daily exam and preparation timeline" tabIndex={rows.length ? 0 : undefined}>
-    {(rows.length>0 || data.additionalNotices?.length>0) && <table role="table" className="schedule-table">
+    {(rows.length>0 || undatedElectives.length>0 || data.additionalNotices?.length>0) && <table role="table" className="schedule-table">
       <caption className="sr-only">Exam schedule</caption>
       <thead role="rowgroup"><tr role="row" className="column-head">
         <th scope="col" role="columnheader">Date / day</th>
@@ -230,11 +247,11 @@ function Schedule({exams,data,preferences,choose,remove,registered,expanded,toda
         {registered && <th scope="col" role="columnheader" className="action-cell"><span className="sr-only">Actions</span></th>}
       </tr></thead>
       <tbody role="rowgroup" data-preparation-expanded={expanded}>
-        {rows.map(item=>{
+        {[...rows,...undatedElectives].map(item=>{
           if (typeof item==='string') return <PreparationRow key={item} value={item} today={today}
             showYear={showYear} registered={registered} expanded={expanded}/>;
           const group = data.choiceGroups.find(option=>option.id===item.choiceGroup);
-          return <ExamRow key={item.id} exam={item} today={today} now={now} showYear={showYear} group={group}
+          return <ExamRow key={item.choiceGroup || item.id} exam={item} today={today} now={now} showYear={showYear} group={group}
             selected={group && preferences[group.id]} choose={choose} remove={registered ? remove : undefined}/>;
         })}
         {data.additionalNotices?.map(notice=><NoticeRow key={notice.id} notice={notice} showYear={showYear} registered={registered}/>)}
@@ -266,7 +283,8 @@ function TimetableContent({data,theme,registered}) {
   const publication = officialDate(data);
   const coverageNote = timetableCoverageNote(data);
   const sameSession = registered && exams.length > new Set(exams.map(exam=>exam.date+' '+(exam.startTime||exam.session))).size;
-  const unselected = data.choiceGroups.filter(group=>!group.options.some(option=>option.code===preferences[group.id]));
+  const unselected = data.choiceGroups.filter(group=>group.kind!=='open-elective' &&
+    !group.options.some(option=>option.code===preferences[group.id]));
 
   useEffect(()=>{
     try {localStorage.setItem(key,JSON.stringify(preferences));} catch {}
@@ -339,7 +357,7 @@ function TimetableContent({data,theme,registered}) {
         {(data.source.url || data.source.archivedPdf || data.source.noticeUrl) && <SourceLinks data={data}/>}
         {coverageNote && <Text type="supporting" className="publication">{coverageNote}</Text>}
         {data.registeredPapersPath && <Text type="supporting" className="publication"><a href={data.registeredPapersPath+'/'}>
-          View electives and hall-ticket papers
+          View all hall-ticket papers
         </a></Text>}
       </VStack>
       <Countdown exams={exams} showYear={showYear} emptySchedule={emptySchedule} selectSupplyPapers={supply&&!exams.length}/>
@@ -372,7 +390,7 @@ function TimetableContent({data,theme,registered}) {
         </details>}
         <Schedule exams={supply&&!exams.length ? allExams : exams} data={data} preferences={preferences} choose={choose} remove={removePaper}
           registered={registered} expanded={expanded&&(!supply||exams.length>0)} today={today} now={now} showYear={showYear}/>
-        {data.choiceGroups.filter(group=>!exams.some(exam=>exam.choiceGroup===group.id)).map(group=><VStack key={group.id} gap={2} className="schedule-choices">
+        {data.choiceGroups.filter(group=>group.kind!=='open-elective' && !exams.some(exam=>exam.choiceGroup===group.id)).map(group=><VStack key={group.id} gap={2} className="schedule-choices">
           <Text>{group.label} · choose a paper to confirm its date</Text>
           <ChoiceSelector group={group} value={preferences[group.id]} onChange={value=>choose(group,value)}/>
         </VStack>)}

@@ -148,8 +148,10 @@ Anna University
 The Anna University picker covers non-autonomous affiliated B.E./B.Tech.
 full-time students. The November/December 2026 regular picker offers S1 and
 S3 (R2025) and S5 and S7 (R2021) for eight priority programmes. These lists
-contain verified theory papers, and R2021 electives and internship-specific
-S7/S8 schedules should be checked against the hall ticket. Choose Arrears &
+contain verified theory papers. R2021 S7 also includes searchable Open
+Electives II–IV based on the programme's curriculum and published exam list.
+Check the hall ticket for professional electives, college offerings and
+internship-specific S7/S8 schedules. Choose Arrears &
 hall-ticket papers for mixed official lists and their even-semester papers.
 The regular picker opens the timetable directly when only one verified option
 applies. Multiple matching schedules use an inline regulation or scheme
@@ -163,7 +165,8 @@ include arrears, elective papers and papers from other registration paths.
 
 Local manual run:
   python scripts/vtu_monitor.py --university anna --no-ai
-The shared workflow runs Anna, KTU and VTU independently. Anna reads the
+Anna University is temporarily disabled in the public site and scheduled
+workflow. Its source data and local monitor are retained. Anna reads the
 aucoe.annauniv.edu affiliated timetable and notifications, checks robots rules
 and tracks PDF hashes. Anna uses anna-monitor-state and
 automation/anna-timetable-review. A failed source check does not advance the

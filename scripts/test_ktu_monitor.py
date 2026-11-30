@@ -26,6 +26,17 @@ class KtuTests(unittest.TestCase):
         self.assertFalse(accessible)
         self.assertIn("verification flow",errors[-1])
 
+    def test_browser_verification_does_not_mark_a_successful_check(self):
+        with TemporaryDirectory() as folder:
+            state = Path(folder) / "state.json"
+            with patch.object(ktu, "discover", return_value=([], [ktu.DISCOVERY_UNAVAILABLE], False)):
+                self.assertEqual(monitor.monitor(state, state.parent / "review", 1, False, "ktu"), 75)
+            snapshot = json.loads(state.read_text())
+            self.assertEqual(snapshot["discoveryStatus"], "official-listing-unavailable")
+            self.assertNotIn("lastSuccessfulCheck", snapshot)
+            with patch.object(ktu, "discover", return_value=([], [ktu.DISCOVERY_UNAVAILABLE, "Source failed"], False)):
+                self.assertEqual(monitor.monitor(state, state.parent / "review", 1, False, "ktu"), 1)
+
     def test_deterministic_slots_and_scope(self):
         rows = monitor.validate_rows(ktu.deterministic_rows(PAGES),len(PAGES))
         self.assertEqual([(r["pattern"],r["start"]) for r in rows],[("PCITT501","13:30"),("PCITT502","14:00")])
