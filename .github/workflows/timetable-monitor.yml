@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        university: [vtu, ktu, anna]
+        university: [vtu, ktu]
     env:
       UNIVERSITY: ${{ matrix.university }}
     runs-on: ubuntu-latest
@@ -28,12 +28,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r scripts/vtu-requirements.txt
-      - if: matrix.university == 'anna'
-        run: pip install -r scripts/anna-requirements.txt
       - name: Read durable state
         run: |
           mkdir -p .${UNIVERSITY}-work
@@ -50,14 +49,19 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
-          ANNA_GEMINI_FALLBACK_MODEL: ${{ vars.ANNA_GEMINI_FALLBACK_MODEL }}
           ARCHIVE_PAGES: ${{ inputs.archive_pages }}
         run: |
           if [ -z "$ARCHIVE_PAGES" ]; then
             ARCHIVE_PAGES=1
             if [ "$(date -u +%H)" = 00 ]; then ARCHIVE_PAGES=3; fi
           fi
-          python scripts/vtu_monitor.py --university "$UNIVERSITY" --archive-pages "$ARCHIVE_PAGES"
+          status=0
+          python scripts/vtu_monitor.py --university "$UNIVERSITY" --archive-pages "$ARCHIVE_PAGES" || status=$?
+          if [ "$UNIVERSITY" = ktu ] && [ "$status" = 75 ]; then
+            echo 'KTU requires browser verification. Check the [official announcements](https://ktu.edu.in/Menu/announcements) manually.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            exit "$status"
+          fi
       - name: Open or update review pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -87,7 +91,15 @@ jobs:
           fi
           git push origin "HEAD:refs/heads/$branch"
           if [ -z "$pr" ]; then
-            gh pr create --draft --base "$BASE_BRANCH" --head "$branch" --title "Review $UNIVERSITY timetable changes" --body "Review each proposed row against its official university PDF and programme catalogue. Files under review/$UNIVERSITY include scope, source hashes, comparisons and unresolved mappings. Promote only verified datasets into public/data before requesting approval."
+            if result=$(gh pr create --draft --base "$BASE_BRANCH" --head "$branch" --title "Review $UNIVERSITY timetable changes" --body "Review each proposed row against its official university PDF and programme catalogue. Files under review/$UNIVERSITY include scope, source hashes, comparisons and unresolved mappings. Promote only verified datasets into public/data before requesting approval." 2>&1); then
+              echo "$result"
+            elif [[ "$result" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+              echo "::warning::Review branch saved. Repository policy requires a maintainer to open the PR."
+              echo "[$UNIVERSITY: Open the review pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE_BRANCH...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$result" >&2
+              exit 1
+            fi
           fi
       - name: Persist monitor state
         run: |

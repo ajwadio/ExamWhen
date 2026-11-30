@@ -8,7 +8,7 @@ import {HStack} from '@astryxdesign/core/HStack';
 import {Link} from '@astryxdesign/core/Link';
 import {examwhenTheme} from './examwhen.js';
 import {useThemeChoice} from './app-theme.js';
-import {BRANCHES, PICKER_UNIVERSITIES, pickerUrl, pickerContext, semesterPickerContext, applicableSchedules, examModeLabels} from './selection.mjs';
+import {BRANCHES, PICKER_UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, applicableSchedules, examModeLabels} from './selection.mjs';
 import {homeLinks, taglines} from './homepage.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import './examwhen.css';
@@ -295,12 +295,10 @@ export default function Landing() {
 
   const picker = <VStack as="main" className={isArrearsBranchPicker ? 'landing landing--arrears' : 'landing'}
       vAlign="center" hAlign="center">
-      <VStack className="composition" gap={isArrearsBranchPicker ? 6 : 10} hAlign="center">
+      <VStack className="composition" gap={10} hAlign="center">
         <Heading level={1} className="wordmark" justify="center" aria-describedby={university ? undefined : 'home-description'}>ExamWhen<em>?</em></Heading>
-        {!university && <>
-          <Text id="home-description" className="home-description">Exam timetables for KTU, VTU, and Anna University.</Text>
-          <HomeTaglines/>
-        </>}
+        {!university && <Text id="home-description" className="home-description">Exam timetables for {universityNames}.</Text>}
+        <HomeTaglines/>
         <VStack as="section" className="picker" gap={isArrearsBranchPicker ? 3 : 5} aria-labelledby="picker-label">
           <HStack id="picker-label" className="picker-bar" hAlign="center" vAlign="center" gap={2} tabIndex={-1}>
             {crumb && <><Button className="semester-crumb" variant="ghost" size="lg" label={backLabel}
@@ -369,22 +367,22 @@ export default function Landing() {
               {isAnna && cycle && <Text type="supporting">{cycle.label}</Text>}
             </HStack>
           </VStack>
+          {canExpand && <HStack as="section" id="anna-arrears-branches" ref={extraOptions}
+            className="choices anna-branches arrears-extra" aria-label="More branches" hidden={!isExpanded}>
+            {isExpanded && choices.slice(collapsedBranchCount).map(option => renderChoice(option, true))}
+          </HStack>}
         </VStack>
-        {canExpand && <HStack as="section" id="anna-arrears-branches" ref={extraOptions}
-          className="choices anna-branches arrears-extra" aria-label="More branches" hidden={!isExpanded}>
-          {isExpanded && choices.slice(collapsedBranchCount).map(option => renderChoice(option, true))}
-        </HStack>}
       </VStack>
     </VStack>;
 
   return <Theme theme={examwhenTheme} mode={themeMode}>
-    {university ? picker : <VStack className="home-shell">
+    <VStack className="home-shell">
       {picker}
-      <VStack as="footer" className="home-footer" hAlign="center">
+      <VStack as="footer" className="home-footer" hAlign="center" inert={Boolean(university)}>
         <HStack as="nav" className="home-links" aria-label="Site information" hAlign="center" wrap="wrap">
           {homeLinks.map(([label, href, external]) => <Link key={label} href={href} className="home-link" isStandalone isExternalLink={external}>{label}</Link>)}
         </HStack>
       </VStack>
-    </VStack>}
+    </VStack>
   </Theme>;
 }

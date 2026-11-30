@@ -22,7 +22,7 @@ export function resolveExams(data, preferences={}) {
     const option=group.options.find(o=>o.code===preferences[group.id]);
     if (option) rows.push({...option,choiceGroup:group.id});
     else {
-      const sameSession=group.options.every(o=>['date','startTime','endTime'].every(k=>o[k]===group.options[0][k]));
+      const sameSession=group.options.every(o=>['date','session','startTime','endTime'].every(k=>o[k]===group.options[0][k]));
       if(sameSession) rows.push({...group.options[0],id:group.id,code:null,name:group.label,choiceGroup:group.id,needsChoice:true});
       // Different sessions stay unresolved until a student selects a paper.
     }

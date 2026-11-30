@@ -577,6 +577,8 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
     for error in errors:
         print(f"::warning::{error}")
     print(f"{university.upper()}: checked {len(discovered)} notices. {len(errors)} source or processing failures.")
+    if university == "ktu" and errors == [ktu_adapter.DISCOVERY_UNAVAILABLE]:
+        return 75  # Browser verification required; the check did not succeed.
     return bool(errors)
 
 

@@ -12,11 +12,14 @@ from anna_backfill import dataset, unique_papers, write_json
 TABLE = re.compile(r"^SEMESTER\s+(V|VII\s*/\s*VIII\s*\*)$", re.I)
 END = re.compile(r"^(?:PRACTICALS|TOTAL|SEMESTER|\*If|& Mandatory)\b", re.I)
 COURSE = re.compile(r"^\d+\.?\s+([A-Z]{2}\s*\d{2}\s*\d{2})\s{2,}\S")
+OPEN_TABLE = re.compile(r"OPEN ELECTIVES?\s*[–-]?\s*(I AND II|IV|III|II|I)", re.I)
+OPEN_COURSE = re.compile(r"^(?:\d+\.?\s+)?([A-Z]{2,3}\s*\d{3,4})\s+.+?\s+OEC\s+\d")
+OPEN_END = re.compile(r"^(?:VALUE ADDED|MANDATORY|VERTICALS\s+FOR|AUDIT|SYLLABUS|HONOURS)", re.I)
 
 
-def theory_codes(file):
+def theory_codes(pages):
     semesters = {}
-    for page, pdf_page in enumerate(PdfReader(file).pages[:15], 1):
+    for page, pdf_page in enumerate(pages[:15], 1):
         target, theory = None, False
         for raw in pdf_page.extract_text(extraction_mode="layout").splitlines():
             line = raw.strip()
@@ -31,8 +34,42 @@ def theory_codes(file):
                 code = re.sub(r"\s+", "", match[1])
                 semesters.setdefault(target, {})[code] = page
     if set(semesters) != {5, 7}:
-        raise ValueError(f"Expected both verified theory sections in {file}")
+        raise ValueError("Expected both verified theory sections in the curriculum")
     return semesters
+
+
+def open_elective_groups(pages, exams, fixed_codes, curriculum_url):
+    catalogues = {}
+    slots = ()
+    for page, pdf_page in enumerate(pages[:24], 1):
+        for raw in pdf_page.extract_text(extraction_mode="layout").splitlines():
+            line = raw.strip()
+            if heading := OPEN_TABLE.fullmatch(line):
+                # Civil, EEE and ME share an emerging-technologies catalogue for I and II.
+                slots = heading[1].upper().split(" AND ")
+            elif OPEN_END.match(line):
+                slots = ()
+            elif slots and (course := OPEN_COURSE.match(line)):
+                code = re.sub(r"\s+", "", course[1])
+                for slot in slots:
+                    catalogues.setdefault(slot, {})[code] = page
+
+    groups = []
+    used_codes = set(fixed_codes)
+    # Elective I is in Semester VI in these curricula.
+    for slot in ("II", "III", "IV"):
+        catalogue = catalogues[slot]
+        options = unique_papers([
+            {**paper, "curriculumEvidence": {"url": curriculum_url, "page": catalogue[paper["code"]]}}
+            for paper in exams if paper["code"] in catalogue
+        ])
+        codes = {paper["code"] for paper in options}
+        if not codes or codes & used_codes:
+            raise ValueError(f"Missing or overlapping published papers for Open Elective {slot}")
+        used_codes.update(codes)
+        groups.append({"id": f"open-elective-{slot.lower()}", "label": f"Open Elective {slot}",
+                       "kind": "open-elective", "options": options})
+    return groups
 
 
 def add_regular_routes(downloads, timetable, public):
@@ -49,7 +86,8 @@ def add_regular_routes(downloads, timetable, public):
     verified = []
     for programme, (branch, _) in PRIORITY.items():
         curriculum_url = links[branch]
-        for semester, required in theory_codes(downloads/(branch+".pdf")).items():
+        pages = PdfReader(downloads/(branch+".pdf")).pages
+        for semester, required in theory_codes(pages).items():
             candidates = [(key, papers) for key, papers in groups.items() if key[0] == programme and key[2] == semester]
             if len(candidates) != 1:
                 raise ValueError(f"Unexpected programme mapping for {branch} S{semester}")
@@ -59,14 +97,18 @@ def add_regular_routes(downloads, timetable, public):
                 raise ValueError(f"Insufficient official timetable evidence for {branch} S{semester}")
             papers = [{**row, "curriculumEvidence": {"url": curriculum_url, "page": required[row["code"]]}} for row in rows]
             entry, data = dataset(source, key, papers, False, curriculum_url)
-            data["coverageNote"] = (
-                "Verified fixed theory papers only. Check your hall ticket for electives and practicals."
-                + (" If your college schedules the internship in Semester 7, the theory papers move to Semester 8."
-                   if semester == 7 else "")
-            )
             registered_path = entry["path"].removesuffix("-regular") + "-registered-papers"
             if registered_path in linked:
                 data["registeredPapersPath"] = registered_path
+            data["coverageNote"] = "Verified fixed theory papers only. Check your hall ticket for electives and practicals."
+            if semester == 7:
+                registered_data = json.loads((public / ("data"+registered_path+".json")).read_text(encoding="utf-8"))
+                data["choiceGroups"] = open_elective_groups(pages, registered_data["exams"], required, curriculum_url)
+                data["source"]["history"] = registered_data["source"].get("history", [])
+                data["coverageNote"] = (
+                    "Choose the open electives listed on your hall ticket. Check it for professional electives and practicals. "
+                    "If your college schedules the internship in Semester 7, the theory papers move to Semester 8."
+                )
             verified.append((entry,data))
 
     generated_paths = {entry["path"] for entry,_ in verified}

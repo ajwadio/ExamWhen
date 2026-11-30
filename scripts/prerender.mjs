@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {PICKER_UNIVERSITIES, pickerUrl, timetableScope} from '../selection.mjs';
+import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, timetableScope} from '../selection.mjs';
 import {timetableCoverageNote, examDateTime, parseRoute, validateTimetable} from '../timetable-data.mjs';
 import {isPublishedVtu} from '../vtu-picker.mjs';
 import {homeLinks, githubUrl, issueUrl, netlifyIssueForm} from '../homepage.mjs';
@@ -22,7 +22,10 @@ const publishedVtu = vtu.filter(entry => {
   return true;
 });
 const catalogues = {ktu, vtu: publishedVtu, 'anna-university': annaUniversity};
-const routes = Object.values(catalogues).flat().map(entry=>entry.path);
+const routes = PICKER_UNIVERSITIES.flatMap(({id})=>catalogues[id].map(entry=>entry.path));
+for (const {id,enabled} of UNIVERSITIES) {
+  if (enabled===false) fs.rmSync(path.join('dist','data',id),{recursive:true,force:true});
+}
 const datasets = new Map(routes.map(route=>[route,loadData(route)]));
 const cycleSettings = {ktu:ktuCycles,vtu:vtuCycles};
 const currentCycles = {'anna-university':'nov-dec-2026', ktu:ktuCycles.defaultCycle, vtu:vtuCycles.defaultCycle};
@@ -96,7 +99,7 @@ function siteInfo(address, title, description, content) {
 
 siteInfo('/about/', 'About ExamWhen?', 'An independent exam timetable tool for students.',
   '<p>ExamWhen? is an independent project that helps students find exam timetables, see how long they have until the next paper, and plan study days.</p>' +
-  '<p>We compile timetable information from official university sources. The university’s official documents remain authoritative. ExamWhen? is not affiliated with KTU, VTU, or Anna University.</p>');
+  '<p>We compile timetable information from official university sources. The university’s official documents remain authoritative. ExamWhen? is not affiliated with ' + escape(universityNames) + '.</p>');
 
 siteInfo('/privacy/', 'Privacy', 'How ExamWhen? handles browser preferences and issue reports.',
   '<p>ExamWhen? stores your theme, elective choices, selected supply papers, and hidden papers in this browser’s local storage. These settings are specific to this browser. Clear this site’s data in your browser to remove them.</p>' +
@@ -117,7 +120,7 @@ if (!issueUrl) siteInfo('/report/', 'Report an issue', 'Report a wrong exam date
     : '<p>Issue submissions are not available on this copy of ExamWhen? yet.</p>'));
 
 renderPage('/timetables/', 'directory', 'Published Exam Timetables · ExamWhen?',
-  'Browse verified published examination timetables for KTU, VTU, and Anna University.',
+  'Browse verified published examination timetables for ' + universityNames + '.',
   '<nav>' + link('/', 'ExamWhen? home') + '</nav><h1>Published timetables</h1><nav class="published-links" aria-label="Universities">' +
   PICKER_UNIVERSITIES.map(({id,label})=>link('#' + id,label)).join('') + '</nav>' + directory.join(''));
 
@@ -147,13 +150,14 @@ for (const route of routes) {
   const sources = [
     data.source.noticeUrl && link(data.source.noticeUrl,'Official notice'),
     pdf && link(pdf, data.source.url ? 'Source PDF' : 'Source PDF (archived copy)'),
+    data.curriculumSource && data.choiceGroups.some(group=>group.kind==='open-elective') && link(data.curriculumSource,'Elective curriculum'),
     ...(data.universityId === 'anna-university' ? (data.source.history || []).map(entry =>
       link(entry.url, entry.kind === 'addition' ? 'Official addition' : 'Official amendment')) : []),
   ].filter(Boolean);
   renderPage(route + '/', 'timetable', title, description,
     '<nav class="published-links" aria-label="Timetable navigation">' +
     link(pickerUrl(timetableScope(data)), 'Choose another branch') +
-    (data.registeredPapersPath ? link(data.registeredPapersPath+'/', 'View electives and hall-ticket papers') : '') +
+    (data.registeredPapersPath ? link(data.registeredPapersPath+'/', 'View all hall-ticket papers') : '') +
     link('/timetables/#' + universityId, 'Browse published timetables') + '</nav>' +
     '<h1>' + escape(title) + '</h1><p>' + escape(description) + '</p><p>' + escape(timetableCoverageNote(data)) + '</p>' +
     '<p class="published-note">This is the published listing. Personal filters and the live countdown require the interactive view.</p>' +
