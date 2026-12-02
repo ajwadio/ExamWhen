@@ -1,21 +1,24 @@
 # ExamWhen? launch runbook
 
-## Readiness on 2 December 2026
+## Readiness on 3 December 2026
 
 The local build produces 104 approved timetables and 109 indexable pages. It already generated a static timetable and could emit a sitemap and canonicals when given an origin. The launch changes add a production-origin check, robots.txt, a static 404, page-specific social previews, WebSite and WebPage JSON-LD, and an audit of the complete catalogue. The homepage footer links to All timetables. Individual pages link to their semester’s section, show their source status, and share the direct canonical URL. The build copies approved datasets and the source PDFs those datasets reference.
 
-The production hostname did not resolve. Domain ownership, dashboard setup, live HTTP behaviour, search indexing, rankings and field Core Web Vitals remain unverified. The launch changes are local.
+The registrar delegates `examwhen.info` to Cloudflare nameservers. The Workers configuration is ready locally. Check zone activation in the dashboard before connecting the domain. Live HTTPS, search indexing, rankings and field Core Web Vitals remain unverified.
 
 ### Implementation files
 
 - Build and audit in [prerender](../scripts/prerender.mjs), [site-origin validation](../scripts/site-origin.mjs), [production audit](../scripts/verify-site.mjs), [Vite config](../vite.config.js) and [static-build tests](../web-build.test.mjs).
 - Shared timetable identity and sharing in [timetable-data.mjs](../timetable-data.mjs), [src.jsx](../src.jsx), [timetable-entry.jsx](../timetable-entry.jsx) and [style.css](../style.css). The homepage footer link lives in [homepage.mjs](../homepage.mjs).
 - The public template and assets are [index.html](../index.html), [published fallback CSS](../public/published.css), [Cloudflare headers](../public/_headers), [favicon](../public/favicon.png) and [share card](../public/share-card.png). The old SPA rewrite was removed.
-- The [monitor workflow](../.github/workflows/timetable-monitor.yml) reports incomplete access and the last successful check. The [README](../README.txt) links to deployment and manual intake. No exam datasets or dependency versions changed.
+- The [Wrangler configuration](../wrangler.json) deploys the built directory as Worker Static Assets. Wrangler is pinned in the npm lockfile as a development dependency.
+- The [monitor workflow](../.github/workflows/timetable-monitor.yml) reports incomplete access and the last successful check. The [README](../README.txt) links to deployment and manual intake.
 
 ### Local verification and performance
 
 The Node 24.22.3 production and branch-preview builds passed. The JavaScript, static build, SEO audit and 18 Python monitor tests passed. Astryx Doctor reported zero failures and three existing diagnostics. The local Vite production server returned 200 for representative timetables, robots.txt and sitemap.xml, and 404 for unknown routes and disabled university data. The production origin check rejected both a missing origin and a preview hostname.
+
+Wrangler’s local runtime confirmed 200 responses for the homepage, direct timetables, sitemap, CSS, JavaScript, JSON and an archived PDF. It also confirmed custom 404s, 307 redirects for index aliases, and noindex headers on simulated `workers.dev` production and preview hostnames. Mobile Edge verified the countdown, paper removal and Undo, and a timetable without JavaScript. The deployment dry run passed.
 
 Headless Edge tested light and dark themes, a narrow mobile viewport, keyboard scheme changes, breadcrumb and browser navigation, the IST countdown, hide and Undo, refresh, print, share and clipboard fallbacks, elective persistence and a complete schedule without JavaScript. VTU backlog behaviour was exercised with a fixture because the public catalogue has no approved backlog route. The contextual report POST was intercepted in the browser and did not deliver email.
 
@@ -40,31 +43,35 @@ Static styles now keep fallback content in place while the component reset loads
 
 Preserve completed schedules at their established URLs. A materially different exam cycle, scheme or mode gets its own approved URL. Cycle-less KTU routes keep their original exam identity. The directory labels each exam type, scheme and term, and individual timetables display an archive label for cycles outside the university’s configured current cycle.
 
-## Cloudflare Pages setup
+## Cloudflare Workers setup
 
 | Field | Value |
 |---|---|
-| Service | Cloudflare Pages, Free, Git integration |
+| Service | Workers Static Assets, Free, Git integration |
+| Worker name | `examwhen` |
 | Repository | `ajwadio/ExamWhen` |
 | Production branch | `main` |
-| Root directory | Leave blank for repository root |
-| Framework preset | None |
+| Root directory | Repository root (leave at the default) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Build environment | `NODE_VERSION=24.22.3` in Production and Preview |
+| Deploy command | `npx wrangler deploy` |
+| Preview command, if enabled | `npx wrangler preview` |
+| Asset directory | `./dist`, set in `wrangler.json` |
+| Build variable | `NODE_VERSION=24.22.3` in Production and any enabled Preview build settings |
 | Production variable | `SITE_URL=https://examwhen.info` |
-| Preview variable | Leave `SITE_URL` unset |
+| Preview variable | Leave `SITE_URL` unset. The build also ignores it on non-production branches. |
+| Runtime variables | None |
 
-The npm lockfile supplies dependencies. A Pages `main` build verifies `SITE_URL` using the injected `CF_PAGES_BRANCH`. The npm build regenerates the approved KTU catalogue, bundles the frontend, prerenders HTML and audits the production origin and sitemap. The build needs no Python runtime, Gemini key or university portal access. [Pages Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/) · [Build variables](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Node settings](https://developers.cloudflare.com/pages/configuration/build-image/)
+The npm lockfile supplies dependencies. Workers Builds injects `WORKERS_CI=1` and `WORKERS_CI_BRANCH`, which enforce the production origin on `main`. Other Workers Builds emit HTML with `noindex` and omit the production sitemap, canonical, Open Graph URLs and structured data. The build regenerates the approved KTU catalogue, bundles the frontend, prerenders HTML and audits the output. It needs no Python runtime, Gemini key or university portal access. [Build variables](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#environment-variables) · [Node settings](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 
-Expect $0 in monthly hosting costs on Pages Free. It includes static requests, a CDN and HTTPS. The build contains 270 public files and its largest file is about 1.43 MiB. The published limits are 20,000 files, 25 MiB per file, 500 builds a month, one concurrent build per account and a 20-minute build timeout. Domain registration and renewal depend on the registrar. [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) · [Static request allowance](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2wdhbwL52YTheg2uErH2VG/d0db20e0236f2ecc20d2347f531d6816/Intro_to_Cloudflare__2025_.pdf#page=46)
+Static asset requests are free and unlimited on Workers Free. The build contains 270 public files and its largest file is about 1.43 MiB. The Free limits are 20,000 files per version, 25 MiB per file, 3,000 build minutes per month, one concurrent build per account and a 20-minute build timeout. Domain renewal is separate. Wrangler serves the files directly without an application Worker script, storage service or runtime bindings. [Static asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) · [Asset limits](https://developers.cloudflare.com/workers/platform/limits/#static-assets) · [Build limits](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)
 
 ### Steps that require your account
 
-1. Confirm ownership of `examwhen.info`, or register it after comparing first-year and renewal prices. Keep existing DNS records if you already use the domain for mail or other services.
-2. Once the launch changes are on `main`, open **Workers & Pages → Create → Pages → Connect to Git**. Grant GitHub access only to `ajwadio/ExamWhen` and enter the settings above. Verify the first deployment at the assigned `pages.dev` URL. Use branch deployment controls to exclude monitor-state and automation review branches from preview builds.
-3. Add `examwhen.info` as a site in Cloudflare and set the Cloudflare nameservers at the registrar. In the Pages project select **Custom domains → Set up a custom domain**, enter `examwhen.info` and wait for active DNS and a TLS certificate. [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
-4. Check that the custom hostname is indexable and the temporary `pages.dev` host has `X-Robots-Tag: noindex`. Preview deployments also have a platform noindex header. After the custom hostname works, add a **Bulk Redirect** with status **301** from the exact project `pages.dev` hostname to `https://examwhen.info`. Enable subpath matching, **Preserve path suffix** and **Preserve query string**. Leave **Include subdomains** off so branch previews still work. Use the same path-preserving rule for `www` if you add it. Enable **Always Use HTTPS** and check each redirect. [Preview indexing](https://developers.cloudflare.com/pages/configuration/preview-deployments/#preview-indexing-by-search-engines) · [Hostname redirect](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
+1. In Cloudflare, confirm the `examwhen.info` zone is **Active**. Keep DNS records used for mail or other services.
+2. Once the migration reaches GitHub `main`, open **Workers & Pages → Create application → GitHub**. Authorize access to `ajwadio/ExamWhen` and choose the repository. Enter the settings above and select **Save and Deploy**. Add the production variables under **Settings → Build → Build variables and secrets**. If the first build started before the variables were saved, retry it from the Worker’s build history. Verify the first successful build at the assigned `workers.dev` URL. [Connect a new Worker](https://developers.cloudflare.com/workers/ci-cd/builds/#connect-a-new-worker)
+3. In **Settings → Build → Branch control**, set `main` as the production branch and leave **Enable Preview Builds** off initially to avoid builds from monitor and automation branches. If you later enable previews, use the preview command and build variables above. Use the generated `workers.dev` preview URLs, which also receive Cloudflare’s `X-Robots-Tag: noindex` header. [Branch controls](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) · [Worker Previews](https://developers.cloudflare.com/workers/previews/)
+4. In the deployed Worker, select **Settings → Domains & Routes → Add → Custom Domain** and enter `examwhen.info`. Cloudflare provisions the DNS record and TLS certificate. Wait for HTTPS to work before submitting the sitemap. Enable **Always Use HTTPS** in the zone if needed and check the HTTP redirect. If DNS already has a conflicting record, confirm what uses it before replacing it. [Worker Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+5. Verify that pages on the apex lack a blanket `noindex` and that the temporary `workers.dev` hostname sends `X-Robots-Tag: noindex`. After the apex works, you can change `workers_dev` to `false` in `wrangler.json` and redeploy to disable the temporary production hostname. Keep `preview_urls` enabled if you use previews. For an optional `www` hostname, use a permanent redirect that keeps the path and query string. [Static asset headers](https://developers.cloudflare.com/workers/static-assets/headers/#prevent-your-workersdev-urls-showing-in-search-results) · [Preview URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/)
 
 ### Verify the deployment
 
@@ -76,7 +83,9 @@ curl.exe -fsS https://examwhen.info/robots.txt
 curl.exe -fsS https://examwhen.info/sitemap.xml
 ```
 
-Expect 200 for a timetable, 404 for a missing route and a redirect to `/timetables/` for the index-file alias. Verify that the raw HTML contains subject rows, IST timestamps, source links and a canonical matching the sitemap. Test light and dark mode, sharing and no-JavaScript rendering on a phone. Use a mocked report submission unless real delivery is authorized. Test the preview and production headers separately. HTML uses Pages revalidation defaults. Only fingerprinted assets get one-year immutable browser caching, and data responses revalidate. Avoid a zone-wide Cache Everything rule. [Pages serving and caching](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+Expect 200 for a timetable, 404 for a missing route and 307 to `/timetables/` for the index-file alias. Verify that the raw HTML contains subject rows, IST timestamps, source links and a canonical matching the sitemap. Open a source PDF from a timetable. Test light and dark mode, sharing and no-JavaScript rendering on a phone. Use a mocked report submission unless real delivery is authorized. Test preview and production headers separately. HTML and current data revalidate. Only fingerprinted assets get one-year immutable browser caching. Avoid a zone-wide Cache Everything rule. [Worker HTML routing](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) · [Static asset caching](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
+
+Workers Static Assets serves the full PDF for a byte-range request. The archived source PDFs are small enough to serve directly. [Range requests](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/#range-requests)
 
 ### Reproduce locally
 
@@ -87,7 +96,8 @@ npm run build -- --production
 npm test
 npm run test:web
 node scripts/verify-site.mjs
-npm run preview
+npx wrangler deploy --dry-run
+npx wrangler dev --local --ip 127.0.0.1
 ```
 
 ## Search setup and priority pages
@@ -112,7 +122,7 @@ The catalogue lacks a standalone 2024 Scheme S1 regular route, a KTU S8 Supply r
 ## After launch
 
 - **Weekly** Check Search Console’s indexing, sitemap and performance reports. Compare queries, impressions, clicks, CTR and position by timetable page. High impressions with low CTR can point to titles or descriptions worth refining. Add coverage when a real search intent has a verified schedule. Share direct links with relevant class groups and student associations.
-- **After a timetable revision** Review the Actions job summary, candidate data and official PDF. Use the [manual intake instructions](../README.txt) if the KTU listing requires browser verification. Promote only approved data. After the approved commit reaches `main`, wait for Pages and check the public timetable and sitemap. The prior deployment remains available if a build fails.
+- **After a timetable revision** Review the Actions job summary, candidate data and official PDF. Use the [manual intake instructions](../README.txt) if the KTU listing requires browser verification. Promote only approved data. After the approved commit reaches `main`, wait for Workers Builds and check the public timetable and sitemap. A failed build leaves the prior deployment in place.
 - **Optional IndexNow** Once the production domain and deployment-success signal are verified, host the matching public verification key file on the apex. Compare the previous deployed catalogue with the newly deployed one. POST only new, changed, moved or removed approved canonical URLs with the host and key. Inspect responses and respect rate limits. This release makes no submissions and has no key. [IndexNow protocol](https://www.indexnow.org/documentation)
-- **Optional analytics** Before activation, update Privacy to describe Cloudflare Web Analytics. Choose **Pages project → Metrics → Enable Web Analytics** and verify injection on the next deployment. Use visits, page views, paths, referrers, devices and available Web Vitals. Use Search Console for Google search traffic. [Cloudflare Web Analytics setup](https://developers.cloudflare.com/web-analytics/get-started/)
+- **Optional analytics** Before activation, update Privacy to describe Cloudflare Web Analytics. Open **Web Analytics → Add a site**, select the proxied `examwhen.info` hostname, and verify that the analytics beacon loads. Use visits, page views, paths, referrers, devices and available Web Vitals. Use Search Console for Google search traffic. [Cloudflare Web Analytics setup](https://developers.cloudflare.com/web-analytics/get-started/)
 - **Free tools** Search Console and the live HTTP checks are essential. [PageSpeed Insights](https://pagespeed.web.dev/) provides lab and available field data. [Rich Results Test](https://search.google.com/test/rich-results) and [Schema Markup Validator](https://validator.schema.org/) check supported Google markup and general schema. [Bing Webmaster Tools](https://www.bing.com/webmasters/) covers secondary indexing. [Screaming Frog](https://www.screamingfrog.co.uk/seo-spider/) and [Ahrefs Webmaster Tools](https://ahrefs.com/webmaster-tools) are optional within their free allowances. [Google Trends](https://trends.google.com/) can compare wording when enough data is available.

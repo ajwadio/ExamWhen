@@ -12,5 +12,5 @@
   Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: noindex
 
-https://:project.pages.dev/*
+https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex

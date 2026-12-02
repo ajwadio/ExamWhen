@@ -10,11 +10,10 @@ import ktuCycles from '../public/data/ktu/cycles.json' with {type:'json'};
 import annaUniversity from '../public/data/anna-university/index.json' with {type:'json'};
 import vtu from '../public/data/vtu/index.json' with {type:'json'};
 import vtuCycles from '../public/data/vtu/cycles.json' with {type:'json'};
-import {siteOrigin} from './site-origin.mjs';
+import {buildTarget} from './site-origin.mjs';
 import {verifySite} from './verify-site.mjs';
 
-const site = siteOrigin(process.env.SITE_URL,process.argv.includes('--production') ||
-  (process.env.CF_PAGES==='1' && process.env.CF_PAGES_BRANCH==='main'));
+const {site,preview} = buildTarget(process.env,process.argv.includes('--production'));
 const template = fs.readFileSync('dist/index.html', 'utf8');
 const loadData = route => JSON.parse(fs.readFileSync('public/data' + route + '.json', 'utf8'));
 const publishedVtu = vtu.filter(entry => {
@@ -58,7 +57,7 @@ function renderPage(address, type, title, description, body, schema) {
       meta('og:site_name','ExamWhen?')+meta('og:image',site+shareCard)+meta('og:image:width','1200')+
       meta('og:image:height','630')+meta('og:image:alt','ExamWhen? university exam timetables')+
       '<meta name="twitter:card" content="summary_large_image">'+structuredData : '') +
-    (isPublic ? '' : '<meta name="robots" content="noindex">');
+    (preview || !isPublic ? '<meta name="robots" content="noindex">' : '');
   if (!template.includes('<main id="published"')) throw Error('Missing fallback mount point');
   let html = template.replace(/<meta name="description"[^>]*>\s*<title>[^<]*<\/title>/, () => metadata)
     .replace(/<main id="published"[\s\S]*?<\/main>/, () =>

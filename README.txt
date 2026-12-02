@@ -7,7 +7,7 @@ Local site
   npm run test:web
   npm run preview
 
-For Cloudflare Pages settings, production verification and search submission,
+For Cloudflare Workers Static Assets settings, production verification and search submission,
 see docs/LAUNCH.md. Set SITE_URL to the production origin to generate sitemap
 and canonical metadata. The build publishes approved KTU and VTU documents to
 dist/. Direct timetable pages remain readable when interactive features fail.
@@ -183,7 +183,6 @@ branch slug and links.json mapping those slugs to their official CAC URLs.
 Never build confirmed public data directly from a monitoring proposal.
 Use the same approval workflow to promote reviewed JSON and index entries.
 
-The production bundle now uses shared Vite assets so hundreds of static pages
-can share the same JavaScript and CSS. Deploy the whole dist directory,
-including assets/, data/, sources/ and _redirects. Netlify supplies URL for
-canonical URLs and sitemap, or set SITE_URL for a manual production build.
+The production bundle shares Vite JavaScript and CSS between static pages.
+Wrangler deploys the whole dist directory, including assets/, data/ and
+sources/. Set SITE_URL=https://examwhen.info for a local production build.

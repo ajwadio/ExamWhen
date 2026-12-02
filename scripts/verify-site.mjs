@@ -23,10 +23,10 @@ export function verifySite(site) {
   assert.match(read('404.html'),/<meta name="robots" content="noindex">/);
   assert.ok(!files.includes('_redirects'),'An SPA rewrite would mask missing pages');
   const headers = read('_headers').replaceAll('\r\n','\n');
-  assert.match(headers,/https:\/\/:project\.pages\.dev\/\*\n  X-Robots-Tag: noindex/);
-  for (const block of headers.trim().split(/\n\s*\n/)) {
-    if (block.includes('X-Robots-Tag: noindex')) assert.match(block,/^(?:https:\/\/:project\.pages\.dev\/\*|\/data\/\*)\r?\n/);
-  }
+  const noindexPaths = headers.trim().split(/\n\s*\n/)
+    .filter(block=>block.includes('X-Robots-Tag: noindex')).map(block=>block.split('\n')[0]);
+  assert.deepEqual(noindexPaths.sort(),['/data/*','https://:version.:subdomain.workers.dev/*']);
+  assert.ok(files.length<=20000,'Workers Free permits up to 20,000 static files');
 
   const titles = new Set(), descriptions = new Set(), visibleSchedules = new Set();
   const directory = read('timetables/index.html');
@@ -35,7 +35,7 @@ export function verifySite(site) {
     const url = site+'/'+name.slice(0,-'index.html'.length);
     const html = read(name);
     const [head] = html.split('</head>');
-    assert.doesNotMatch(head,/\b(?:noindex|nofollow|localhost|127\.0\.0\.1|pages\.dev)\b|{{|%SITE_URL%/,name);
+    assert.doesNotMatch(head,/\b(?:noindex|nofollow|localhost|127\.0\.0\.1|(?:pages|workers)\.dev)\b|{{|%SITE_URL%/,name);
     assert.deepEqual([...head.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(match=>match[1]),[url],name);
     const title = [...head.matchAll(/<title>([^<]+)<\/title>/g)].map(match=>match[1]);
     const description = [...head.matchAll(/<meta name="description" content="([^"]+)">/g)].map(match=>match[1]);
@@ -73,6 +73,7 @@ export function verifySite(site) {
   }
   assert.deepEqual(visibleSchedules,schedules);
   for (const name of files) {
+    assert.ok(fs.statSync('dist/'+name).size<=25*1024*1024,'File exceeds Workers static asset limit: '+name);
     assert.doesNotMatch(name,/(^|\/)(?:anna-university|\.env[^/]*|node_modules|review|\.git)(?:\/|$)|\.(?:key|log|pem|map)$/i);
     if (name.startsWith('data/')&&/\/s[1-8]\/.+\.json$/.test(name)&&!name.endsWith('/picker.json')) {
       assert.ok(schedules.has(name.slice(4,-5)),'Unapproved public dataset '+name);

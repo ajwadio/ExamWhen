@@ -4,7 +4,7 @@ import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerCon
 import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
-import {siteOrigin} from './scripts/site-origin.mjs';
+import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
@@ -149,8 +149,15 @@ assert.doesNotMatch(file('404.html'),/<script type="module"/);
 assert.equal(siteOrigin(undefined),'');
 assert.throws(()=>siteOrigin(undefined,true),/SITE_URL/);
 assert.throws(()=>siteOrigin('https://examwhen.pages.dev'),/SITE_URL/);
+assert.throws(()=>siteOrigin('https://examwhen.example.workers.dev'),/SITE_URL/);
 assert.throws(()=>siteOrigin('https://examwhen.info/invalid'),/SITE_URL/);
-const origin = siteOrigin(process.env.SITE_URL);
+const mainBuild = {WORKERS_CI:'1',WORKERS_CI_BRANCH:'main'};
+assert.throws(()=>buildTarget(mainBuild),/SITE_URL/);
+assert.throws(()=>buildTarget({...mainBuild,SITE_URL:'https://preview.example.workers.dev'}),/SITE_URL/);
+assert.throws(()=>buildTarget({WORKERS_CI:'1'}),/WORKERS_CI_BRANCH/);
+assert.deepEqual(buildTarget({...mainBuild,SITE_URL:'https://examwhen.info'}),{site:'https://examwhen.info',preview:false});
+assert.deepEqual(buildTarget({...mainBuild,WORKERS_CI_BRANCH:'feature',SITE_URL:'https://examwhen.info'}),{site:'',preview:true});
+const {site:origin,preview} = buildTarget(process.env);
 if (origin) {
   assert.ok(home.includes('rel="canonical" href="' + origin + '/"'));
   const sitemap = file('sitemap.xml');
@@ -160,6 +167,14 @@ if (origin) {
 } else {
   assert.ok(!fs.existsSync('dist/sitemap.xml'));
   assert.doesNotMatch(home,/<link rel="canonical"/);
+  assert.doesNotMatch(file('robots.txt'),/^Sitemap:/m);
+  if (preview) {
+    for (const name of fs.readdirSync('dist',{recursive:true}).filter(name=>name.endsWith('.html'))) {
+      const head = file(name).split('</head>')[0];
+      assert.match(head,/<meta name="robots" content="noindex">/,name);
+      assert.doesNotMatch(head,/<link rel="canonical"|property="og:url"|application\/ld\+json/,name);
+    }
+  }
 }
 const originalFetch = globalThis.fetch;
 const form = new FormData();
