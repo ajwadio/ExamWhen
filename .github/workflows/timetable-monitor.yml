@@ -57,9 +57,15 @@ jobs:
           fi
           status=0
           python scripts/vtu_monitor.py --university "$UNIVERSITY" --archive-pages "$ARCHIVE_PAGES" || status=$?
+          last_check=$(python -c 'import json, sys; from pathlib import Path; p=Path(sys.argv[1]); print(json.loads(p.read_text()).get("lastSuccessfulCheck") or "none recorded" if p.is_file() else "none recorded")' ".${UNIVERSITY}-work/state.json")
           if [ "$UNIVERSITY" = ktu ] && [ "$status" = 75 ]; then
-            echo 'KTU requires browser verification. Check the [official announcements](https://ktu.edu.in/Menu/announcements) manually.' >> "$GITHUB_STEP_SUMMARY"
+            printf '### KTU source unavailable\n\nLast successful check: %s. Open the [official announcements](https://ktu.edu.in/Menu/announcements) in a browser and follow the manual-intake instructions in README.txt. Published timetables are unchanged.\n' "$last_check" >> "$GITHUB_STEP_SUMMARY"
           else
+            if [ "$status" = 0 ]; then
+              printf '### %s source check completed\n\nReview packets, if present, still require source review and approval. This check does not deploy timetables.\n' "${UNIVERSITY^^}" >> "$GITHUB_STEP_SUMMARY"
+            else
+              printf '### %s check incomplete\n\nLast successful check: %s. Use the warnings in this step to identify the failed source or PDF, then rerun or review it manually. Published timetables are unchanged.\n' "${UNIVERSITY^^}" "$last_check" >> "$GITHUB_STEP_SUMMARY"
+            fi
             exit "$status"
           fi
       - name: Open or update review pull request

@@ -158,7 +158,7 @@ export default function Landing() {
   }
 
   const entries = Array.isArray(data) ? applicableSchedules(data,context) : [];
-  const schemePicker = isKtu && validSemester ? ktuSchemePicker(entries,step.scheme) : null;
+  const schemePicker = isKtu && validSemester ? ktuSchemePicker(entries,step.scheme,mode) : null;
   const branchScope = {...scope,scheme:schemePicker?.scheme ?? step.scheme};
   const byBranch = new Map();
   for (const entry of schemePicker?.entries ?? entries) {
@@ -326,10 +326,9 @@ export default function Landing() {
                 <PickerExamTypes value={mode} options={examTypes}
                   onChange={value=>updateStep({...scope,cycle:cycle.id,mode:value},null)}/>
               </Suspense>}
-            {schemePicker?.schemes.length > 1 &&
+            {schemePicker?.options.length > 1 && !loading && !error &&
               <Suspense fallback={<VStack className="picker-exam-types" aria-hidden="true"/>}>
-                <PickerExamTypes label="Scheme" value={schemePicker.scheme}
-                  options={schemePicker.schemes.map(value=>({value,label:value+' Scheme'}))}
+                <PickerExamTypes label="Scheme" value={schemePicker.scheme} options={schemePicker.options}
                   onChange={scheme=>updateStep({...scope,cycle:cycle.id,mode,semester,scheme},null)}/>
               </Suspense>}
             {choosingVariant && isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" hAlign="center">

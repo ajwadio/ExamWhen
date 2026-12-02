@@ -4,10 +4,14 @@ body{font-family:var(--font-family-body,system-ui);background:var(--color-backgr
 .nav{padding:var(--spacing-4) var(--spacing-6)}
 .page{padding:var(--spacing-10) var(--spacing-6) var(--spacing-6)}
 .page-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.15}
+.page-title .page-title-context{display:block;margin-block-start:var(--spacing-2);letter-spacing:normal}
 .timetable-logo{font-size:1.35rem!important;font-weight:600!important;letter-spacing:-.04em;padding-inline:0!important}
 .timetable-logo em{color:var(--color-text-accent);font-style:normal;display:inline-block;transform:rotate(8deg)}
 .publication,.choice-note{font-size:.8125rem;color:var(--color-text-secondary)}
 .publication a{color:inherit;text-underline-offset:.15em}
+.timetable-share{min-inline-size:2.75rem;min-block-size:2.75rem}
+.share-fallback{display:grid;gap:var(--spacing-2);color:var(--color-text-secondary)}
+.share-fallback input{inline-size:min(100%,32rem);font:inherit;padding:var(--spacing-2);border:thin solid var(--color-border);border-radius:var(--radius-element)}
 .hero{padding:var(--spacing-8);border:thin solid var(--color-border);border-block-start:.2rem solid var(--timetable-accent);border-radius:var(--radius-container);background:var(--color-background-surface)}
 .hero h2{letter-spacing:-.025em}
 .timer{flex-shrink:0}

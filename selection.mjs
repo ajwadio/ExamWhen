@@ -67,10 +67,14 @@ export function applicableSchedules(entries, context) {
   return entries.filter(entry=>entry.cycle===context.cycle.id && entry.mode===context.mode);
 }
 
-export function ktuSchemePicker(entries, requested) {
-  const schemes = [...new Set(entries.map(entry=>entry.curriculum))].sort();
-  const scheme = schemes.includes(requested) ? requested : schemes.includes('2024') ? '2024' : schemes[0];
-  return {schemes,scheme,entries:entries.filter(entry=>entry.curriculum===scheme)};
+export function ktuSchemePicker(entries, requested, mode) {
+  const available = [...new Set(entries.map(entry=>entry.curriculum))].sort();
+  const scheme = available.includes(requested) ? requested : available.includes('2024') ? '2024' : available[0];
+  const options = (mode === 'supplementary' ? ['2019','2024'] : available).map(value=>{
+    const disabled = !available.includes(value);
+    return {value,label:value+' Scheme',disabled,description:disabled ? 'No timetable available' : undefined};
+  });
+  return {options,scheme,entries:entries.filter(entry=>entry.curriculum===scheme)};
 }
 
 export function semesterPickerContext(metadata, requested, secondaryMode, secondaryLabel) {

@@ -14,9 +14,7 @@ function showStatus(text, canRetry = false) {
 
 async function enhance() {
   if (page === 'directory' || page === 'info') return;
-  if (page === 'timetable') {
-    showStatus('Loading the live countdown and personal schedule…');
-  } else if (page !== 'report' && route && route !== '/index.html') {
+  if (page !== 'timetable' && page !== 'report' && route && route !== '/index.html') {
     showStatus('This timetable is unavailable. Browse published timetables to find a verified schedule.');
     return;
   }

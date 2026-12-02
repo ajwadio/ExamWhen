@@ -29,10 +29,16 @@ html,body{margin:0;min-height:100%;background:Canvas;color:CanvasText}
 .published,.enhancement-status{box-sizing:border-box;max-width:72rem;margin-inline:auto;padding:1.25rem clamp(.75rem,4vw,2rem);font:1rem/1.55 system-ui,sans-serif}
 .published>:first-child,.enhancement-status{padding-inline-end:3.5rem}
 .published h1,.published h2,.published h3{line-height:1.2;overflow-wrap:anywhere}
-.published a{color:LinkText;text-underline-offset:.15em}
+/* The interactive reset loads while this static document is still visible. */
+.published h1{margin:1rem 0 .75rem;font-size:clamp(1.6rem,5vw,2rem);font-weight:700}
+.published h2{margin:1.25rem 0 .5rem;font-size:1.35rem;font-weight:700}
+.published p{margin:.75rem 0}
+.published ul{margin:.5rem 0;padding-inline-start:1.5rem;list-style:disc}
+.published a{color:LinkText;text-decoration:underline;text-underline-offset:.15em}
 .published .published-table{overflow:auto}
 .published table{border-collapse:collapse;text-align:start;width:100%}
 .published :is(td,th){padding:.45rem;text-align:start;border-bottom:thin solid GrayText;overflow-wrap:anywhere}
+.published th{font-weight:600}
 .published .published-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
 .picker-breadcrumbs>ol,.published-crumbs>ol{display:flex;flex-wrap:wrap;align-items:center}
 .published-crumbs>ol{gap:.375rem;margin:0;padding:0;list-style:none;font-size:.875rem}

@@ -9,6 +9,7 @@ export const taglines = [
 export const githubUrl = 'https://github.com/ajwadio/ExamWhen';
 
 export const homeLinks = [
+  ['All timetables', '/timetables/'],
   ['About', '/about/'],
   ['GitHub', githubUrl || '/github/', Boolean(githubUrl)],
   ['Report an issue', '/report/'],

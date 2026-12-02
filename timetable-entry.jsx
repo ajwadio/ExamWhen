@@ -12,6 +12,7 @@ export async function mount(options) {
     if (!result.ok) throw Error('Timetable could not be loaded');
     const data = validateTimetable(await result.json(), parsed);
     mountEnhanced(options, <Timetable data={data}
+      archived={Boolean(document.querySelector('#published [data-archived-cycle]'))}
       hasBranchPicker={Boolean(document.querySelector('#published [data-branch-picker]'))}/>);
   } catch {
     options.onError();

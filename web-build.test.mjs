@@ -4,6 +4,7 @@ import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerCon
 import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
+import {siteOrigin} from './scripts/site-origin.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
@@ -143,14 +144,22 @@ assert.equal(examDateTime('2026-12-07','14:00'), '2026-12-07T14:00:00+05:30');
 assert.equal(dateKey(Date.parse('2026-12-06T18:29:59Z')), '2026-12-06');
 assert.equal(dateKey(Date.parse('2026-12-06T18:30:00Z')), '2026-12-07');
 assert.equal(nextExam([{date:'2026-12-07'}],Date.parse('2026-12-07T18:30:00Z')), undefined);
-const siteUrl = process.env.SITE_URL || process.env.URL;
-if (siteUrl) {
-  const origin = new URL(siteUrl).origin;
+assert.match(file('404.html'),/<meta name="robots" content="noindex">/);
+assert.doesNotMatch(file('404.html'),/<script type="module"/);
+assert.equal(siteOrigin(undefined),'');
+assert.throws(()=>siteOrigin(undefined,true),/SITE_URL/);
+assert.throws(()=>siteOrigin('https://examwhen.pages.dev'),/SITE_URL/);
+assert.throws(()=>siteOrigin('https://examwhen.info/invalid'),/SITE_URL/);
+const origin = siteOrigin(process.env.SITE_URL);
+if (origin) {
   assert.ok(home.includes('rel="canonical" href="' + origin + '/"'));
   const sitemap = file('sitemap.xml');
   assert.ok(sitemap.includes(origin + '/timetables/'));
   assert.ok(sitemap.includes(origin + '/vtu/2022/s7/cse/2026-dec-2027-jan-regular/'));
   assert.ok(sitemap.includes(origin + '/ktu/2024/s4/it/january-2027-supplementary/'));
+} else {
+  assert.ok(!fs.existsSync('dist/sitemap.xml'));
+  assert.doesNotMatch(home,/<link rel="canonical"/);
 }
 const originalFetch = globalThis.fetch;
 const form = new FormData();

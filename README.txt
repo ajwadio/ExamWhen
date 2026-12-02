@@ -7,14 +7,10 @@ Local site
   npm run test:web
   npm run preview
 
-Netlify uses npm run build and publishes dist/. Its URL environment variable
-supplies the canonical domain for static timetable pages and sitemap.xml. To
-build a manual deployment with sitemap, set SITE_URL to your production origin.
-Upload the whole dist folder. It contains the KTU, VTU, and Anna route pages,
-the published timetable directory, picker JSON, shared assets, and _redirects.
-A static server must serve directory index files. The published schedule and
-source links are visible while the interactive timetable loads, and remain
-available if its JavaScript or data request fails.
+For Cloudflare Pages settings, production verification and search submission,
+see docs/LAUNCH.md. Set SITE_URL to the production origin to generate sitemap
+and canonical metadata. The build publishes approved KTU and VTU documents to
+dist/. Direct timetable pages remain readable when interactive features fail.
 
 Homepage footer
   Set githubUrl in homepage.mjs to the public repository or maintainer profile.
@@ -122,8 +118,8 @@ Keep candidate drafts under review/. After checking the original source,
 promote approved branch JSON into public/data/ktu/2024/s1 (or s3/s5), mark
 publication.status as approved and classification as final or revised, and
 include the confirmed source and cycle. Build regenerates the KTU route
-index. S1 becomes selectable as soon as an eligible approved branch is
-deployed. A draft or a supplementary-only dataset does not make it selectable.
+index. S1 becomes selectable under Regular Exams as soon as an eligible
+regular branch is deployed. Supplementary availability is tracked separately.
 Source PDF links prefer verified official URLs and can point to approved
 archived copies where a public original attachment URL is unavailable.
 

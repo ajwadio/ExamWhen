@@ -13,9 +13,9 @@ import {timetableTheme} from './timetable';
 import {useThemeChoice} from './app-theme.js';
 import ThemeChoice from './theme-choice.jsx';
 import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
-import {PICKER_UNIVERSITIES, timetableBreadcrumbs, timetableScope} from './selection.mjs';
+import {timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {reportUrl} from './report.mjs';
-import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, usesRegisteredPapers, ktuSupply, isSlotBased, slotBasedNotice} from './timetable-data.mjs';
+import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, usesRegisteredPapers, isSlotBased, slotBasedNotice, timetableIdentity, verifiedOn} from './timetable-data.mjs';
 import './timetable.css';
 import './style.css';
 
@@ -270,26 +270,27 @@ function Schedule({exams,allExams,data,preferences,choose,remove,registered,expa
   </section>;
 }
 
-function TimetableContent({data,theme,registered,hasBranchPicker}) {
+function TimetableContent({data,theme,registered,hasBranchPicker,archived}) {
   const key = preferenceKey(data);
   const [preferences,setPreferences] = useState(()=>readPreferences(key));
   const [hidden,setHidden] = useState([]);
   const [expanded,setExpanded] = useState(false);
+  const [shareFallback,setShareFallback] = useState('');
   const now = useClock(60000);
   const showToast = useToast();
   const removalToasts = useRef(new Map());
   const nextFocus = useRef(null);
   const today = dateKey(now);
   const allExams = useMemo(()=>resolveExams(data,preferences),[data,preferences]);
-  const supply = ktuSupply(data);
   const exams = useMemo(()=>hidden.length ? allExams.filter(exam=>!hidden.includes(exam.id)) : allExams,[allExams,hidden]);
   const removed = hidden.length ? allExams.filter(exam=>hidden.includes(exam.id)) : [];
   const allHidden = removed.length>0 && !exams.length;
   const showYear = new Set(data.cycle.label.match(/\b20\d{2}\b/g)).size>1 ||
     allExams[0]?.date.slice(0,4) !== allExams.at(-1)?.date.slice(0,4);
   const universityId = data.universityId || 'ktu';
-  const university = PICKER_UNIVERSITIES.find(item=>item.id===universityId).label;
+  const identity = timetableIdentity(data);
   const publication = officialDate(data);
+  const verified = verifiedOn(data);
   const sameSession = registered && exams.length > new Set(exams.map(exam=>exam.date+' '+(exam.startTime||exam.session))).size;
   const unselected = data.choiceGroups.filter(group=>group.kind!=='open-elective' &&
     !group.options.some(option=>option.code===preferences[group.id]));
@@ -337,26 +338,60 @@ function TimetableContent({data,theme,registered,hasBranchPicker}) {
     setHidden([]);
   }
 
+  async function shareTimetable() {
+    const url = document.querySelector('link[rel="canonical"]')?.href || new URL(location.pathname,location.origin).href;
+    try {
+      if (navigator.share) {
+        await navigator.share({title:identity.title,url});
+        return;
+      }
+    } catch (error) {
+      if (error.name==='AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareFallback('');
+      showToast({body:'Timetable link copied.'});
+    } catch {
+      setShareFallback(url);
+    }
+  }
+
   return <>
     <header className="topbar"><HStack className="nav" vAlign="center" hAlign="between" gap={4}>
       <Button className="timetable-logo" variant="ghost" label="ExamWhen? home" href="/">ExamWhen<em>?</em></Button>
-      <ThemeChoice mode={theme.mode}/>
+      <HStack gap={2}>
+        <IconButton size="lg" variant="ghost" className="timetable-share" label="Share timetable" tooltip="Share timetable"
+          onClick={shareTimetable} icon={<Icon icon="upload" color="secondary"/>}/>
+        <ThemeChoice mode={theme.mode}/>
+      </HStack>
     </HStack></header>
     <VStack as="main" className="page" gap={8}>
-      <Heading level={1} className="print-title">{university} BTECH {data.branch.label} Sem. Exam TimeTable</Heading>
+      <Text as="p" className="print-title">{identity.universityLabel} BTECH {data.branch.label} Sem. Exam TimeTable</Text>
       <VStack as="section" className="screen-intro" gap={3}>
         <PickerBreadcrumbs items={timetableBreadcrumbs(data,hasBranchPicker)}/>
-        <Heading level={1} className="page-title">{data.branch.name}</Heading>
-        <Text color="secondary">{data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme'} / {data.cycle.label}
-          {supply ? ' · Supply Exams' : ''}
+        <Heading level={1} className="page-title">{data.branch.name}{' '}
+          <Text as="span" type="supporting" color="secondary" className="page-title-context">{identity.headingContext}</Text>
+        </Heading>
+        <Text color="secondary">{identity.context}{archived ? ' · Archived cycle' : ''}
           {data.institutionScope==='affiliated-colleges' ? ' · Affiliated non-autonomous colleges' : ''}</Text>
-        {publication && <Text type="supporting" className="publication">{publication.label} <ExamDate value={publication.value} showYear/></Text>}
+        {!isSlotBased(data) && <Text type="supporting" className="publication">Based on the university’s detailed timetable.</Text>}
+        {(publication || verified) && <Text type="supporting" className="publication">
+          {publication && <>{publication.label} <ExamDate value={publication.value} showYear/></>}
+          {publication && verified && ' · '}
+          {verified && <>Last verified <ExamDate value={verified} showYear/></>}
+        </Text>}
         {(data.source.url || data.source.archivedPdf || data.source.noticeUrl) && <SourceLinks data={data}/>}
         {data.coverageNote && <Text type="supporting" className="publication">{data.coverageNote}</Text>}
         {data.registeredPapersPath && <Text type="supporting" className="publication"><a href={data.registeredPapersPath+'/'}>
           View all hall-ticket papers
         </a></Text>}
-        <Text type="supporting" className="publication"><a href={reportUrl(location.pathname)}>Report an issue</a></Text>
+        <Text type="supporting" className="publication"><a href={'/timetables/#'+universityId+'-s'+data.semester}>
+          Other S{data.semester} timetables
+        </a>{' · '}<a href={reportUrl(location.pathname)}>Report an issue</a></Text>
+        {shareFallback && <label className="share-fallback">Timetable link
+          <input autoFocus readOnly value={shareFallback} onFocus={event=>event.target.select()}/>
+        </label>}
       </VStack>
       <Countdown exams={exams} showYear={showYear} allHidden={allHidden}/>
       <VStack as="section" gap={4} aria-labelledby="schedule-heading">
@@ -395,11 +430,12 @@ function TimetableContent({data,theme,registered,hasBranchPicker}) {
   </>;
 }
 
-export default function Timetable({data,hasBranchPicker}) {
+export default function Timetable({data,hasBranchPicker,archived}) {
   const theme=useThemeChoice();
   const registered=usesRegisteredPapers(data);
-  const content=<TimetableContent data={data} theme={theme} registered={registered} hasBranchPicker={hasBranchPicker}/>;
   return <Theme theme={timetableTheme} mode={theme.mode}>
-    {registered ? <ToastViewport key={preferenceKey(data)+':'+timetableScope(data).mode} position="bottomEnd">{content}</ToastViewport> : content}
+    <ToastViewport key={preferenceKey(data)+':'+timetableScope(data).mode} position="bottomEnd">
+      <TimetableContent data={data} theme={theme} registered={registered} hasBranchPicker={hasBranchPicker} archived={archived}/>
+    </ToastViewport>
   </Theme>;
 }

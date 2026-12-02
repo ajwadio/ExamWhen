@@ -1,4 +1,4 @@
-import {timetableScope} from './selection.mjs';
+import {UNIVERSITIES,timetableScope} from './selection.mjs';
 
 export const BRANCH_IDS = ['cse','ece','me','ce','eee','ml','ad','it'];
 export function parseRoute(path, ktuEntries=[]) {
@@ -54,12 +54,31 @@ export function calendarDays(exams,now) {
 export function officialDate(data) {
   return data.source.revisedOn?{label:'Revised',value:data.source.revisedOn}:data.source.publishedOn?{label:'Published',value:data.source.publishedOn}:data.source.documentDate?{label:'Dated',value:data.source.documentDate}:null;
 }
+export function verifiedOn(data) {
+  const {lastVerifiedOn,lastVerifiedAt} = data.verification || {};
+  const value = lastVerifiedOn || lastVerifiedAt;
+  return value && Number.isFinite(Date.parse(value)) ? dateKey(Date.parse(value)) : null;
+}
+
+export function timetableIdentity(data) {
+  const {university,mode} = timetableScope(data);
+  const label = UNIVERSITIES.find(item=>item.id===university).label;
+  const kind = {supplementary:'Supplementary',arrear:'Backlog','registered-papers':'Registered Papers'}[mode];
+  const type = kind ? kind+' Exam Timetable' : 'Exam Timetable';
+  const scheme = data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme';
+  const term = data.cycle.label;
+  const headingContext = label+' S'+data.semester+' '+type;
+  return {
+    heading:data.branch.name+' · '+headingContext,headingContext,universityLabel:label,
+    title:label+' S'+data.semester+' '+data.branch.label+' '+type+' · '+term+' · '+scheme+' | ExamWhen?',
+    context:[data.programme || (university==='vtu' ? 'B.E. / B.Tech' : 'B.Tech'),scheme,
+      kind ? kind+' Exams' : mode==='regular' ? 'Regular Exams' : null,term].filter(Boolean).join(' · '),
+    description:`${label} Semester ${data.semester} ${data.branch.name} ${kind ? kind.toLowerCase()+' ' : ''}exam dates and IST sessions for ${term}, ${scheme}. `+
+      (isSlotBased(data) ? 'Mapped from the university calendar and curriculum.' : 'Includes paper codes and the official timetable source.'),
+  };
+}
 export const isSlotBased = data => data.source.documentKind==='slot-wise-calendar';
 export const slotBasedNotice = 'Subject dates mapped from KTU’s examination calendar and curriculum. Detailed timetable pending.';
-
-export function ktuSupply(data) {
-  return (data.universityId || 'ktu') === 'ktu' && timetableScope(data).mode === 'supplementary';
-}
 
 export function usesRegisteredPapers(data) {
   return ['registered-papers','supplementary','arrear'].includes(timetableScope(data).mode);
