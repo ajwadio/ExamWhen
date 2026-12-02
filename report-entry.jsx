@@ -9,6 +9,7 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {VStack} from '@astryxdesign/core/VStack';
 import {useThemeChoice} from './app-theme.js';
+import ThemeChoice from './theme-choice.jsx';
 import {examwhenTheme} from './examwhen.js';
 import {mountEnhanced} from './enhancement.jsx';
 import {reportEndpoint, reportSubject, reportMessageLimit, reportPrivacyNote, reportFailure, sendReport} from './report.mjs';
@@ -91,6 +92,7 @@ function Report() {
 
   return <Theme theme={examwhenTheme} mode={mode}>
     <VStack as="main" className="report-page">
+      <ThemeChoice mode={mode} floating/>
       <VStack className="report-shell" gap={5}>
         <VStack as="header" gap={4}>
           <nav aria-label="Site navigation">

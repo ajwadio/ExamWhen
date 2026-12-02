@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2024",
+  "semester": 4,
+  "branch": {
+    "id": "ml",
+    "label": "ML",
+    "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "january-2027-supplementary",
+    "label": "January 2027",
+    "year": 2027,
+    "examTypes": [
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "revisedOn": "2026-11-16",
+    "documentKind": "slot-wise-calendar",
+    "mappingMethod": "official-slot-curriculum",
+    "cycle": "november-2026",
+    "sessionTiming": {
+      "basis": "scheme",
+      "starts": {
+        "FN": "09:30",
+        "AN": "13:30",
+        "fridayAN": "14:00"
+      },
+      "durationMinutes": 150,
+      "source": {
+        "url": "https://entri.app/blog/wp-content/uploads/2026/04/B.TechS2RSApril20262024schapproved-1.pdf",
+        "sha256": "553cdcad50bd9e0cb2375a650e52cd492bb3dba9ecb26c4091f919b3cae8eaa2",
+        "pages": 4,
+        "page": 4
+      },
+      "manual": {
+        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+        "pages": 97,
+        "page": 44
+      }
+    },
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on the Controller of Examinations notice"
+    },
+    "supersedes": "2026-10-13"
+  },
+  "curriculumSource": {
+    "url": "https://www.meaec.edu.in/uploads/Computer%20Science%20and%20Engineering%28Artificial%20Intelligence%20and%20Machine%20Learining%29%20%281%29.pdf",
+    "sha256": "851f12682d789f6613f0c2c4fe5c5299c0cf10b71d7121d6895fdce5d61f10d7",
+    "pages": 12,
+    "scheme": "2024",
+    "version": "KTU 2024 Scheme, full-time branch curriculum",
+    "branches": [
+      "ml"
+    ],
+    "page": 4,
+    "group": "A"
+  },
+  "coverageNote": "Professional elective papers for Slot E are pending confirmation. Labs and special exams are outside this listing.",
+  "verification": {
+    "status": "verified-slot-mapping",
+    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "GAMAT401",
+      "code": "GAMAT401",
+      "name": "Mathematics for Information Science - 4",
+      "slot": "A",
+      "date": "2027-01-06",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 4,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "PCCMT402",
+      "code": "PCCMT402",
+      "name": "Fundamentals of Artificial Intelligence",
+      "slot": "B",
+      "date": "2027-01-08",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 4,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "PCCST403",
+      "code": "PCCST403",
+      "name": "Operating Systems",
+      "slot": "C",
+      "date": "2027-01-11",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 4,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "PBCMT404",
+      "code": "PBCMT404",
+      "name": "Database Systems",
+      "slot": "D",
+      "date": "2027-01-13",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 4,
+        "courseType": "theory-with-project"
+      }
+    },
+    {
+      "id": "UCHUT346",
+      "code": "UCHUT346",
+      "name": "Economics for Engineers",
+      "slot": "G",
+      "date": "2027-01-18",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 4,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "UCHUT347",
+      "code": "UCHUT347",
+      "name": "Engineering Ethics and Sustainable Development",
+      "slot": "G",
+      "date": "2027-01-18",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 4,
+        "courseType": "shared-theory"
+      }
+    }
+  ],
+  "choiceGroups": [],
+  "unresolved": []
+}

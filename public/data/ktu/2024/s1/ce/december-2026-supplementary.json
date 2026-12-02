@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2024",
+  "semester": 1,
+  "branch": {
+    "id": "ce",
+    "label": "CE",
+    "name": "Civil Engineering"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "december-2026-supplementary",
+    "label": "December 2026",
+    "year": 2026,
+    "examTypes": [
+      "regular",
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "revisedOn": "2026-11-16",
+    "documentKind": "slot-wise-calendar",
+    "mappingMethod": "official-slot-curriculum",
+    "cycle": "november-2026",
+    "sessionTiming": {
+      "basis": "scheme",
+      "starts": {
+        "FN": "09:30",
+        "AN": "13:30",
+        "fridayAN": "14:00"
+      },
+      "durationMinutes": 150,
+      "source": {
+        "url": "https://entri.app/blog/wp-content/uploads/2026/04/B.TechS2RSApril20262024schapproved-1.pdf",
+        "sha256": "553cdcad50bd9e0cb2375a650e52cd492bb3dba9ecb26c4091f919b3cae8eaa2",
+        "pages": 4,
+        "page": 4
+      },
+      "manual": {
+        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+        "pages": 97,
+        "page": 44
+      }
+    },
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on the Controller of Examinations notice"
+    },
+    "supersedes": "2026-10-13"
+  },
+  "curriculumSource": {
+    "url": "https://www.stthomaskannur.ac.in/stm2/curriculum%202024.pdf",
+    "sha256": "8f056e9fb0d9a5a38da81200e7e2fd307151ebb47a431d2a6c4387e67395846c",
+    "pages": 63,
+    "scheme": "2024",
+    "version": "KTU 2024 Scheme, full-time branch curriculum",
+    "branches": [
+      "ce",
+      "eee"
+    ],
+    "page": 15,
+    "group": "C"
+  },
+  "coverageNote": "Slot B includes alternatives. Labs and special exams are outside this listing.",
+  "verification": {
+    "status": "verified-slot-mapping",
+    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "GYMAT101",
+      "code": "GYMAT101",
+      "name": "Mathematics for Physical Science-1",
+      "slot": "A",
+      "date": "2026-12-14",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 15,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "GZPHT121",
+      "code": "GZPHT121",
+      "name": "Physics for Physical Science",
+      "slot": "B",
+      "date": "2026-12-17",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 15,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "GCCYT122",
+      "code": "GCCYT122",
+      "name": "Chemistry for Physical Science",
+      "slot": "B",
+      "date": "2026-12-17",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 15,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "GCEST103",
+      "code": "GCEST103",
+      "name": "Engineering Mechanics",
+      "slot": "C",
+      "date": "2026-12-29",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 15,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "GCEST104",
+      "code": "GCEST104",
+      "name": "Introduction to Mechanical Engineering & Civil Engineering",
+      "slot": "D",
+      "date": "2026-12-31",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 15,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "UCEST105",
+      "code": "UCEST105",
+      "name": "Algorithmic Thinking with Python",
+      "slot": "F",
+      "date": "2027-01-05",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 15,
+        "courseType": "theory"
+      }
+    }
+  ],
+  "choiceGroups": [],
+  "unresolved": []
+}

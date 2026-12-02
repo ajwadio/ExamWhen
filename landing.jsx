@@ -8,7 +8,8 @@ import {HStack} from '@astryxdesign/core/HStack';
 import {Link} from '@astryxdesign/core/Link';
 import {examwhenTheme} from './examwhen.js';
 import {useThemeChoice} from './app-theme.js';
-import {BRANCHES, PICKER_UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, applicableSchedules, examModeLabels} from './selection.mjs';
+import ThemeChoice from './theme-choice.jsx';
+import {BRANCHES, PICKER_UNIVERSITIES, universityNames, pickerUrl, pickerBreadcrumbs, pickerContext, semesterPickerContext, applicableSchedules, ktuSchemePicker, examModeLabels} from './selection.mjs';
 import {homeLinks, taglines} from './homepage.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import './examwhen.css';
@@ -17,16 +18,15 @@ import './landing.css';
 const vtuBranches = ['CSE','ECE','ISE','AIML','EEE','CV','ME','CSE-DS'];
 const collapsedBranchCount = 8;
 const validSlug = value => /^[a-z0-9-]+$/.test(value || '') ? value : undefined;
-const ExamTypeSelector = lazy(async () => {
-  const {Selector} = await import('@astryxdesign/core/Selector');
-  return {default:Selector};
-});
+const PickerBreadcrumbs = lazy(()=>import('./picker-breadcrumbs.jsx'));
+const PickerExamTypes = lazy(()=>import('./picker-exam-types.jsx'));
 
 function readStep() {
   const query = new URLSearchParams(location.search);
   const university = query.get('university');
   if (!PICKER_UNIVERSITIES.some(item => item.id === university)) return {};
   const scope = {university,cycle:validSlug(query.get('cycle')),mode:validSlug(query.get('mode'))};
+  if (university==='ktu') scope.scheme = validSlug(query.get('scheme'));
   const semester = Number(query.get('semester'));
   if (!Number.isInteger(semester) || semester < 1 || semester > 8) return scope;
   return {...scope,semester,branch:validSlug(query.get('branch'))};
@@ -158,8 +158,10 @@ export default function Landing() {
   }
 
   const entries = Array.isArray(data) ? applicableSchedules(data,context) : [];
+  const schemePicker = isKtu && validSemester ? ktuSchemePicker(entries,step.scheme) : null;
+  const branchScope = {...scope,scheme:schemePicker?.scheme ?? step.scheme};
   const byBranch = new Map();
-  for (const entry of entries) {
+  for (const entry of schemePicker?.entries ?? entries) {
     if (!byBranch.has(entry.branch)) byBranch.set(entry.branch, []);
     byBranch.get(entry.branch).push(entry);
   }
@@ -178,21 +180,19 @@ export default function Landing() {
     ...item, key: item.id, next: {university: item.id},
   })) : !validSemester ? displaySemesters.map(label => {
     const value = Number(label.slice(1));
-    return {key:label,label,next:{...scope,semester:value},unavailable:!validSemesters.includes(value)};
+    return {key:label,label,next:{...branchScope,semester:value},unavailable:!validSemesters.includes(value)};
   }) :
     branchIds.map(id => {
       const options = byBranch.get(id) || [];
       return {key: id, label: isAnna || (isVtu && mode === 'arrear') ? options[0].branchLabel : id.toUpperCase(),
         href: options.length === 1 ? options[0].path + '/' : null,
-        next: {...scope,semester,branch:id}, unavailable: !options.length};
+        next: {...branchScope,semester,branch:id}, unavailable: !options.length};
     });
 
   const prompt = !university ? 'Choose Your University' : !cycle ? 'Choose Your Exam Cycle' :
-    !validSemester ? 'Choose Your Semester' : 'Choose Your Branch';
-  const universityLabel = PICKER_UNIVERSITIES.find(item => item.id === university)?.label;
-  const crumb = validSemester ? 'S' + semester : universityLabel;
-  const parent = validSemester ? scope : {};
-  const backLabel = validSemester ? 'Back to ' + universityLabel + ' semesters' : 'Back to universities';
+    !validSemester ? 'Choose Your Semester' : choosingVariant ? 'Choose Your '+(isKtu ? 'Timetable' : variantLabel) : 'Choose Your Branch';
+  const trail = pickerBreadcrumbs({...branchScope,semester:validSemester ? semester : undefined,branch},
+    choosingVariant ? variants[0].branchLabel : undefined);
   const loading = !!base && ((!manifest.data && !manifest.error) || (validSemester && !data && !error));
   const modes = Object.keys(cycle?.modes || {});
   const examTypes = context.examTypes ?? modes.map(value=>({value,label:examModeLabels[value] || 'Other published exams'}));
@@ -262,7 +262,7 @@ export default function Landing() {
       }
       motion.removeEventListener('change', reset);
     };
-  }, [university, semester, cycle, mode, data, loading, error, isExpanded]);
+  }, [university, semester, cycle, mode, data, loading, error, isExpanded, schemePicker?.scheme]);
 
   useLayoutEffect(() => {
     if (!focusTarget.current || loading) return;
@@ -307,13 +307,12 @@ export default function Landing() {
         {!university && <Text id="home-description" className="home-description">Exam timetables for {universityNames}.</Text>}
         <HomeTaglines/>
         <VStack as="section" className="picker" gap={isArrearsBranchPicker ? 3 : 5} aria-labelledby="picker-label">
-          <HStack id="picker-label" className="picker-bar" hAlign="center" vAlign="center" gap={2} tabIndex={-1}>
-            {crumb && <><Button className="semester-crumb" variant="ghost" size="lg" label={backLabel}
-              href={pickerUrl(parent)} onClick={event => navigate(parent, validSemester ? 'S' + semester : university, event, true)}>
-              <HStack vAlign="center" gap={2}><svg className="back-triangle" viewBox="0 0 10 12" aria-hidden="true"><path d="M8 1 1 6l7 5Z"/></svg><Text type="inherit">{crumb}</Text></HStack>
-            </Button><Text color="secondary" aria-hidden="true">/</Text></>}
-            <Text className="picker-prompt" key={prompt} weight="semibold">{prompt}</Text>
-          </HStack>
+          <VStack className="picker-bar" data-has-trail={university ? '' : undefined} hAlign="center" vAlign="center" gap={1}>
+            {university && <Suspense>
+              <PickerBreadcrumbs items={trail} onNavigate={(next,target,event)=>navigate(next,target,event,true)}/>
+            </Suspense>}
+            <Text id="picker-label" tabIndex={-1} className="picker-prompt" weight="semibold">{prompt}</Text>
+          </VStack>
           <VStack className="options-frame" gap={isArrearsBranchPicker ? 3 : 5} aria-busy={loading}>
             {manifest.data && (manifest.data.cycles.length>1 || !cycle) && <label className="picker-field">
               Exam cycle
@@ -322,23 +321,22 @@ export default function Landing() {
                 {manifest.data.cycles.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
             </label>}
-            {!validSemester && examTypes.length>0 && (showsExamTypes || modes.length>1 || !mode) && <Suspense
-              fallback={<VStack aria-hidden="true" className="exam-type-placeholder"/>}>
-              <ExamTypeSelector
-                label="Exam type"
-                size="sm"
-                presentation="adaptive"
-                containerClassName="picker-exam-type"
-                controlClassName="exam-type-trigger"
-                placeholder="Choose an exam type"
-                value={mode || ''}
-                options={examTypes}
-                onChange={value=>{
-                  if (examTypes.some(option=>option.value===value && !option.disabled)) updateStep({...scope,mode:value},null);
-                }}
-              />
-            </Suspense>}
-            {choosingVariant && <HStack className="picker-variant" gap={3} wrap="wrap" vAlign="end" hAlign="center">
+            {!validSemester && examTypes.length>0 && (showsExamTypes || modes.length>1 || !mode) &&
+              <Suspense fallback={<VStack className="picker-exam-types" aria-hidden="true"/>}>
+                <PickerExamTypes value={mode} options={examTypes}
+                  onChange={value=>updateStep({...scope,cycle:cycle.id,mode:value},null)}/>
+              </Suspense>}
+            {schemePicker?.schemes.length > 1 &&
+              <Suspense fallback={<VStack className="picker-exam-types" aria-hidden="true"/>}>
+                <PickerExamTypes label="Scheme" value={schemePicker.scheme}
+                  options={schemePicker.schemes.map(value=>({value,label:value+' Scheme'}))}
+                  onChange={scheme=>updateStep({...scope,cycle:cycle.id,mode,semester,scheme},null)}/>
+              </Suspense>}
+            {choosingVariant && isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" hAlign="center">
+              {variants.map((option,index)=><Button key={option.path} ref={index===0 ? variantSelector : undefined}
+                variant="secondary" size="sm" label={option.label} href={option.path+'/'}/>)}
+            </HStack>}
+            {choosingVariant && !isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" vAlign="end" hAlign="center">
               <label className="picker-field">
                 {variants[0].branchLabel} · {variantLabel}
                 <select ref={variantSelector} value={chosenVariant?.path || ''} onChange={event=>setVariantPath(event.target.value)}>
@@ -353,10 +351,10 @@ export default function Landing() {
             </HStack>}
             {loading ? <Text role="status">Loading choices…</Text> : manifest.error || error ?
               <Button variant="ghost" label="Retry loading choices" onClick={manifest.error ? manifest.retry : retry}/> :
-              (!university || mode) && <HStack ref={options}
+              (!university || mode || (showsExamTypes && cycle)) && <HStack ref={options}
                 className={`choices ${!university ? 'universities' : !validSemester ? 'semesters' :
-                isAnna ? 'anna-branches' : 'branches'}${isKtu && !validSemester && mode==='supplementary' ? ' supply-semesters' : ''}`}
-                role="group" aria-label={prompt}>
+                isAnna ? 'anna-branches' : 'branches'}`}
+                role="group" aria-label={choosingVariant ? 'Choose Your Branch' : prompt}>
                 {primaryChoices.map(option => renderChoice(option))}
               </HStack>}
             {canExpand && <Button className="branch-disclosure" variant="ghost" size="sm"
@@ -384,6 +382,7 @@ export default function Landing() {
 
   return <Theme theme={examwhenTheme} mode={themeMode}>
     <VStack className="home-shell">
+      <ThemeChoice mode={themeMode} floating/>
       {picker}
       <VStack as="footer" className="home-footer" hAlign="center" inert={Boolean(university)}>
         <HStack as="nav" className="home-links" aria-label="Site information" hAlign="center" wrap="wrap">

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {SEMESTERS, BRANCHES, initialSelection, select, pickerContext, applicableSchedules} from './selection.mjs';
+import {SEMESTERS, BRANCHES, initialSelection, select, pickerContext, applicableSchedules, ktuSchemePicker, pickerUrl} from './selection.mjs';
 
 assert.deepEqual(SEMESTERS, ['S1', 'S3', 'S5']);
 assert.deepEqual(BRANCHES, ['CSE', 'ECE', 'ME', 'CE', 'EEE', 'ML', 'AD', 'IT']);
@@ -26,4 +26,13 @@ const entries=[
 assert.deepEqual(applicableSchedules(entries,pickerContext(catalogue)),entries.slice(0,2));
 assert.deepEqual(applicableSchedules(entries,pickerContext(catalogue,{cycle:'past',mode:'arrear'})),[entries[3]]);
 assert.deepEqual(applicableSchedules(entries,pickerContext(catalogue,{cycle:'past',mode:'registered-papers'})),[]);
+const regular = applicableSchedules(entries,pickerContext(catalogue));
+assert.deepEqual(ktuSchemePicker(regular).schemes,['2019','2024']);
+assert.deepEqual(ktuSchemePicker(regular).entries,[entries[0]]);
+assert.deepEqual(ktuSchemePicker(regular,'2019').entries,[entries[1]]);
+assert.equal(ktuSchemePicker(regular,'2099').scheme,'2024');
+assert.equal(ktuSchemePicker([entries[1]],'2024').scheme,'2019');
+assert.equal(ktuSchemePicker([]).scheme,undefined);
+assert.equal(pickerUrl({university:'ktu',semester:4,mode:'supplementary',scheme:'2019'}),
+  '/?university=ktu&semester=4&mode=supplementary&scheme=2019');
 console.log('Passed: all 24 combinations, invalid choices, branch reset and return.');

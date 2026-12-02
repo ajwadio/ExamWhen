@@ -12,10 +12,10 @@ import {Selector} from '@astryxdesign/core/Selector';
 import {timetableTheme} from './timetable';
 import {useThemeChoice} from './app-theme.js';
 import ThemeChoice from './theme-choice.jsx';
-import {PICKER_UNIVERSITIES, pickerUrl, timetableScope} from './selection.mjs';
+import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
+import {PICKER_UNIVERSITIES, timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {reportUrl} from './report.mjs';
-import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, timetableCoverageNote, usesRegisteredPapers, ktuSupply, selectedSupplyExams} from './timetable-data.mjs';
-import {CheckboxInput} from '@astryxdesign/core/CheckboxInput';
+import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, usesRegisteredPapers, ktuSupply, isSlotBased, slotBasedNotice} from './timetable-data.mjs';
 import './timetable.css';
 import './style.css';
 
@@ -34,11 +34,13 @@ const title = value => value.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()
   .replace(/\b(ai|dc|vlsi|cmos|arm|tcp|ip|cad)\b/gi,s=>s.toUpperCase());
 const sessionLabel = session => session==='FN' ? 'FN · Forenoon' : session==='AN' ? 'AN · Afternoon' : session || 'Session unannounced';
 const removeButtonId = id => 'remove-paper-' + id;
-const getHiddenPapers = preferences => Array.isArray(preferences.hiddenPapers) ? preferences.hiddenPapers : [];
 const preferenceKey = data => `examwhen-electives:${data.universityId||'ktu'}:${data.scheme}:s${data.semester}:${data.branch.id}${data.cycle.id?':'+data.cycle.id:''}`;
 
 function readPreferences(key) {
-  try {return JSON.parse(localStorage.getItem(key)) || {};} catch {return {};}
+  try {
+    const {hiddenPapers,supplyPapers,...preferences} = JSON.parse(localStorage.getItem(key)) || {};
+    return preferences;
+  } catch {return {};}
 }
 
 function useClock(resolution) {
@@ -93,7 +95,7 @@ function ExamTime({exam, end = false}) {
   return <time dateTime={examDateTime(exam.date, clock)}>{time(end ? examEnd(exam) : examStart(exam))}</time>;
 }
 
-function Countdown({exams, showYear, emptySchedule, selectSupplyPapers}) {
+function Countdown({exams, showYear, allHidden}) {
   const now = useClock(1000);
   const exam = nextExam(exams, now);
   const ongoing = exam?.startTime && now >= examStart(exam);
@@ -105,13 +107,11 @@ function Countdown({exams, showYear, emptySchedule, selectSupplyPapers}) {
         <Heading level={2}>{exam.needsChoice ? exam.name : title(exam.name)}</Heading>
         <Text type="supporting">{day(exam.date)}, <ExamDate value={exam.date} showYear={showYear}/> · {exam.startTime
           ? <><ExamTime exam={exam}/> IST</>
-          : <>{sessionLabel(exam.session)} · exact time pending</>}{exam.slot ? ' · Slot ' + exam.slot : ''}</Text>
+          : <>{sessionLabel(exam.session)} · exact time pending</>}{exam.calendarSlot ? ' · '+exam.calendarSlot : exam.slot ? ' · Slot '+exam.slot : ''}</Text>
         {exam.isUnresolved && <Text type="supporting">Check your registered subject code.</Text>}
         {exam.needsChoice && <Text type="supporting">Session confirmed; choose your registered paper below.</Text>}
       </> : <>
-        <Heading level={2}>{selectSupplyPapers ? 'Choose your registered papers' : emptySchedule ? 'No papers in your schedule' : 'No upcoming exams'}</Heading>
-        {selectSupplyPapers && <Text type="supporting">Your countdown starts after you select papers from your hall ticket.</Text>}
-        {emptySchedule && <Text type="supporting">Restore papers to see your countdown.</Text>}
+        <Heading level={2}>{allHidden ? 'All papers are hidden.' : 'No upcoming exams'}</Heading>
       </>}
     </VStack>
     {exam && (exam.startTime ? <HStack gap={4} className="timer" role="timer" aria-label={ongoing ? 'Time until exam finishes' : 'Time until next exam'}>
@@ -146,6 +146,15 @@ function ChoiceSelector({group,value,onChange}) {
 
 function SourceLinks({data}) {
   const source = data.source;
+  const timingSource = source.sessionTiming?.manual || source.sessionTiming?.source;
+  if (isSlotBased(data)) return <>
+    <Text type="supporting" className="publication"><strong>Slot-based timetable</strong> · {slotBasedNotice}</Text>
+    <Text type="supporting" className="publication">
+      <a href={source.archivedPdf}>Official exam calendar</a>{' · '}
+      <a href={data.curriculumSource.url+'#page='+data.curriculumSource.page}>Curriculum</a>
+      {timingSource && <> · <a href={timingSource.url+'#page='+timingSource.page}>Session timing rules</a></>}
+    </Text>
+  </>;
   const pdf = source.url || source.archivedPdf;
   return <Text type="supporting" className="publication">
     {source.noticeUrl && <a href={source.noticeUrl} target="_blank" rel="noopener noreferrer">Official notice</a>}
@@ -161,7 +170,7 @@ function SourceLinks({data}) {
   </Text>;
 }
 
-function ExamRow({exam, today, now, showYear, group, selected, choose, remove}) {
+function ExamRow({exam, today, now, showYear, group, selected, choose, registered, remove}) {
   const current = exam.date === today;
   const openElective = group?.kind === 'open-elective';
   const name = openElective && !exam.code ? group.label : title(exam.name);
@@ -173,7 +182,7 @@ function ExamRow({exam, today, now, showYear, group, selected, choose, remove}) 
       <VStack gap={2}>
         <HStack vAlign="center" gap={2}><Text className="exam-marker" aria-hidden="true">◆</Text><Text type="label">{name}</Text></HStack>
         {(!openElective || exam.code) && <Text type="code" color="secondary">
-          {exam.code||exam.pattern||'Select registered paper'}{openElective ? ' · '+group.label : exam.slot?' · Slot '+exam.slot:''}
+          {exam.code||exam.pattern||'Select registered paper'}{openElective ? ' · '+group.label : exam.calendarSlot ? ' · Separate sitting' : exam.slot?' · Slot '+exam.slot:''}
         </Text>}
         {group && <ChoiceSelector group={group} value={selected} onChange={value=>choose(group,value)}/>}
         {exam.isUnresolved && <Text type="supporting" className="choice-note">Check your registered subject code.</Text>}
@@ -189,9 +198,9 @@ function ExamRow({exam, today, now, showYear, group, selected, choose, remove}) 
     <td role="cell" className="remaining"><Text type="supporting" className="mobile-field" aria-hidden="true">Time left</Text>
       <Text type="label" hasTabularNumbers>{exam.date ? remaining(exam,now,today) : '—'}</Text>
     </td>
-    {remove && <td role="cell" className="action-cell"><IconButton id={removeButtonId(exam.id)} className="paper-remove"
-      icon={<Icon icon="close"/>} label={['Remove',exam.code,name].filter(Boolean).join(' ')}
-      tooltip="Remove paper" variant="ghost" onClick={event=>remove(exam,event)}/></td>}
+    {registered && <td role="cell" className="action-cell">{remove && <IconButton id={removeButtonId(exam.id)} className="paper-remove"
+      icon={<Icon icon="close" color="secondary"/>} label={['Hide',exam.code,name].filter(Boolean).join(' ')}
+      tooltip="Hide paper" variant="ghost" onClick={event=>remove(exam,event)}/>}</td>}
   </tr>;
 }
 
@@ -224,8 +233,8 @@ function NoticeRow({notice, showYear, registered}) {
   </tr>;
 }
 
-function Schedule({exams,data,preferences,choose,remove,registered,expanded,today,now,showYear}) {
-  const scheduledChoices = new Set(exams.map(exam=>exam.choiceGroup));
+function Schedule({exams,allExams,data,preferences,choose,remove,registered,expanded,today,now,showYear}) {
+  const scheduledChoices = new Set(allExams.map(exam=>exam.choiceGroup));
   const undatedElectives = data.choiceGroups
     .filter(group=>group.kind==='open-elective' && !scheduledChoices.has(group.id))
     .map(group=>({name:group.label,choiceGroup:group.id}));
@@ -235,8 +244,8 @@ function Schedule({exams,data,preferences,choose,remove,registered,expanded,toda
       if (!byDate.has(exam.date)) byDate.set(exam.date,[]);
       byDate.get(exam.date).push(exam);
     }
-    return calendarDays(exams,today).flatMap(value=>byDate.get(value) || [value]);
-  }, [exams,today]);
+    return calendarDays(exams,now).flatMap(value=>byDate.get(value) || [value]);
+  }, [exams,now]);
   return <section id="daily-schedule" className={registered ? 'schedule schedule--removable' : 'schedule'} aria-label="Daily exam and preparation timeline" tabIndex={rows.length ? 0 : undefined}>
     {(rows.length>0 || undatedElectives.length>0 || data.additionalNotices?.length>0) && <table role="table" className="schedule-table">
       <caption className="sr-only">Exam schedule</caption>
@@ -253,7 +262,7 @@ function Schedule({exams,data,preferences,choose,remove,registered,expanded,toda
             showYear={showYear} registered={registered} expanded={expanded}/>;
           const group = data.choiceGroups.find(option=>option.id===item.choiceGroup);
           return <ExamRow key={item.choiceGroup || item.id} exam={item} today={today} now={now} showYear={showYear} group={group}
-            selected={group && preferences[group.id]} choose={choose} remove={registered ? remove : undefined}/>;
+            selected={group && preferences[group.id]} choose={choose} registered={registered} remove={registered && item.id ? remove : undefined}/>;
         })}
         {data.additionalNotices?.map(notice=><NoticeRow key={notice.id} notice={notice} showYear={showYear} registered={registered}/>)}
       </tbody>
@@ -261,9 +270,10 @@ function Schedule({exams,data,preferences,choose,remove,registered,expanded,toda
   </section>;
 }
 
-function TimetableContent({data,theme,registered}) {
+function TimetableContent({data,theme,registered,hasBranchPicker}) {
   const key = preferenceKey(data);
   const [preferences,setPreferences] = useState(()=>readPreferences(key));
+  const [hidden,setHidden] = useState([]);
   const [expanded,setExpanded] = useState(false);
   const now = useClock(60000);
   const showToast = useToast();
@@ -271,18 +281,15 @@ function TimetableContent({data,theme,registered}) {
   const nextFocus = useRef(null);
   const today = dateKey(now);
   const allExams = useMemo(()=>resolveExams(data,preferences),[data,preferences]);
-  const hidden = getHiddenPapers(preferences);
   const supply = ktuSupply(data);
-  const exams = useMemo(()=>supply ? selectedSupplyExams(allExams,preferences.supplyPapers) :
-    registered ? allExams.filter(exam=>!hidden.includes(exam.id)) : allExams,[supply,registered,allExams,hidden,preferences.supplyPapers]);
-  const removed = registered ? allExams.filter(exam=>hidden.includes(exam.id)) : [];
-  const emptySchedule = registered&&!exams.length;
+  const exams = useMemo(()=>hidden.length ? allExams.filter(exam=>!hidden.includes(exam.id)) : allExams,[allExams,hidden]);
+  const removed = hidden.length ? allExams.filter(exam=>hidden.includes(exam.id)) : [];
+  const allHidden = removed.length>0 && !exams.length;
   const showYear = new Set(data.cycle.label.match(/\b20\d{2}\b/g)).size>1 ||
     allExams[0]?.date.slice(0,4) !== allExams.at(-1)?.date.slice(0,4);
   const universityId = data.universityId || 'ktu';
   const university = PICKER_UNIVERSITIES.find(item=>item.id===universityId).label;
   const publication = officialDate(data);
-  const coverageNote = timetableCoverageNote(data);
   const sameSession = registered && exams.length > new Set(exams.map(exam=>exam.date+' '+(exam.startTime||exam.session))).size;
   const unselected = data.choiceGroups.filter(group=>group.kind!=='open-elective' &&
     !group.options.some(option=>option.code===preferences[group.id]));
@@ -294,22 +301,15 @@ function TimetableContent({data,theme,registered}) {
   useLayoutEffect(()=>{
     if (nextFocus.current) document.getElementById(nextFocus.current)?.focus({preventScroll:true});
     nextFocus.current=null;
-  },[preferences]);
+  },[hidden]);
 
   function choose(group,value) {
     setPreferences(current=>({...current,[group.id]:value}));
   }
 
-  function chooseSupplyPaper(code, checked) {
-    setPreferences(current=>{
-      const codes = Array.isArray(current.supplyPapers) ? current.supplyPapers : [];
-      return {...current,supplyPapers:checked ? [...new Set([...codes,code])] : codes.filter(paper=>paper!==code)};
-    });
-  }
-
   function restorePaper(exam,event) {
     if (event.detail===0) nextFocus.current=removeButtonId(exam.id);
-    setPreferences(current=>({...current,hiddenPapers:getHiddenPapers(current).filter(id=>id!==exam.id)}));
+    setHidden(current=>current.filter(id=>id!==exam.id));
     removalToasts.current.get(exam.id)?.();
   }
 
@@ -320,13 +320,13 @@ function TimetableContent({data,theme,registered}) {
       const adjacent=exams[index+1]||exams[index-1];
       nextFocus.current=adjacent ? removeButtonId(adjacent.id) : 'restore-papers';
     }
-    setPreferences(current=>({...current,hiddenPapers:[...getHiddenPapers(current),exam.id]}));
+    setHidden(current=>[...current,exam.id]);
     const name=exam.code || title(exam.name);
     const dismiss=showToast({
-      body:'Row removed · '+name,
+      body:'Paper hidden · '+name,
       autoHideDuration:8000,
       onHide:()=>{if(removalToasts.current.get(exam.id)===dismiss) removalToasts.current.delete(exam.id);},
-      endContent:<Button label={'Undo removal of '+name} variant="ghost" size="sm" onClick={event=>restorePaper(exam,event)}>Undo</Button>,
+      endContent:<Button label={'Undo hiding '+name} variant="ghost" size="sm" onClick={event=>restorePaper(exam,event)}>Undo</Button>,
     });
     removalToasts.current.set(exam.id,dismiss);
   }
@@ -334,44 +334,35 @@ function TimetableContent({data,theme,registered}) {
   function restorePapers(event) {
     if (event.detail===0&&allExams.length) nextFocus.current=removeButtonId(allExams[0].id);
     removalToasts.current.forEach(dismiss=>dismiss());
-    setPreferences(current=>({...current,hiddenPapers:[]}));
+    setHidden([]);
   }
 
   return <>
     <header className="topbar"><HStack className="nav" vAlign="center" hAlign="between" gap={4}>
       <Button className="timetable-logo" variant="ghost" label="ExamWhen? home" href="/">ExamWhen<em>?</em></Button>
-      <ThemeChoice choice={theme.choice} onChange={theme.selectTheme}/>
+      <ThemeChoice mode={theme.mode}/>
     </HStack></header>
     <VStack as="main" className="page" gap={8}>
       <Heading level={1} className="print-title">{university} BTECH {data.branch.label} Sem. Exam TimeTable</Heading>
       <VStack as="section" className="screen-intro" gap={3}>
-        <HStack gap={3} vAlign="center" wrap="wrap">
-          <Button className="back-to-branches" label="Choose another branch" size="sm" variant="ghost"
-            href={pickerUrl(timetableScope(data))}/>
-          <Text type="supporting" className="eyebrow">{university} · B.TECH · SEMESTER {String(data.semester).padStart(2,'0')}</Text>
-        </HStack>
+        <PickerBreadcrumbs items={timetableBreadcrumbs(data,hasBranchPicker)}/>
         <Heading level={1} className="page-title">{data.branch.name}</Heading>
         <Text color="secondary">{data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme'} / {data.cycle.label}
           {supply ? ' · Supply Exams' : ''}
           {data.institutionScope==='affiliated-colleges' ? ' · Affiliated non-autonomous colleges' : ''}</Text>
         {publication && <Text type="supporting" className="publication">{publication.label} <ExamDate value={publication.value} showYear/></Text>}
         {(data.source.url || data.source.archivedPdf || data.source.noticeUrl) && <SourceLinks data={data}/>}
-        {coverageNote && <Text type="supporting" className="publication">{coverageNote}</Text>}
+        {data.coverageNote && <Text type="supporting" className="publication">{data.coverageNote}</Text>}
         {data.registeredPapersPath && <Text type="supporting" className="publication"><a href={data.registeredPapersPath+'/'}>
           View all hall-ticket papers
         </a></Text>}
         <Text type="supporting" className="publication"><a href={reportUrl(location.pathname)}>Report an issue</a></Text>
       </VStack>
-      <Countdown exams={exams} showYear={showYear} emptySchedule={emptySchedule} selectSupplyPapers={supply&&!exams.length}/>
+      <Countdown exams={exams} showYear={showYear} allHidden={allHidden}/>
       <VStack as="section" gap={4} aria-labelledby="schedule-heading">
-        {sameSession && <Text type="supporting" className="choice-note">Some papers share a session. Check your hall ticket.</Text>}
-        <Heading level={2} id="schedule-heading">{supply&&!exams.length ? 'Published Supply Schedule' : 'Your Schedule'}</Heading>
-        {supply && <details className="removed-papers">
-          <summary>Choose registered papers ({exams.length} selected)</summary>
-          <ul>{allExams.map(exam=><li key={exam.id}><CheckboxInput
-            label={exam.code+' · '+title(exam.name)} value={exams.includes(exam)}
-            onChange={checked=>chooseSupplyPaper(exam.code,checked)}/></li>)}</ul>
-        </details>}
+        <Heading level={2} id="schedule-heading">Your Schedule</Heading>
+        {registered && <Text type="supporting" className="choice-note">Hide papers that aren't on your hall ticket.</Text>}
+        {sameSession && <Text type="supporting" className="choice-note">Some papers share a session.</Text>}
         <HStack className="schedule-toolbar" vAlign="center" hAlign="between" gap={3} wrap="wrap">
           {exams.length>0 && <Button className="gap-toggle" label={expanded?'Hide preparation days':'Show preparation days'}
             variant="ghost" size="sm" aria-expanded={expanded} aria-controls="daily-schedule" onClick={()=>setExpanded(value=>!value)}>
@@ -379,20 +370,20 @@ function TimetableContent({data,theme,registered}) {
             {expanded?'Hide preparation days':'Show preparation days'}
           </Button>}
           <HStack gap={3} wrap="wrap" vAlign="center">
-            {removed.length>0 && <Button id="restore-papers" label="Restore all papers" variant="ghost" size="sm" onClick={restorePapers}/>}
+            {removed.length>0 && <Button id="restore-papers" label={allHidden ? 'Show all papers' : 'Show all'} variant="ghost" size="sm" onClick={restorePapers}/>}
             <Button label="Print" variant="ghost" size="sm" onClick={()=>window.print()}/>
           </HStack>
         </HStack>
         {removed.length>0 && <details className="removed-papers">
-          <summary>Removed papers ({removed.length})</summary>
+          <summary>{removed.length} {removed.length===1 ? 'paper' : 'papers'} hidden</summary>
           <ul>{removed.map(exam=><li key={exam.id}>
             <Button label={'Restore '+[exam.code,title(exam.name)].filter(Boolean).join(' ')} variant="ghost" size="sm"
               onClick={event=>restorePaper(exam,event)}/>
           </li>)}</ul>
         </details>}
-        <Schedule exams={supply&&!exams.length ? allExams : exams} data={data} preferences={preferences} choose={choose} remove={removePaper}
-          registered={registered} expanded={expanded&&(!supply||exams.length>0)} today={today} now={now} showYear={showYear}/>
-        {data.choiceGroups.filter(group=>group.kind!=='open-elective' && !exams.some(exam=>exam.choiceGroup===group.id)).map(group=><VStack key={group.id} gap={2} className="schedule-choices">
+        <Schedule exams={exams} allExams={allExams} data={data} preferences={preferences} choose={choose} remove={removePaper}
+          registered={registered} expanded={expanded} today={today} now={now} showYear={showYear}/>
+        {data.choiceGroups.filter(group=>group.kind!=='open-elective' && !allExams.some(exam=>exam.choiceGroup===group.id)).map(group=><VStack key={group.id} gap={2} className="schedule-choices">
           <Text>{group.label} · choose a paper to confirm its date</Text>
           <ChoiceSelector group={group} value={preferences[group.id]} onChange={value=>choose(group,value)}/>
         </VStack>)}
@@ -404,11 +395,11 @@ function TimetableContent({data,theme,registered}) {
   </>;
 }
 
-export default function Timetable({data}) {
+export default function Timetable({data,hasBranchPicker}) {
   const theme=useThemeChoice();
   const registered=usesRegisteredPapers(data);
-  const content=<TimetableContent data={data} theme={theme} registered={registered}/>;
+  const content=<TimetableContent data={data} theme={theme} registered={registered} hasBranchPicker={hasBranchPicker}/>;
   return <Theme theme={timetableTheme} mode={theme.mode}>
-    {registered ? <ToastViewport position="bottomEnd">{content}</ToastViewport> : content}
+    {registered ? <ToastViewport key={preferenceKey(data)+':'+timetableScope(data).mode} position="bottomEnd">{content}</ToastViewport> : content}
   </Theme>;
 }

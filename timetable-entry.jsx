@@ -11,7 +11,8 @@ export async function mount(options) {
     const result = await fetch('/data' + route + '.json', {cache: 'no-cache'});
     if (!result.ok) throw Error('Timetable could not be loaded');
     const data = validateTimetable(await result.json(), parsed);
-    mountEnhanced(options, <Timetable data={data}/>);
+    mountEnhanced(options, <Timetable data={data}
+      hasBranchPicker={Boolean(document.querySelector('#published [data-branch-picker]'))}/>);
   } catch {
     options.onError();
   }

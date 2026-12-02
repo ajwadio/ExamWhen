@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {BRANCH_IDS, parseRoute, validateTimetable} from '../timetable-data.mjs';
 import {timetableScope} from '../selection.mjs';
+import {isVerifiedKtuSlotMapping} from './ktu-slot-mapping.mjs';
 
 export function approvedKtuEntries(root='public/data/ktu/2024', scheme='2024') {
   const entries = [];
@@ -11,7 +12,9 @@ export function approvedKtuEntries(root='public/data/ktu/2024', scheme='2024') {
        !data.cycle?.label||!['regular','arrear','supplementary'].some(type=>data.cycle.examTypes?.includes(type))||
        !data.source?.noticeNumber||!(data.source.url||data.source.archivedPdf)||!data.exams?.length) return;
     const {mode} = timetableScope(data);
-    if ((data.programme && data.programme!=='B.Tech') || (data.programmeMode && data.programmeMode!=='full-time') ||
+    if (data.source.documentKind==='slot-wise-calendar') {
+      if (mode!=='supplementary' || !isVerifiedKtuSlotMapping(data,address)) return;
+    } else if ((data.programme && data.programme!=='B.Tech') || (data.programmeMode && data.programmeMode!=='full-time') ||
         (data.source.documentKind && data.source.documentKind!=='detailed-timetable') || !data.cycle.examTypes.includes(mode) ||
         (mode==='supplementary' && (data.selectionMode!=='supplementary'||data.programmeMode!=='full-time'||
           data.source.documentKind!=='detailed-timetable'||!data.cycle.id||data.verification?.status!=='verified-listed-papers'||

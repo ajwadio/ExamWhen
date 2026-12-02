@@ -3,13 +3,11 @@ body{font-family:var(--font-family-body,system-ui);background:var(--color-backgr
 .nav,.page{max-width:72rem;margin-inline:auto}
 .nav{padding:var(--spacing-4) var(--spacing-6)}
 .page{padding:var(--spacing-10) var(--spacing-6) var(--spacing-6)}
-.eyebrow{letter-spacing:.12em;text-transform:uppercase}
 .page-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.15}
 .timetable-logo{font-size:1.35rem!important;font-weight:600!important;letter-spacing:-.04em;padding-inline:0!important}
 .timetable-logo em{color:var(--color-text-accent);font-style:normal;display:inline-block;transform:rotate(8deg)}
 .publication,.choice-note{font-size:.8125rem;color:var(--color-text-secondary)}
 .publication a{color:inherit;text-underline-offset:.15em}
-.back-to-branches{padding-inline:0!important}
 .hero{padding:var(--spacing-8);border:thin solid var(--color-border);border-block-start:.2rem solid var(--timetable-accent);border-radius:var(--radius-container);background:var(--color-background-surface)}
 .hero h2{letter-spacing:-.025em}
 .timer{flex-shrink:0}
@@ -71,10 +69,10 @@ body{font-family:var(--font-family-body,system-ui);background:var(--color-backgr
 
 @media(max-width:60rem){.hero{flex-direction:column;align-items:flex-start}.timer{width:100%;justify-content:space-between}}
 @media screen and (max-width:42rem),screen and (pointer:coarse) and (max-width:60rem){
-  .timetable-logo,.back-to-branches,.schedule-toolbar button,.removed-papers summary,.removed-papers button,
-  .publication a,.nav .astryx-selector,.elective .astryx-selector,.astryx-selector [role="combobox"],
+  .timetable-logo,.schedule-toolbar button,.removed-papers summary,.removed-papers button,
+  .publication a,.elective .astryx-selector,.astryx-selector [role="combobox"],
   .astryx-selector-option-row,.astryx-toast button{min-block-size:2.75rem}
-  .nav .astryx-selector,.elective .astryx-selector{padding-block:0}
+  .elective .astryx-selector{padding-block:0}
   .publication a{display:inline-flex;align-items:center}
   .removed-papers summary{box-sizing:border-box;align-content:center}
   .removed-papers li button{max-inline-size:100%;block-size:auto;white-space:normal;text-align:start}

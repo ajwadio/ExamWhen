@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2019",
+  "semester": 6,
+  "branch": {
+    "id": "ce",
+    "label": "CE",
+    "name": "Civil Engineering"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "december-2026-supplementary",
+    "label": "December 2026",
+    "year": 2026,
+    "examTypes": [
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "revisedOn": "2026-11-16",
+    "documentKind": "slot-wise-calendar",
+    "mappingMethod": "official-slot-curriculum",
+    "cycle": "november-2026",
+    "sessionTiming": {
+      "basis": "scheme",
+      "starts": {
+        "FN": "09:30",
+        "AN": "13:30",
+        "fridayAN": "14:00"
+      },
+      "durationMinutes": 180,
+      "source": {
+        "url": "https://www.mescet.ac.in/userfiles/B_TechS4may2024-Approved.pdf",
+        "sha256": "21ce48b2bd78ab394a1f754abfedafc874d735dcb6cf3639e68edfbc5aada656",
+        "pages": 5,
+        "page": 5
+      },
+      "manual": {
+        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+        "pages": 97,
+        "page": 44
+      }
+    },
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on the Controller of Examinations notice"
+    },
+    "supersedes": "2026-10-13"
+  },
+  "curriculumSource": {
+    "pages": 20,
+    "sha256": "ebcb373a8b38cb5926ccd2d5221f1ebf3c096aa0594532287123ae21282a8f0a",
+    "url": "https://tistcochin.edu.in/wp-content/uploads/2024/01/KTU-2019-SCHEME-CURRICULUM-CIVIL-ENGINEERING.pdf",
+    "scheme": "2019",
+    "version": "KTU 2019 Scheme, full-time branch curriculum",
+    "branches": [
+      "ce"
+    ],
+    "page": 10
+  },
+  "coverageNote": "Electives, comprehensive coursework and labs await confirmation from the detailed timetable.",
+  "verification": {
+    "status": "verified-slot-mapping",
+    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "CET302",
+      "code": "CET302",
+      "name": "STRUCTURAL ANALYSIS – II",
+      "slot": "A",
+      "date": "2026-12-11",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 10,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "CET304",
+      "code": "CET304",
+      "name": "ENVIRONMENTAL ENGINEERING",
+      "slot": "B",
+      "date": "2026-12-14",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 10,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "CET306",
+      "code": "CET306",
+      "name": "DESIGN OF HYDRAULIC STRUCTURES",
+      "slot": "C",
+      "date": "2026-12-16",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 10,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "HUT300",
+      "code": "HUT300",
+      "name": "INDUSTRIAL ECONOMICS & FOREIGN TRADE",
+      "slot": "E",
+      "date": "2026-12-28",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        2
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 10,
+        "courseType": "theory"
+      }
+    }
+  ],
+  "choiceGroups": [],
+  "unresolved": []
+}

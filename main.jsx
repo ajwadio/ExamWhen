@@ -1,4 +1,5 @@
 const published = document.getElementById('published');
+const publishedToggle = document.getElementById('published-theme-toggle');
 const status = document.getElementById('enhancement-status');
 const message = status.querySelector('[role="status"]');
 const retry = status.querySelector('button');
@@ -12,7 +13,7 @@ function showStatus(text, canRetry = false) {
 }
 
 async function enhance() {
-  if (page === 'directory') return;
+  if (page === 'directory' || page === 'info') return;
   if (page === 'timetable') {
     showStatus('Loading the live countdown and personal schedule…');
   } else if (page !== 'report' && route && route !== '/index.html') {
@@ -29,11 +30,15 @@ async function enhance() {
       route,
       root: document.getElementById('root'),
       onReady() {
+        const transferFocus = document.activeElement === publishedToggle;
         published.hidden = true;
+        publishedToggle.hidden = true;
+        if (transferFocus) document.querySelector('#root .theme-toggle')?.focus();
         showStatus('');
       },
       onError() {
         published.hidden = false;
+        publishedToggle.hidden = !window.examWhenTheme;
         showStatus('Interactive features could not load. You can still use the published links and schedules.', true);
       },
     });

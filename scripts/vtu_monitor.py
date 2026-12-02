@@ -490,7 +490,7 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                 digest = hashlib.sha256(pdf).hexdigest()
                 retry_ai = old.get("status")=="needs-ai-or-manual-transcription" and ai and local_setting("GEMINI_API_KEY")
                 notice_changed = bool(known and any(known.get(key)!=updated.get(key)
-                    for key in ("title","rssPublishedAt","pdfs")))
+                    for key in ("title","rssPublishedAt","pdfs","officialDate","curriculumId")))
                 if (digest,kind)==(old.get("sha256"),old.get("classification")) and not (retry_ai or notice_changed):
                     old["lastSuccessfulCheck"] = now.isoformat()
                     continue
@@ -509,7 +509,14 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                     continue
                 if university == "ktu":
                     document_kind = document["ktuScope"]["documentKind"]
-                    if document_kind in ("registration", "calendar", "special-examination", "other"):
+                    if document_kind == "calendar" or updated.get("curriculumId"):
+                        result = ktu_adapter.slot_source_reconciliation({**document,"notice":updated})
+                        if result["status"] == "requires-source-review":
+                            save_json(review/f"{identity}-{doc_id}-{digest[:12]}.json",
+                                      {**document,**result,"notice":updated,"university":"ktu"})
+                        state["documents"][doc_id] = {**document,"status":result["status"]}
+                        continue
+                    if document_kind in ("registration", "special-examination", "other"):
                         state["documents"][doc_id] = {**document,"status":document_kind+"-tracked"}
                         continue
                     if document_kind == "postponement":
@@ -540,6 +547,10 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                     extracted, page_count, status = reviewed, max(row["page"] for row in reviewed), "reviewed-transcription"
                 else:
                     pages = parsed_pdf(pdf)
+                    if university=="ktu":
+                        number = re.search(r"\bKTU/[A-Z0-9 #()\-]+/\d+/20\d{2}\b",pages[0] if pages else "")
+                        if number:
+                            document["officialNoticeNumber"] = number[0]
                     extracted = ktu_adapter.deterministic_rows(pages) if university=="ktu" else deterministic_rows(pages)
                     page_count, status = len(pages), "deterministic-transcription"
                 if not extracted:
