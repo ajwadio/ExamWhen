@@ -12,7 +12,7 @@
       "classification": "revised",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "41852": {
       "id": "41852",
@@ -26,7 +26,7 @@
       "classification": "final-candidate",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "42072": {
       "id": "42072",
@@ -40,7 +40,7 @@
       "classification": "draft",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "41716": {
       "id": "41716",
@@ -53,7 +53,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "41354": {
       "id": "41354",
@@ -66,7 +66,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "41335": {
       "id": "41335",
@@ -79,7 +79,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "41303": {
       "id": "41303",
@@ -87,12 +87,40 @@
       "title": "CIRCULAR – Revised Draft Time Table for Eligible Students – SUMMER/MAKEUP Examination, June / July 2026- reg.",
       "rssPublishedAt": "2026-08-22T10:06:49+00:00",
       "pdfs": [
+        "https://vtu.ac.in/pdf/affiliation/15.PGDHC.pdf",
+        "https://vtu.ac.in/pdf/affiliation/AntiRagging.pdf",
+        "https://vtu.ac.in/pdf/affiliation/CHAPTER-X.pdf",
+        "https://vtu.ac.in/pdf/affiliation/Grievance-Redressal.pdf",
+        "https://vtu.ac.in/pdf/affiliation/Permanent-Affiliation.pdf",
+        "https://vtu.ac.in/pdf/affiliation/Readmission.pdf",
+        "https://vtu.ac.in/pdf/affiliation/Temporary-Affiliation.pdf",
+        "https://vtu.ac.in/pdf/affiliation/application.pdf",
+        "https://vtu.ac.in/pdf/affiliation/research-centres.pdf",
+        "https://vtu.ac.in/wp-content/uploads/2020/06/Application-for-EQUIVALENCE.pdf",
+        "https://vtu.ac.in/wp-content/uploads/2021/10/details.pdf",
+        "https://vtu.ac.in/wp-content/uploads/2021/12/VTU_M.Plan_Regulations.pdf",
+        "https://vtu.ac.in/wp-content/uploads/2024/08/VTU-PhD-Manual-2024-Final.pdf",
+        "https://vtu.ac.in/wp-content/uploads/2024/10/Exam_manual_updated_28.pdf",
+        "https://vtu.ac.in/wp-content/uploads/2025/12/12B.pdf",
         "https://vtu.ac.in/wp-content/uploads/2026/08/RDTT_Summer_Makeup_JJ26_22_08_26.pdf"
       ],
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
+    },
+    "42211": {
+      "id": "42211",
+      "url": "https://vtu.ac.in/2026/12/42211/",
+      "title": "CIRCULAR – Draft Time Table for Eligible students of UG courses, Semester End Examination, Dec.2026/Jan. 2027",
+      "rssPublishedAt": "2026-12-04T11:28:16+00:00",
+      "pdfs": [
+        "https://vtu.ac.in/wp-content/uploads/2026/12/DTT_UG2018_D26J27_04_12_26.pdf"
+      ],
+      "localOnly": false,
+      "classification": "draft",
+      "firstSeenAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     }
   },
   "documents": {
@@ -109,7 +137,7 @@
         "2021:s7"
       ],
       "supersedes": "41852",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "8e33c15f045b9cec": {
       "noticeId": "41852",
@@ -124,7 +152,7 @@
         "2021:s7"
       ],
       "supersedes": null,
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "42fb8d2b91d24614": {
       "noticeId": "42072",
@@ -136,7 +164,7 @@
       "cycle": "December 2026 / January 2027",
       "scope": [],
       "supersedes": null,
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00"
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00"
     },
     "80e9b5132f7c9981": {
       "noticeId": "41716",
@@ -145,7 +173,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
       "examCategory": "unspecified",
       "status": "draft-tracked"
     },
@@ -156,7 +184,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
       "examCategory": "makeup",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -168,7 +196,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -180,7 +208,150 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-04T08:04:32.677517+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "83c7a63c275bae7a": {
+      "noticeId": "42211",
+      "url": "https://vtu.ac.in/wp-content/uploads/2026/12/DTT_UG2018_D26J27_04_12_26.pdf",
+      "sha256": "d0d54b44f2550dc644ba5ab11476cf8abe25d2b441f8364f2828c337058f1366",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "unspecified",
+      "status": "draft-tracked"
+    },
+    "4808f0fc2964cf5b": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/15.PGDHC.pdf",
+      "sha256": "0d69a8946e7471d4e40facc72c1ec6fd9190b7ea784ee2e85e706f869013b6e8",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "51a5bb6f9be913f0": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/AntiRagging.pdf",
+      "sha256": "ee9de076eb7104f1403a77525652b9d8b498453bf50c0b07dbdcd5222be3ee21",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "d9d36b48153705d7": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/CHAPTER-X.pdf",
+      "sha256": "d9749ebed080fc4332335fec01f17e1a19ae8038f07084af46cf5c5eb536640f",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "5ecc901096b31065": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/Grievance-Redressal.pdf",
+      "sha256": "6042e5f1cf259f8ef80bcbcd5f3b3cd3b30167678dbb22b91c8cc0a1eb33874c",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "22859cb61404b89b": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/Permanent-Affiliation.pdf",
+      "sha256": "9344064b3aead3bec56f791f269a66acf37453263282a319624e9c6273b1b190",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "a40071c5b12e4c6e": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/Readmission.pdf",
+      "sha256": "d8e46470b19f7cf0ee2df62138241da0b22ef4ba7f6ac8ec96fdb824685f36d2",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "a38e07aa290ac738": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/Temporary-Affiliation.pdf",
+      "sha256": "4891aafeaeb4612d79a511558e950c08ffaa621fdb87b8db2669b0cf46dbf872",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "03ed81b82d532e23": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/application.pdf",
+      "sha256": "a3b7f8e330a35ca020a59d437bf364f0fe1b31d5b04c073a95d9a3e13339e3eb",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "114e0bc2f648b90b": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/pdf/affiliation/research-centres.pdf",
+      "sha256": "80534290839a621cd601eedc9e6e3cf754ba9e9e667b31284298254a099393db",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "07b8cdf3b8582550": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/wp-content/uploads/2020/06/Application-for-EQUIVALENCE.pdf",
+      "sha256": "7078a8e80f75704c5f58e2604a024e13fd717c73047b18ef68a2e9ffb231de39",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "3b3267d8a1229285": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/wp-content/uploads/2021/12/VTU_M.Plan_Regulations.pdf",
+      "sha256": "5cf47d38543d5db3989de61d24c1650f2be3d1bc1cc5b5b4676adaf2c408507e",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
+      "examCategory": "makeup",
+      "status": "draft-tracked"
+    },
+    "455c7307d567ac1b": {
+      "noticeId": "41303",
+      "url": "https://vtu.ac.in/wp-content/uploads/2025/12/12B.pdf",
+      "sha256": "e30d29acfdecaf0e8adb1656c7914111d3883f65cd75506b53ef42823ca0bea9",
+      "previousSha256": null,
+      "classification": "draft",
+      "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+      "lastSuccessfulCheck": "2026-12-04T21:00:47.816310+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     }
