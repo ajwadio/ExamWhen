@@ -12,7 +12,7 @@
       "classification": "revised",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "41852": {
       "id": "41852",
@@ -26,7 +26,7 @@
       "classification": "final-candidate",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "42072": {
       "id": "42072",
@@ -40,7 +40,7 @@
       "classification": "draft",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "41716": {
       "id": "41716",
@@ -53,7 +53,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "41354": {
       "id": "41354",
@@ -66,7 +66,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "41335": {
       "id": "41335",
@@ -79,7 +79,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "41303": {
       "id": "41303",
@@ -107,7 +107,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "42211": {
       "id": "42211",
@@ -120,7 +120,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     }
   },
   "documents": {
@@ -137,7 +137,7 @@
         "2021:s7"
       ],
       "supersedes": "41852",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "8e33c15f045b9cec": {
       "noticeId": "41852",
@@ -152,7 +152,7 @@
         "2021:s7"
       ],
       "supersedes": null,
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "42fb8d2b91d24614": {
       "noticeId": "42072",
@@ -164,7 +164,7 @@
       "cycle": "December 2026 / January 2027",
       "scope": [],
       "supersedes": null,
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00"
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00"
     },
     "80e9b5132f7c9981": {
       "noticeId": "41716",
@@ -173,7 +173,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "unspecified",
       "status": "draft-tracked"
     },
@@ -184,7 +184,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -196,7 +196,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -208,7 +208,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -219,7 +219,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "unspecified",
       "status": "draft-tracked"
     },
@@ -230,7 +230,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -241,7 +241,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -252,7 +252,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -263,7 +263,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -274,7 +274,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -285,7 +285,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -296,7 +296,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -307,7 +307,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -318,7 +318,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -329,7 +329,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -340,7 +340,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -351,7 +351,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-10T23:11:56.581982+00:00",
+      "lastSuccessfulCheck": "2026-12-11T15:27:17.746103+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     }
