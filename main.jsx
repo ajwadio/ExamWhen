@@ -1,4 +1,5 @@
 const published = document.getElementById('published');
+const publishedToggle = document.getElementById('published-theme-toggle');
 const status = document.getElementById('enhancement-status');
 const message = status.querySelector('[role="status"]');
 const retry = status.querySelector('button');
@@ -12,26 +13,30 @@ function showStatus(text, canRetry = false) {
 }
 
 async function enhance() {
-  if (page === 'directory') return;
-  if (page === 'timetable') {
-    showStatus('Loading the live countdown and personal schedule…');
-  } else if (route && route !== '/index.html') {
+  if (page === 'directory' || page === 'info') return;
+  if (page !== 'timetable' && page !== 'report' && route && route !== '/index.html') {
     showStatus('This timetable is unavailable. Browse published timetables to find a verified schedule.');
     return;
   }
   try {
-    const {mount} = page === 'timetable'
-      ? await import('./timetable-entry.jsx')
-      : await import('./picker-entry.jsx');
+    let entry;
+    if (page === 'timetable') entry = await import('./timetable-entry.jsx');
+    else if (page === 'report') entry = await import('./report-entry.jsx');
+    else entry = await import('./picker-entry.jsx');
+    const {mount} = entry;
     await mount({
       route,
       root: document.getElementById('root'),
       onReady() {
+        const transferFocus = document.activeElement === publishedToggle;
         published.hidden = true;
+        publishedToggle.hidden = true;
+        if (transferFocus) document.querySelector('#root .theme-toggle')?.focus();
         showStatus('');
       },
       onError() {
         published.hidden = false;
+        publishedToggle.hidden = !window.examWhenTheme;
         showStatus('Interactive features could not load. You can still use the published links and schedules.', true);
       },
     });

@@ -1,12 +1,20 @@
 import React from 'react';
-import {Selector} from '@astryxdesign/core/Selector';
+import {IconButton} from '@astryxdesign/core/IconButton';
+import {Icon} from '@astryxdesign/core/Icon';
+import {themeChoice} from './app-theme.js';
 
-const options = [
-  {value: 'system', label: 'System theme'},
-  {value: 'light', label: 'Light theme'},
-  {value: 'dark', label: 'Dark theme'},
-];
+function Sun(props) {
+  return <svg {...props} viewBox="0 0 24 24"><use href="#theme-sun"/></svg>;
+}
 
-export default function ThemeChoice({choice, onChange}) {
-  return <Selector label="Color theme" isLabelHidden size="sm" value={choice} options={options} onChange={onChange}/>;
+function Moon(props) {
+  return <svg {...props} viewBox="0 0 24 24"><use href="#theme-moon"/></svg>;
+}
+
+export default function ThemeChoice({mode, floating = false}) {
+  if (!themeChoice) return null;
+  const {icon,label} = themeChoice.destination(mode);
+  return <IconButton variant="ghost" size="lg" label={label} tooltip={label} onClick={themeChoice.toggle}
+    className={floating ? 'theme-toggle theme-toggle--floating' : 'theme-toggle'}
+    icon={<Icon key={icon} icon={icon === 'sun' ? Sun : Moon} size="md" className="theme-toggle-icon"/>}/>;
 }

@@ -105,6 +105,56 @@ class KtuTests(unittest.TestCase):
                              {"registration-tracked","calendar-tracked"})
             self.assertEqual(list(review.glob("*.json")),[])
 
+    def test_slot_calendar_revision_queues_only_applicable_mapped_routes(self):
+        review = json.loads(Path("scripts/ktu-slot-evidence.json").read_text(encoding="utf-8"))
+        title = "UG programmes Revised Examination Calendar November 2026 to February 2027 Regular/Supplementary"
+        notice = {"title":title,"officialDate":"2026-11-16"}
+        accepted = {"sha256":review["calendar"]["sha256"],"notice":notice}
+        self.assertEqual(ktu.slot_source_reconciliation(accepted)["status"],"calendar-reviewed-match")
+        revised = {**accepted,"sha256":"1"*64}
+        changes = ktu.slot_source_reconciliation(revised)
+        self.assertEqual(changes["status"],"requires-source-review")
+        self.assertEqual(len(changes["affectedRoutes"]),56)
+        self.assertIn("/ktu/2024/s2/it/january-2027-supplementary",changes["affectedRoutes"])
+        self.assertTrue(all("/s7/" not in route for route in changes["affectedRoutes"]))
+        notice["officialDate"] = "2026-10-13"
+        self.assertEqual(ktu.slot_source_reconciliation(revised)["status"],"calendar-superseded")
+        notice["title"] = "UG Examination Calendar April 2027 to May 2027"
+        self.assertEqual(ktu.slot_source_reconciliation(revised)["status"],"calendar-tracked")
+        notice["curriculumId"] = "it"
+        updates = ktu.slot_source_reconciliation(revised)
+        self.assertEqual(len(updates["affectedRoutes"]),3)
+        self.assertTrue(all("/2024/" in route and "/it/" in route for route in updates["affectedRoutes"]))
+
+    def test_detailed_reconciliation_keeps_the_slot_route_and_review_gate(self):
+        route = "/ktu/2024/s2/it/january-2027-supplementary"
+        original = json.loads(Path("public/data"+route+".json").read_text(encoding="utf-8"))
+        covering = [{"scheme":"2024","semester":2,"pattern":paper["code"],"date":paper["date"],
+                    "start":"14:00","end":"16:30","page":2,"category":"supplementary",
+                    "slot":paper["slot"],"name":paper["name"]} for paper in original["exams"]]
+        added = {**covering[0],"pattern":"PCITT299","name":"Unassigned fixture paper"}
+        document = {"notice":{"title":"Detailed Timetable of B.Tech S2 (S) Exam January 2027 (2024 Scheme)",
+                              "url":ktu.PORTAL,"officialDate":"2027-01-01"},
+                    "sha256":"1"*64,"classification":"revised","url":PDF,"officialNoticeNumber":"KTU/EX-I/1234/2026"}
+        rows = monitor.validate_rows([*covering,added],2)
+        _, changes, candidates = ktu.proposals(rows,document)
+        self.assertEqual(changes[route]["absentFromSource"],[])
+        self.assertIn("PCITT299",changes[route]["unassignedSourcePapers"])
+        self.assertTrue(all(row["previous"]=="FN" and row["proposed"]=="AN" for row in changes[route]["sessionChanges"]))
+        replacement = candidates[route]
+        self.assertEqual(replacement["cycle"],original["cycle"])
+        self.assertEqual(replacement["source"]["cycle"],original["source"]["cycle"])
+        self.assertEqual(replacement["publication"]["status"],"requires-review")
+        self.assertEqual(replacement["source"]["documentKind"],"detailed-timetable")
+        self.assertEqual(replacement["source"]["history"][0]["curriculumSource"],original["curriculumSource"])
+        self.assertNotIn("coverageNote",replacement)
+        self.assertEqual(replacement["exams"][0]["startTime"],"14:00")
+        _, changes, candidates = ktu.proposals(rows[1:],document)
+        self.assertTrue(changes[route]["absentFromSource"])
+        self.assertNotIn(route,candidates)
+        document["notice"]["title"] = document["notice"]["title"].replace("January 2027","January 2026")
+        self.assertNotIn(route,ktu.proposals(rows,document)[1])
+
 
 if __name__ == "__main__":
     unittest.main()

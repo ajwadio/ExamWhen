@@ -1,5 +1,5 @@
 """KTU public sources, reviewed intake and scheme-specific paper mapping."""
-from datetime import datetime
+from datetime import date, datetime
 import hashlib
 import json
 from pathlib import Path
@@ -61,7 +61,7 @@ def discover(fetch, links, configured):
     if not open_listing:
         errors.append(DISCOVERY_UNAVAILABLE)
     for entry in configured:
-        fields = {key:entry[key] for key in ("officialDate","activeUntil") if key in entry}
+        fields = {key:entry[key] for key in ("officialDate","activeUntil","curriculumId") if key in entry}
         rows.append(notice(entry["url"],entry["title"],entry["pdfs"],entry.get("id"),**fields))
     return rows, errors, open_listing
 
@@ -75,6 +75,8 @@ def read_intake(folder):
             raise ValueError("Intake PDF must be a filename in the intake folder")
         row = notice(item.get("url",PORTAL),item["title"],item.get("pdfs",[]),item["id"],
                      officialDate=item.get("officialDate"),localFile=str(folder/path))
+        if item.get("curriculumId"):
+            row["curriculumId"] = item["curriculumId"]
         rows.append(row)
     return rows
 
@@ -128,6 +130,47 @@ def reviewed_rows(sha256):
     return [dict(scheme="2019",semester=7,pattern=row["code"],date=capture["sessions"][row["slot"]],
                  start=capture["start"],end=capture["end"],page=row["page"],category="unspecified",
                  slot=row["slot"],name=row["name"]) for row in capture["papers"]]
+
+
+def slot_source_reconciliation(document):
+    """Queue revisions to a reviewed calendar or explicitly identified curriculum."""
+    evidence = json.loads(Path("scripts/ktu-slot-evidence.json").read_text(encoding="utf-8"))
+    calendar = evidence["calendar"]
+    notice = document["notice"]
+    curriculum_id = notice.get("curriculumId")
+    if curriculum_id:
+        source = evidence["curricula"].get(curriculum_id)
+        if not source:
+            raise ValueError("Unknown reviewed KTU curriculum")
+        if document["sha256"] == source["sha256"]:
+            return {"status":"curriculum-reviewed-match"}
+        detail = "Verify the revised curriculum applies to the same branch, scheme and admission cohort before editing the mapping."
+    else:
+        source = calendar
+        if document["sha256"] == source["sha256"]:
+            return {"status":"calendar-reviewed-match"}
+        title = " ".join(notice["title"].casefold().split())
+        months = [date.fromisoformat(calendar[key]).strftime("%B %Y").casefold() for key in ("from","through")]
+        if "ug" not in title or "supplementary" not in title or not all(month in title for month in months):
+            return {"status":"calendar-tracked"}
+        published = notice.get("officialDate")
+        if published and published < calendar["documentDate"]:
+            return {"status":"calendar-superseded"}
+        detail = "Compare the signed revision and all affected slot cells with the reviewed calendar."
+    affected = []
+    for schedule in evidence["schedules"]:
+        for branch, mapping in schedule["branches"].items():
+            if curriculum_id and curriculum_id != mapping["curriculum"] and not any(
+                    paper[4][0]==curriculum_id for paper in mapping["papers"] if len(paper)>4):
+                continue
+            scope = f'ktu/{schedule["scheme"]}/s{schedule["semester"]}/{branch}/{schedule["cycle"]["id"]}-supplementary'
+            file = Path("public/data")/(scope+".json")
+            if file.is_file() and json.loads(file.read_text(encoding="utf-8"))["source"].get("documentKind")=="slot-wise-calendar":
+                affected.append("/"+scope)
+    if not affected:
+        return {"status":"curriculum-tracked" if curriculum_id else "calendar-tracked"}
+    return {"status":"requires-source-review","againstSourceSha256":source["sha256"],"affectedRoutes":affected,
+            "reviewNotes":[detail,"Update and reverify the source evidence before regenerating the affected routes."]}
 
 
 def deterministic_rows(pages):
@@ -203,22 +246,33 @@ def proposals(rows, document):
         old = {paper["code"]:paper for paper in papers}
         matching = [dict(by_code[code], code=code, verifiedName=paper["name"], slot=paper["slot"])
                     for code,paper in old.items() if code in by_code]
-        if not matching:
+        slot_based = data["source"].get("documentKind")=="slot-wise-calendar"
+        published_cycle = "-".join([data["cycle"]["label"][:3].lower(),str(data["cycle"].get("year",""))])
+        if slot_based and cycle!=published_cycle:
+            continue
+        if not matching and not (slot_based and scoped_rows):
             continue
         mapped[key] = matching
-        published_cycle = "-".join([data["cycle"]["label"][:3].lower(),str(data["cycle"].get("year",""))])
         if cycle!=published_cycle:
             continue
+        def session(row):
+            return "FN" if row["start"]<"12:00" else "AN"
+
         changes[key] = {
             "absentFromSource":sorted(old.keys()-by_code.keys()),
-            "changed":[{"code":row["code"],"previous":[old[row["code"]][key] for key in ("date","startTime","endTime")],
+            "changed":[{"code":row["code"],"previous":[old[row["code"]].get(key) for key in ("date","startTime","endTime")],
                         "proposed":[row["date"],row["start"],row["end"]]} for row in matching
-                       if [old[row["code"]][key] for key in ("date","startTime","endTime")]!=
+                       if [old[row["code"]].get(key) for key in ("date","startTime","endTime")]!=
                           [row["date"],row["start"],row["end"]]],
             "titleEvidence":[{"code":row["code"],"previous":row["verifiedName"],"proposed":row["name"]}
                              for row in matching if row.get("name") and
                              row["name"].casefold()!=row["verifiedName"].casefold()],
         }
+        if slot_based:
+            changes[key]["sessionChanges"] = [
+                {"code":row["code"],"previous":old[row["code"]]["session"],"proposed":session(row)}
+                for row in matching if old[row["code"]]["session"]!=session(row)]
+            changes[key]["unassignedSourcePapers"] = sorted(by_code.keys()-old.keys())
         matched_slots = {row["code"]:(row["date"],row["start"],row["end"]) for row in matching}
         if len(matching)!=len(old) or data.get("unresolved"):
             continue
@@ -233,11 +287,24 @@ def proposals(rows, document):
             evidence = by_code[paper["code"]]
             paper.update(date=evidence["date"],startTime=evidence["start"],endTime=evidence["end"],
                          sourcePages=[evidence["page"]])
+            if slot_based:
+                paper.pop("calendarSlot",None)
+                paper.pop("curriculumEvidence",None)
+                paper.pop("timingEvidence",None)
+                paper.update(session=session(evidence),slot=evidence.get("slot",paper["slot"]))
+                if evidence.get("name"):
+                    paper["name"]=evidence["name"]
         data["publication"] = {"status":"requires-review","classification":document["classification"]}
         data["source"] = {"url": document.get("url"),"noticeUrl":document["notice"]["url"],
                           "sha256":document["sha256"],"documentDate":document["notice"].get("officialDate"),
                           "documentKind":"detailed-timetable",
                           "history":[data["source"]]}
+        if slot_based:
+            prior = data["source"]["history"][0]
+            prior["curriculumSource"] = data.pop("curriculumSource")
+            data["source"]["cycle"] = prior["cycle"]
+            data["source"]["noticeNumber"] = document.get("officialNoticeNumber")
+            data.pop("coverageNote",None)
         data["verification"] = {"status":"requires-source-review"}
         candidates[route] = data
     return mapped, changes, candidates

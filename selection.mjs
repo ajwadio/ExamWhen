@@ -2,8 +2,8 @@ export const SEMESTERS = ['S1', 'S3', 'S5'];
 export const BRANCHES = ['CSE', 'ECE', 'ME', 'CE', 'EEE', 'ML', 'AD', 'IT'];
 export const initialSelection = {semester: null, branch: null};
 export const UNIVERSITIES = [
-  {id: 'ktu', label: 'KTU'},
-  {id: 'vtu', label: 'VTU'},
+  {id: 'ktu', label: 'KTU', name: 'APJ Abdul Kalam Technological University', state: 'Kerala'},
+  {id: 'vtu', label: 'VTU', name: 'Visvesvaraya Technological University', state: 'Karnataka'},
   {id: 'anna-university', label: 'Anna University', enabled: false},
 ];
 export const PICKER_UNIVERSITIES = UNIVERSITIES.filter(university=>university.enabled!==false);
@@ -24,14 +24,31 @@ export function timetableScope(data) {
   return {university:data.universityId || 'ktu',semester:data.semester,cycle,mode};
 }
 
-export function pickerUrl({university, semester, branch, cycle, mode} = {}) {
+export function pickerUrl({university, semester, branch, cycle, mode, scheme} = {}) {
   const query = new URLSearchParams();
   if (university) query.set('university', university);
   if (semester) query.set('semester', semester);
   if (branch) query.set('branch', branch);
   if (cycle) query.set('cycle', cycle);
   if (mode) query.set('mode', mode);
+  if (university === 'ktu' && scheme) query.set('scheme', scheme);
   return query.size ? '/?' + query : '/';
+}
+
+export function pickerBreadcrumbs({university, cycle, mode, semester, branch, scheme}, branchLabel) {
+  const scope = {university,cycle,mode,scheme};
+  const items = [{label:'Home', step:{}}];
+  if (university) items.push({label:UNIVERSITIES.find(item=>item.id===university).label, step:scope, focus:university});
+  if (semester) items.push({label:'S'+semester, step:{...scope,semester}, focus:'S'+semester});
+  if (branchLabel) items.push({label:branchLabel, step:{...scope,semester,branch}, focus:branch});
+  return items;
+}
+
+export function timetableBreadcrumbs(data, hasBranchPicker) {
+  const scope = timetableScope(data);
+  const items = pickerBreadcrumbs({...scope,branch:data.branch.id,scheme:scope.university==='ktu' ? data.scheme : undefined}, data.branch.label);
+  if (hasBranchPicker) items.push({label:'Timetable'});
+  return items;
 }
 
 export function pickerContext(metadata, requested = {}) {
@@ -50,23 +67,31 @@ export function applicableSchedules(entries, context) {
   return entries.filter(entry=>entry.cycle===context.cycle.id && entry.mode===context.mode);
 }
 
+export function ktuSchemePicker(entries, requested, mode) {
+  const available = [...new Set(entries.map(entry=>entry.curriculum))].sort();
+  const scheme = available.includes(requested) ? requested : available.includes('2024') ? '2024' : available[0];
+  const options = (mode === 'supplementary' ? ['2019','2024'] : available).map(value=>{
+    const disabled = !available.includes(value);
+    return {value,label:value+' Scheme',disabled,description:disabled ? 'No timetable available' : undefined};
+  });
+  return {options,scheme,entries:entries.filter(entry=>entry.curriculum===scheme)};
+}
+
 export function semesterPickerContext(metadata, requested, secondaryMode, secondaryLabel) {
-  let context = pickerContext(metadata, requested);
-  if (context.cycle && !context.mode && requested.mode) {
-    context = pickerContext(metadata, {...requested, mode: undefined});
-  }
-  const {cycle, mode, semesters} = context;
-  const displaySemesters = mode === 'regular' ? cycle.regularSemesters ?? semesters : semesters;
-  const hasSecondary = Boolean(cycle?.modes[secondaryMode]?.length);
+  const {cycle, mode:requestedMode} = pickerContext(metadata, requested);
+  const examTypes = cycle ? [{value:'regular', label:'Regular Exams'}, {value:secondaryMode, label:secondaryLabel}]
+    .map(option=>{
+      const disabled = !cycle.modes[option.value]?.length;
+      return {...option,disabled,description:disabled ? 'Timetable pending' : undefined};
+    }) : [];
+  const enabled = examTypes.filter(option=>!option.disabled);
+  const mode = (enabled.find(option=>option.value===requestedMode) || enabled[0])?.value ?? null;
+  const semesters = mode ? cycle.modes[mode] : [];
+  const applicable = mode === 'regular' ? cycle.regularSemesters ?? semesters : semesters;
   return {
-    ...context,
-    displaySemesters,
-    semesters: semesters.filter(semester => displaySemesters.includes(semester)),
-    examTypes: cycle ? [
-      {value: 'regular', label: 'Regular Exams', disabled: !cycle.modes.regular},
-      {value: secondaryMode, label: secondaryLabel, disabled: !hasSecondary,
-        description: hasSecondary ? undefined : 'Timetable pending'},
-    ] : [],
+    cycle, mode, examTypes,
+    displaySemesters: cycle ? [1,2,3,4,5,6,7,8] : [],
+    semesters: semesters.filter(semester => applicable.includes(semester)),
   };
 }
 

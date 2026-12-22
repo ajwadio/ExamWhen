@@ -1,5 +1,197 @@
 [
   {
+    "path": "/ktu/2019/s3/cse/january-2027-supplementary",
+    "branch": "cse",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/ece/january-2027-supplementary",
+    "branch": "ece",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/me/january-2027-supplementary",
+    "branch": "me",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/ce/january-2027-supplementary",
+    "branch": "ce",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/eee/january-2027-supplementary",
+    "branch": "eee",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/ml/january-2027-supplementary",
+    "branch": "ml",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/ad/january-2027-supplementary",
+    "branch": "ad",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s3/it/january-2027-supplementary",
+    "branch": "it",
+    "semester": 3,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/cse/february-2027-supplementary",
+    "branch": "cse",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/ece/february-2027-supplementary",
+    "branch": "ece",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/me/february-2027-supplementary",
+    "branch": "me",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/ce/february-2027-supplementary",
+    "branch": "ce",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/eee/february-2027-supplementary",
+    "branch": "eee",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/ml/february-2027-supplementary",
+    "branch": "ml",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/ad/february-2027-supplementary",
+    "branch": "ad",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s4/it/february-2027-supplementary",
+    "branch": "it",
+    "semester": 4,
+    "label": "February 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/cse/january-2027-supplementary",
+    "branch": "cse",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/ece/january-2027-supplementary",
+    "branch": "ece",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/me/january-2027-supplementary",
+    "branch": "me",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/ce/january-2027-supplementary",
+    "branch": "ce",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/eee/january-2027-supplementary",
+    "branch": "eee",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/ml/january-2027-supplementary",
+    "branch": "ml",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/ad/january-2027-supplementary",
+    "branch": "ad",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s5/it/january-2027-supplementary",
+    "branch": "it",
+    "semester": 5,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2019/s6/cse/december-2026-supplementary",
+    "branch": "cse",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/ece/december-2026-supplementary",
+    "branch": "ece",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/me/december-2026-supplementary",
+    "branch": "me",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/ce/december-2026-supplementary",
+    "branch": "ce",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/eee/december-2026-supplementary",
+    "branch": "eee",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/ml/december-2026-supplementary",
+    "branch": "ml",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/ad/december-2026-supplementary",
+    "branch": "ad",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2019/s6/it/december-2026-supplementary",
+    "branch": "it",
+    "semester": 6,
+    "label": "December 2026"
+  },
+  {
     "path": "/ktu/2019/s7/cse/november-2026-regular",
     "branch": "cse",
     "semester": 7,
@@ -96,6 +288,102 @@
     "label": "November 2026"
   },
   {
+    "path": "/ktu/2024/s1/cse/december-2026-supplementary",
+    "branch": "cse",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/ece/december-2026-supplementary",
+    "branch": "ece",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/me/december-2026-supplementary",
+    "branch": "me",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/ce/december-2026-supplementary",
+    "branch": "ce",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/eee/december-2026-supplementary",
+    "branch": "eee",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/ml/december-2026-supplementary",
+    "branch": "ml",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/ad/december-2026-supplementary",
+    "branch": "ad",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s1/it/december-2026-supplementary",
+    "branch": "it",
+    "semester": 1,
+    "label": "December 2026"
+  },
+  {
+    "path": "/ktu/2024/s2/cse/january-2027-supplementary",
+    "branch": "cse",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/ece/january-2027-supplementary",
+    "branch": "ece",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/me/january-2027-supplementary",
+    "branch": "me",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/ce/january-2027-supplementary",
+    "branch": "ce",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/eee/january-2027-supplementary",
+    "branch": "eee",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/ml/january-2027-supplementary",
+    "branch": "ml",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/ad/january-2027-supplementary",
+    "branch": "ad",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s2/it/january-2027-supplementary",
+    "branch": "it",
+    "semester": 2,
+    "label": "January 2027"
+  },
+  {
     "path": "/ktu/2024/s3/cse",
     "branch": "cse",
     "semester": 3,
@@ -190,6 +478,54 @@
     "branch": "it",
     "semester": 3,
     "label": "November 2026"
+  },
+  {
+    "path": "/ktu/2024/s4/cse/january-2027-supplementary",
+    "branch": "cse",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/ece/january-2027-supplementary",
+    "branch": "ece",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/me/january-2027-supplementary",
+    "branch": "me",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/ce/january-2027-supplementary",
+    "branch": "ce",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/eee/january-2027-supplementary",
+    "branch": "eee",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/ml/january-2027-supplementary",
+    "branch": "ml",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/ad/january-2027-supplementary",
+    "branch": "ad",
+    "semester": 4,
+    "label": "January 2027"
+  },
+  {
+    "path": "/ktu/2024/s4/it/january-2027-supplementary",
+    "branch": "it",
+    "semester": 4,
+    "label": "January 2027"
   },
   {
     "path": "/ktu/2024/s5/cse",

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2019",
+  "semester": 3,
+  "branch": {
+    "id": "ml",
+    "label": "ML",
+    "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "january-2027-supplementary",
+    "label": "January 2027",
+    "year": 2027,
+    "examTypes": [
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "revisedOn": "2026-11-16",
+    "documentKind": "slot-wise-calendar",
+    "mappingMethod": "official-slot-curriculum",
+    "cycle": "november-2026",
+    "sessionTiming": {
+      "basis": "scheme",
+      "starts": {
+        "FN": "09:30",
+        "AN": "13:30",
+        "fridayAN": "14:00"
+      },
+      "durationMinutes": 180,
+      "source": {
+        "url": "https://www.mescet.ac.in/userfiles/B_TechS4may2024-Approved.pdf",
+        "sha256": "21ce48b2bd78ab394a1f754abfedafc874d735dcb6cf3639e68edfbc5aada656",
+        "pages": 5,
+        "page": 5
+      },
+      "manual": {
+        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+        "pages": 97,
+        "page": 44
+      }
+    },
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on the Controller of Examinations notice"
+    },
+    "supersedes": "2026-10-13"
+  },
+  "curriculumSource": {
+    "pages": 23,
+    "sha256": "cb3b0004aaf05dc1d4e584c6afb8a54f52545bb243db1e5f3267605b92d60d9f",
+    "url": "https://www.sctce.ac.in/uploads/CSE%28AI%26ML%29_Curriculum.pdf",
+    "scheme": "2019",
+    "version": "KTU 2019 Scheme, full-time branch curriculum",
+    "branches": [
+      "ml"
+    ],
+    "page": 7
+  },
+  "coverageNote": "The listing covers verified theory papers. Labs, special papers and any unresolved course codes are outside this listing.",
+  "verification": {
+    "status": "verified-slot-mapping",
+    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "MAT203",
+      "code": "MAT203",
+      "name": "DISCRETE MATHEMATICAL STRUCTURES",
+      "slot": "A",
+      "date": "2027-01-18",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 7,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "CST201",
+      "code": "CST201",
+      "name": "DATA STRUCTURES",
+      "slot": "B",
+      "date": "2027-02-01",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "calendarSlot": "CST201",
+      "curriculumEvidence": {
+        "page": 7,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "CST203",
+      "code": "CST203",
+      "name": "LOGIC SYSTEM DESIGN",
+      "slot": "C",
+      "date": "2027-01-22",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 7,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "CST205",
+      "code": "CST205",
+      "name": "OBJECT ORIENTED PROGRAMMING USING JAVA",
+      "slot": "D",
+      "date": "2027-01-25",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 7,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "EST200",
+      "code": "EST200",
+      "name": "DESIGN & ENGINEERING",
+      "slot": "E",
+      "date": "2027-01-27",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 7,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "HUT200",
+      "code": "HUT200",
+      "name": "PROFESSIONAL ETHICS",
+      "slot": "E",
+      "date": "2027-01-27",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 7,
+        "courseType": "shared-theory"
+      }
+    }
+  ],
+  "choiceGroups": [],
+  "unresolved": []
+}

@@ -25,7 +25,7 @@ const [cycle] = cycleSettings.cycles;
 const regularOnly = {...cycleSettings,cycles:[{...cycle,modes:{regular:[7]}}]};
 const regular = vtuPickerContext(regularOnly,{});
 assert.equal(regular.mode,'regular');
-assert.deepEqual(regular.displaySemesters,[1,3,5,7]);
+assert.deepEqual(regular.displaySemesters,[1,2,3,4,5,6,7,8]);
 assert.deepEqual(regular.semesters,[7]);
 assert.deepEqual(regular.examTypes[1],{value:'arrear',label:'Backlogs',disabled:true,description:'Timetable pending'});
 assert.equal(vtuPickerContext(regularOnly,{mode:'arrear'}).mode,'regular');
@@ -44,9 +44,9 @@ const withBacklogs = {...regularOnly,cycles:[{...cycle,modes:{regular:[7],arrear
 assert.equal(vtuPickerContext(withBacklogs,{}).mode,'regular');
 const backlog = vtuPickerContext(withBacklogs,{mode:'arrear'});
 assert.equal(backlog.examTypes[1].disabled,false);
-assert.deepEqual(backlog.displaySemesters,[4]);
+assert.deepEqual(backlog.displaySemesters,[1,2,3,4,5,6,7,8]);
 assert.deepEqual(applicableSchedules([{cycle:cycle.id,mode:'regular'},{cycle:cycle.id,mode:'arrear',curriculum:'2022'},
   {cycle:cycle.id,mode:'arrear',curriculum:'2025'},{cycle:'prior',mode:'arrear'}],backlog).map(entry=>entry.curriculum), ['2022','2025']);
 const evenCycle = {id:'2027-jun-2027-jul',regularSemesters:[2,4,6,8],modes:{regular:[6]}};
-assert.deepEqual(vtuPickerContext({...withBacklogs,cycles:[...withBacklogs.cycles,evenCycle]},{cycle:evenCycle.id}).displaySemesters,[2,4,6,8]);
+assert.deepEqual(vtuPickerContext({...withBacklogs,cycles:[...withBacklogs.cycles,evenCycle]},{cycle:evenCycle.id}).semesters,[6]);
 console.log('Verified revised VTU datasets, elective and scheme selection, approved backlog gating, and cycle-scoped semesters.');

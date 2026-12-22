@@ -1,0 +1,43 @@
+.report-page {
+  min-block-size: 100svh;
+  padding: clamp(var(--spacing-5), 8vh, var(--spacing-12)) max(var(--spacing-4), env(safe-area-inset-right))
+    max(var(--spacing-6), env(safe-area-inset-bottom)) max(var(--spacing-4), env(safe-area-inset-left));
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+}
+
+.report-shell { inline-size: min(100%, 29rem); margin-inline: auto; }
+.report-heading { font-size: clamp(1.9rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -.035em; }
+.report-page .report-home {
+  display: inline-flex; align-items: center; min-block-size: 2.75rem;
+  color: var(--color-text-primary); font-size: var(--font-size-xl);
+  font-weight: 600; letter-spacing: -.04em; text-decoration: none;
+}
+.report-home svg { color: var(--color-text-secondary); margin-inline-end: var(--spacing-2); }
+.report-home em { font-style: normal; color: var(--color-text-accent); transform: rotate(8deg); }
+.report-page .report-home:hover { color: var(--color-text-accent); }
+.report-page :is(input[type="email"], textarea) { font-size: 1rem; }
+.report-page :is(input[type="email"], textarea)::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.report-page textarea { resize: vertical; }
+.report-page .report-submit {
+  min-block-size: 2.75rem; background: var(--color-text-accent); color: var(--color-background-body);
+  border-radius: var(--radius-element);
+}
+.report-page .report-submit:is(:hover, :active):not(:disabled) {
+  background: color-mix(in srgb, var(--color-text-accent) 87%, var(--color-background-body));
+}
+.report-page .report-submit:disabled { opacity: .7; }
+.report-page :is(a, button):focus-visible,
+.report-page .report-field:has(:focus-visible) { outline: .125rem solid var(--color-text-accent); outline-offset: .2rem; }
+.report-page .astryx-field-status[data-type="error"] { color: var(--color-text-primary); }
+.report-status { min-block-size: 1.5rem; margin-block-start: calc(-1 * var(--spacing-2)); color: var(--color-text-secondary); }
+.report-page .report-privacy a {
+  margin-inline-start: var(--spacing-1); color: var(--color-text-accent);
+  font-size: inherit; text-decoration: underline; text-underline-offset: .2em;
+}
+.report-success { min-block-size: 19rem; justify-content: center; align-items: flex-start; }
+.report-page .report-check { color: var(--color-text-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .report-success { animation: report-confirmation 180ms ease-out; }
+  @keyframes report-confirmation { from { opacity: 0; } to { opacity: 1; } }
+}

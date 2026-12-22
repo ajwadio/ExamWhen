@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2024",
+  "semester": 2,
+  "branch": {
+    "id": "it",
+    "label": "IT",
+    "name": "Information Technology"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "january-2027-supplementary",
+    "label": "January 2027",
+    "year": 2027,
+    "examTypes": [
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "revisedOn": "2026-11-16",
+    "documentKind": "slot-wise-calendar",
+    "mappingMethod": "official-slot-curriculum",
+    "cycle": "november-2026",
+    "sessionTiming": {
+      "basis": "scheme",
+      "starts": {
+        "FN": "09:30",
+        "AN": "13:30",
+        "fridayAN": "14:00"
+      },
+      "durationMinutes": 150,
+      "source": {
+        "url": "https://entri.app/blog/wp-content/uploads/2026/04/B.TechS2RSApril20262024schapproved-1.pdf",
+        "sha256": "553cdcad50bd9e0cb2375a650e52cd492bb3dba9ecb26c4091f919b3cae8eaa2",
+        "pages": 4,
+        "page": 4
+      },
+      "manual": {
+        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+        "pages": 97,
+        "page": 44
+      }
+    },
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on the Controller of Examinations notice"
+    },
+    "supersedes": "2026-10-13"
+  },
+  "curriculumSource": {
+    "url": "https://www.gecbh.ac.in/uploads/Information%20Technology%20scheme.pdf",
+    "sha256": "2eacb3e1a0db1c386e2608dc98293e7cc75bb99c6a1316d429f6b817108af2f8",
+    "pages": 14,
+    "scheme": "2024",
+    "version": "KTU 2024 Scheme, full-time branch curriculum",
+    "branches": [
+      "it"
+    ],
+    "page": 3,
+    "group": "A"
+  },
+  "coverageNote": "Slot B includes alternatives. Labs and special exams are outside this listing.",
+  "verification": {
+    "status": "verified-slot-mapping",
+    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "GAMAT201",
+      "code": "GAMAT201",
+      "name": "Mathematics for Information Science-2",
+      "slot": "A",
+      "date": "2027-01-07",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "GAPHT121",
+      "code": "GAPHT121",
+      "name": "Physics for Information Science",
+      "slot": "B",
+      "date": "2027-01-12",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "GXCYT122",
+      "code": "GXCYT122",
+      "name": "Chemistry for Information Science",
+      "slot": "B",
+      "date": "2027-01-12",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "GXEST203",
+      "code": "GXEST203",
+      "name": "Foundations of Computing: From Hardware Essentials to Web Design",
+      "slot": "C",
+      "date": "2027-01-14",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "GXEST204",
+      "code": "GXEST204",
+      "name": "Programming in C",
+      "slot": "D",
+      "date": "2027-01-16",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "PCITT205",
+      "code": "PCITT205",
+      "name": "Discrete Mathematical Structures",
+      "slot": "E",
+      "date": "2027-01-19",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "UCEST206",
+      "code": "UCEST206",
+      "name": "Engineering Entrepreneurship & IPR",
+      "slot": "F",
+      "date": "2027-01-21",
+      "session": "FN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "09:30",
+      "endTime": "12:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 3,
+        "courseType": "theory"
+      }
+    }
+  ],
+  "choiceGroups": [],
+  "unresolved": []
+}

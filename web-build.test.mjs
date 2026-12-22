@@ -1,17 +1,40 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, applicableSchedules} from './selection.mjs';
+import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, pickerBreadcrumbs, timetableBreadcrumbs, applicableSchedules} from './selection.mjs';
 import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
+import {reportUrl, reportContext, sendReport} from './report.mjs';
+import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
 const home = file('index.html');
 const directory = file('timetables/index.html');
+function checkThemeBootstrap(html) {
+  const script = html.indexOf('<script src="/theme.js"></script>');
+  assert.ok(script > 0 && script < html.indexOf('/published.css'), 'Theme preference must load before styles');
+  assert.equal((html.match(/id="published-theme-toggle"/g) || []).length, 1);
+  assert.match(html, /id="published-theme-toggle"[^>]+type="button" hidden>/);
+}
+checkThemeBootstrap(home);
+for (const page of ['about','privacy','timetables','github']) {
+  if (!fs.existsSync('dist/' + page + '/index.html')) continue;
+  const html = file(page + '/index.html');
+  checkThemeBootstrap(html);
+  assert.doesNotMatch(html, /<script type="module"/, 'Static pages should only load the theme bootstrap');
+}
+assert.ok(fs.existsSync('dist/theme.js'));
 assert.match(home, /KTU and VTU/);
 assert.match(home, /<a href="\/timetables\/">/);
 assert.match(directory, /data-page="directory"/);
 assert.ok(directory.includes(universityNames));
+const report = file('report/index.html');
+checkThemeBootstrap(report);
+assert.match(home, /href="\/report\/">Report an issue<\/a>/);
+assert.match(report, /<form action="https:\/\/formspree\.io\/f\/mjywqepl" method="POST">/);
+assert.match(report, /<input id="published-report-email" name="email" type="email" autocomplete="email"[^>]+ required>/);
+assert.match(report, /<textarea id="published-report-message" name="message"[^>]+maxlength="4000"[^>]+ required>/);
+assert.match(file('privacy/index.html'), /href="https:\/\/formspree\.io\/legal\/privacy-policy\/"/);
 for (const {id,label,enabled} of UNIVERSITIES) {
   if (enabled!==false) continue;
   assert.ok(!directory.includes(label));
@@ -28,21 +51,31 @@ for (const {id} of PICKER_UNIVERSITIES) {
   if (id==='ktu') {
     const current = semesterPickerContext(metadata,{},'supplementary','Supply Exams');
     assert.equal(current.mode,'regular');
-    assert.deepEqual(current.displaySemesters,[1,3,5,7]);
+    assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
     assert.deepEqual(current.semesters,[3,5,7]);
     assert.equal(current.examTypes[1].disabled,false);
-    assert.deepEqual(semesterPickerContext(metadata,{mode:'supplementary'},'supplementary','Supply Exams').displaySemesters,[3,7]);
+    const supply = semesterPickerContext(metadata,{mode:'supplementary'},'supplementary','Supply Exams');
+    assert.deepEqual(supply.displaySemesters,[1,2,3,4,5,6,7,8]);
+    assert.deepEqual(supply.semesters,[1,2,3,4,5,6,7]);
     const fixture = {cycles:[{id:'fixture',modes:{regular:[],supplementary:[2,4]}}]};
-    assert.deepEqual(semesterPickerContext(fixture,{mode:'supplementary'},'supplementary','Supply Exams').displaySemesters,[2,4]);
+    const supplyOnly = semesterPickerContext(fixture,{},'supplementary','Supply Exams');
+    assert.equal(supplyOnly.mode,'supplementary');
+    assert.equal(supplyOnly.examTypes[0].disabled,true);
+    assert.deepEqual(supplyOnly.semesters,[2,4]);
     delete fixture.cycles[0].modes.supplementary;
-    assert.equal(semesterPickerContext(fixture,{},'supplementary','Supply Exams').examTypes[1].disabled,true);
+    const pending = semesterPickerContext(fixture,{},'supplementary','Supply Exams');
+    assert.equal(pending.mode,null);
+    assert.ok(pending.examTypes.every(option=>option.disabled));
   }
   if (id==='vtu') {
     const current = vtuPickerContext(metadata,{});
     assert.equal(current.mode,'regular');
-    assert.deepEqual(current.displaySemesters,[1,3,5,7]);
+    assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
     assert.deepEqual(current.semesters,[7]);
     assert.equal(current.examTypes.find(option=>option.value==='arrear').disabled,true);
+    assert.equal(vtuPickerContext(metadata,{mode:'arrear'}).mode,'regular');
+    const fixture = {cycles:[{id:'fixture',modes:{regular:[7],arrear:[4,6]}}]};
+    assert.deepEqual(vtuPickerContext(fixture,{mode:'arrear'}).semesters,[4,6]);
   }
   if (id==='anna-university') {
     assert.equal(context.cycle.id,'nov-dec-2026');
@@ -63,14 +96,43 @@ for (const {id} of PICKER_UNIVERSITIES) {
     for (const {path} of picker) {
       assert.ok(directory.includes('href="' + path + '/"'), 'Missing no-script link to ' + path);
       const html = file(path.slice(1) + '/index.html');
+      checkThemeBootstrap(html);
       assert.match(html, /data-page="timetable"/);
       assert.match(html, /<caption>Published exam schedule<\/caption>/);
       assert.match(html, /<th scope="col">Session \(IST\)<\/th>/);
       const data = json('data' + path + '.json');
-      assert.ok(html.includes(pickerUrl(timetableScope(data)).replaceAll('&','&amp;')), 'Missing return to branch picker');
+      if (data.source.documentKind==='slot-wise-calendar') {
+        assert.match(html, /Slot-based timetable/);
+        assert.match(html, /Official exam calendar/);
+        assert.match(html, /Curriculum<\/a>/);
+        assert.match(html, /Session timing rules/);
+        for (const row of data.exams) {
+          assert.ok(html.includes(row.code));
+          assert.ok(html.includes('datetime="'+examDateTime(row.date,row.startTime)+'"'));
+          assert.ok(html.includes('datetime="'+examDateTime(row.date,row.endTime)+'"'));
+        }
+      }
+      assert.match(html, /<nav class="published-crumbs" aria-label="Timetable path"/);
+      for (const item of timetableBreadcrumbs(data,false).slice(0,-1)) {
+        assert.ok(html.includes('href="'+pickerUrl(item.step).replaceAll('&','&amp;')+'">'), 'Missing breadcrumb to '+item.label);
+      }
+      assert.match(html, /<span aria-current="page">/);
+      assert.ok(html.includes('href="' + reportUrl(path) + '">Report an issue'), 'Missing contextual report link');
     }
   }
 }
+const supplyScope = {university:'ktu',cycle:'november-2026',mode:'supplementary',semester:7,branch:'it'};
+const supplyTrail = pickerBreadcrumbs(supplyScope,'IT');
+assert.deepEqual(supplyTrail.map(item=>item.label),['Home','KTU','S7','IT']);
+assert.deepEqual(supplyTrail.slice(0,-1).map(item=>pickerUrl(item.step)),[
+  '/',
+  '/?university=ktu&cycle=november-2026&mode=supplementary',
+  '/?university=ktu&semester=7&cycle=november-2026&mode=supplementary',
+]);
+const vtuTimetable = json('data/vtu/2022/s7/cse/2026-dec-2027-jan-regular.json');
+const variantTrail = timetableBreadcrumbs(vtuTimetable,true);
+assert.equal(variantTrail.at(-1).label,'Timetable');
+assert.match(pickerUrl(variantTrail.at(-2).step), /branch=cse.*mode=regular/);
 if (PICKER_UNIVERSITIES.some(({id})=>id==='anna-university')) {
   const anna = file('anna-university/affiliated/r2017/s3/agriculture-engineering-108/nov-dec-2026-registered-papers/index.html');
   assert.match(anna, /MF8491/);
@@ -82,12 +144,73 @@ assert.equal(examDateTime('2026-12-07','14:00'), '2026-12-07T14:00:00+05:30');
 assert.equal(dateKey(Date.parse('2026-12-06T18:29:59Z')), '2026-12-06');
 assert.equal(dateKey(Date.parse('2026-12-06T18:30:00Z')), '2026-12-07');
 assert.equal(nextExam([{date:'2026-12-07'}],Date.parse('2026-12-07T18:30:00Z')), undefined);
-const siteUrl = process.env.SITE_URL || process.env.URL;
-if (siteUrl) {
-  const origin = new URL(siteUrl).origin;
+assert.match(file('404.html'),/<meta name="robots" content="noindex">/);
+assert.doesNotMatch(file('404.html'),/<script type="module"/);
+assert.equal(siteOrigin(undefined),'');
+assert.throws(()=>siteOrigin(undefined,true),/SITE_URL/);
+assert.throws(()=>siteOrigin('https://examwhen.pages.dev'),/SITE_URL/);
+assert.throws(()=>siteOrigin('https://examwhen.example.workers.dev'),/SITE_URL/);
+assert.throws(()=>siteOrigin('https://examwhen.info/invalid'),/SITE_URL/);
+const mainBuild = {WORKERS_CI:'1',WORKERS_CI_BRANCH:'main'};
+assert.throws(()=>buildTarget(mainBuild),/SITE_URL/);
+assert.throws(()=>buildTarget({...mainBuild,SITE_URL:'https://preview.example.workers.dev'}),/SITE_URL/);
+assert.throws(()=>buildTarget({WORKERS_CI:'1'}),/WORKERS_CI_BRANCH/);
+assert.deepEqual(buildTarget({...mainBuild,SITE_URL:'https://examwhen.info'}),{site:'https://examwhen.info',preview:false});
+assert.deepEqual(buildTarget({...mainBuild,WORKERS_CI_BRANCH:'feature',SITE_URL:'https://examwhen.info'}),{site:'',preview:true});
+const {site:origin,preview} = buildTarget(process.env);
+if (origin) {
   assert.ok(home.includes('rel="canonical" href="' + origin + '/"'));
   const sitemap = file('sitemap.xml');
   assert.ok(sitemap.includes(origin + '/timetables/'));
   assert.ok(sitemap.includes(origin + '/vtu/2022/s7/cse/2026-dec-2027-jan-regular/'));
+  assert.ok(sitemap.includes(origin + '/ktu/2024/s4/it/january-2027-supplementary/'));
+} else {
+  assert.ok(!fs.existsSync('dist/sitemap.xml'));
+  assert.doesNotMatch(home,/<link rel="canonical"/);
+  assert.doesNotMatch(file('robots.txt'),/^Sitemap:/m);
+  if (preview) {
+    for (const name of fs.readdirSync('dist',{recursive:true}).filter(name=>name.endsWith('.html'))) {
+      const head = file(name).split('</head>')[0];
+      assert.match(head,/<meta name="robots" content="noindex">/,name);
+      assert.doesNotMatch(head,/<link rel="canonical"|property="og:url"|application\/ld\+json/,name);
+    }
+  }
 }
-console.log('Verified generated fallback schedules, picker data, IST midnight, and configured metadata.');
+const originalFetch = globalThis.fetch;
+const form = new FormData();
+form.set('email', 'student@example.com');
+form.set('message', 'Please check this exam date.');
+form.set('registration', 'ignored');
+const ktuReportUrl = reportUrl('/ktu/2024/s5/it/');
+let result = {next:'/thanks'};
+let status = 200;
+let posted;
+try {
+  globalThis.fetch = async (url, options) => {
+    if (url === '/data/ktu/2024/s5/it.json') return Response.json(json(url.slice(1)));
+    assert.equal(url, 'https://formspree.io/f/mjywqepl');
+    assert.equal(options.method, 'POST');
+    assert.equal(options.headers.Accept, 'application/json');
+    assert.equal(options.referrerPolicy, 'no-referrer');
+    posted = Object.fromEntries(options.body);
+    return Response.json(result, {status});
+  };
+  assert.deepEqual(await sendReport(form, ktuReportUrl.split('?')[1] + '&hall_ticket=ignored'), {sent:true});
+  assert.deepEqual(posted, {email:'student@example.com', message:'Please check this exam date.', _gotcha:'',
+    subject:'ExamWhen? — New issue report', university:'KTU', semester:'S5', branch:'Information Technology',
+    scheme:'2024', exam_type:'Regular', exam_cycle:json('data/ktu/2024/s5/it.json').cycle.label, timetable_route:'/ktu/2024/s5/it'});
+  assert.equal(reportUrl('/ktu/2024/s5/it?token=ignored'), '/report/');
+  assert.deepEqual(await reportContext('?timetable=%2F..%2Fsecret'), {});
+  result = {errors:[{field:'email',message:'server-only details'}]};
+  status = 422;
+  assert.deepEqual((await sendReport(form, '')).fields, {email:'Please check your email address.'});
+  assert.equal(posted.timetable_route, undefined);
+  status = 429;
+  assert.match((await sendReport(form, '')).message, /submission limit/);
+  result = {error:'unexpected',next:'/thanks'};
+  status = 200;
+  assert.equal((await sendReport(form, '')).sent, undefined);
+} finally {
+  globalThis.fetch = originalFetch;
+}
+console.log('Verified generated fallback schedules, picker data, IST midnight, metadata and mocked issue reporting.');

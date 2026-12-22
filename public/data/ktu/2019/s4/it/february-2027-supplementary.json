@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2019",
+  "semester": 4,
+  "branch": {
+    "id": "it",
+    "label": "IT",
+    "name": "Information Technology"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "february-2027-supplementary",
+    "label": "February 2027",
+    "year": 2027,
+    "examTypes": [
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "revisedOn": "2026-11-16",
+    "documentKind": "slot-wise-calendar",
+    "mappingMethod": "official-slot-curriculum",
+    "cycle": "november-2026",
+    "sessionTiming": {
+      "basis": "scheme",
+      "starts": {
+        "FN": "09:30",
+        "AN": "13:30",
+        "fridayAN": "14:00"
+      },
+      "durationMinutes": 180,
+      "source": {
+        "url": "https://www.mescet.ac.in/userfiles/B_TechS4may2024-Approved.pdf",
+        "sha256": "21ce48b2bd78ab394a1f754abfedafc874d735dcb6cf3639e68edfbc5aada656",
+        "pages": 5,
+        "page": 5
+      },
+      "manual": {
+        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+        "pages": 97,
+        "page": 44
+      }
+    },
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on the Controller of Examinations notice"
+    },
+    "supersedes": "2026-10-13"
+  },
+  "curriculumSource": {
+    "pages": 430,
+    "sha256": "53fb0a388216b3367a759ed70f0ca3af2c12d1354ffd2c046c619d289048e86c",
+    "url": "https://www.rajagiritech.ac.in/home/IT/Handouts/BTech%20IT%20APJ%20KTU%20%282019%20scheme%29.pdf",
+    "scheme": "2019",
+    "version": "KTU 2019 Scheme, full-time branch curriculum",
+    "branches": [
+      "it"
+    ],
+    "page": 27
+  },
+  "coverageNote": "The listing covers verified theory papers. Labs, special papers and any unresolved course codes are outside this listing.",
+  "verification": {
+    "status": "verified-slot-mapping",
+    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "MAT208",
+      "code": "MAT208",
+      "name": "PROBABILITY, STATISTICS AND ADVANCED GRAPH THEORY",
+      "slot": "A",
+      "date": "2027-02-02",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "ITT202",
+      "code": "ITT202",
+      "name": "PRINCIPLES OF OBJECT ORIENTED TECHNIQUES",
+      "slot": "B",
+      "date": "2027-02-04",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "ITT204",
+      "code": "ITT204",
+      "name": "COMPUTER ORGANIZATION",
+      "slot": "C",
+      "date": "2027-02-06",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "ITT206",
+      "code": "ITT206",
+      "name": "DATABASE MANAGEMENT SYSTEMS",
+      "slot": "D",
+      "date": "2027-02-08",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "EST200",
+      "code": "EST200",
+      "name": "DESIGN & ENGINEERING",
+      "slot": "E",
+      "date": "2027-02-10",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "theory"
+      }
+    },
+    {
+      "id": "HUT200",
+      "code": "HUT200",
+      "name": "PROFESSIONAL ETHICS",
+      "slot": "E",
+      "date": "2027-02-10",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "shared-theory"
+      }
+    },
+    {
+      "id": "MCN202",
+      "code": "MCN202",
+      "name": "CONSTITUTION OF INDIA",
+      "slot": "F",
+      "date": "2027-02-12",
+      "session": "AN",
+      "timezone": "Asia/Kolkata",
+      "sourcePages": [
+        3
+      ],
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timingEvidence": {
+        "basis": "scheme"
+      },
+      "curriculumEvidence": {
+        "page": 27,
+        "courseType": "theory"
+      }
+    }
+  ],
+  "choiceGroups": [],
+  "unresolved": []
+}

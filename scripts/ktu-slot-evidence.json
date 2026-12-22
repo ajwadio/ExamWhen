@@ -1,0 +1,1106 @@
+{
+  "calendar": {
+    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
+    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
+    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "pages": 6,
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-11-16",
+    "classification": "revised",
+    "reviewStatus": "verified",
+    "from": "2026-11-23",
+    "through": "2027-02-15",
+    "pickerCycle": "november-2026",
+    "supersedes": "2026-10-13"
+  },
+  "sessionRules": {
+    "manual": {
+      "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
+      "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
+      "pages": 97,
+      "page": 44
+    },
+    "starts": {"FN": "09:30", "AN": "13:30", "fridayAN": "14:00"},
+    "schemes": {
+      "2019": {
+        "durationMinutes": 180,
+        "source": {
+          "url": "https://www.mescet.ac.in/userfiles/B_TechS4may2024-Approved.pdf",
+          "sha256": "21ce48b2bd78ab394a1f754abfedafc874d735dcb6cf3639e68edfbc5aada656",
+          "pages": 5,
+          "page": 5
+        }
+      },
+      "2024": {
+        "durationMinutes": 150,
+        "source": {
+          "url": "https://entri.app/blog/wp-content/uploads/2026/04/B.TechS2RSApril20262024schapproved-1.pdf",
+          "sha256": "553cdcad50bd9e0cb2375a650e52cd492bb3dba9ecb26c4091f919b3cae8eaa2",
+          "pages": 4,
+          "page": 4
+        }
+      }
+    }
+  },
+  "branches": {
+    "cse": "Computer Science and Engineering",
+    "ece": "Electronics and Communication Engineering",
+    "me": "Mechanical Engineering",
+    "ce": "Civil Engineering",
+    "eee": "Electrical and Electronics Engineering",
+    "ml": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+    "ad": "Artificial Intelligence and Data Science",
+    "it": "Information Technology"
+  },
+  "curricula": {
+    "cs": {
+      "url": "https://www.mangalam.ac.in/assets/academics/curriculum/Computer_Science_and_Engg.pdf",
+      "sha256": "3b2873db3c34b60955857bf679e74e1e3a424d5fb50d2715e79674a9d43f8b25",
+      "pages": 12,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "cse"
+      ]
+    },
+    "ece": {
+      "url": "https://www.gecbh.ac.in/uploads/Electronics%20and%20Communication%20Engineering%20scheme.pdf",
+      "sha256": "98a04a5965c026615130b568cdfa9583194b47a63751303a32cc072db8e0a9ab",
+      "pages": 12,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "ece"
+      ]
+    },
+    "me": {
+      "url": "https://me.cet.ac.in/downloads/26-09-2025/B.%20Tech.%20Curriculum%202024%20Mechanical%20Engineering%20-APJAKTU.pdf",
+      "sha256": "dd8e16c304af3403ea2b5097caed75049fd020844079a6694fefdde361bf6fe7",
+      "pages": 13,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "me"
+      ]
+    },
+    "merged": {
+      "url": "https://www.stthomaskannur.ac.in/stm2/curriculum%202024.pdf",
+      "sha256": "8f056e9fb0d9a5a38da81200e7e2fd307151ebb47a431d2a6c4387e67395846c",
+      "pages": 63,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "ce",
+        "eee"
+      ]
+    },
+    "ml": {
+      "url": "https://www.meaec.edu.in/uploads/Computer%20Science%20and%20Engineering%28Artificial%20Intelligence%20and%20Machine%20Learining%29%20%281%29.pdf",
+      "sha256": "851f12682d789f6613f0c2c4fe5c5299c0cf10b71d7121d6895fdce5d61f10d7",
+      "pages": 12,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "ml"
+      ]
+    },
+    "ad": {
+      "url": "https://icet.ac.in/wp-content/uploads/2026/02/Artificial-Intelligence-And-Data-Science-7.pdf",
+      "sha256": "6af1b18727f9478ce5ebde6354dd1e37520ac764fc95e4ace3bafc76b673b515",
+      "pages": 12,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "ad"
+      ]
+    },
+    "it": {
+      "url": "https://www.gecbh.ac.in/uploads/Information%20Technology%20scheme.pdf",
+      "sha256": "2eacb3e1a0db1c386e2608dc98293e7cc75bb99c6a1316d429f6b817108af2f8",
+      "pages": 14,
+      "scheme": "2024",
+      "version": "KTU 2024 Scheme, full-time branch curriculum",
+      "branches": [
+        "it"
+      ]
+    },
+    "revisions19": {
+      "url": "https://cemuttathara.ac.in/pdf/Modifications%20of%20courses%20in%20B.Tech%20Curriculum%20%28%202019%20Scheme%29.pdf",
+      "sha256": "9dfacb012eb9d2acca62715e82a7acc6168b3e46d9685c1a40333af004111884",
+      "pages": 3,
+      "scheme": "2019",
+      "version": "U.O. 1649/2021/KTU",
+      "documentDate": "2021-10-18",
+      "branches": [
+        "me"
+      ]
+    },
+    "cs19": {
+      "pages": 391,
+      "sha256": "89c7cbd296d1571534fc63af73ed04730e72ade5761d74f36efec3eb8fced7aa",
+      "url": "https://www.rajagiritech.ac.in/home/CSE/pdf/BTech%20APJ%20KTU%202019%20scheme.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "cse"
+      ]
+    },
+    "ec19": {
+      "pages": 21,
+      "sha256": "bcf67d29580b835426e1b5336e6771a27e81868f64afb8f5fb526e1ea20c1bd8",
+      "url": "https://simat.ac.in/wp-content/uploads/2021/04/KTU_BTech_ECE_2019scheme_B-Tech_Curriculum_2019.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "ece"
+      ]
+    },
+    "ee19": {
+      "pages": 22,
+      "sha256": "e2139e7dbcf27a3b06a73000bc55d23936af8ea44478e66670e39e6bedbfff34",
+      "url": "https://ajce.in/home/curriculum/EEEKTU2019.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "eee"
+      ]
+    },
+    "me19": {
+      "pages": 20,
+      "sha256": "7b8c41bfa3939641eb4bb0135129f03ebf556ace0cf3f7686b814e2cb2476071",
+      "url": "https://me.cet.ac.in/downloads/14-03-2024/BTech%202019%20Curriculum-Mechanical%20Engineering.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "me"
+      ]
+    },
+    "ce19": {
+      "pages": 20,
+      "sha256": "ebcb373a8b38cb5926ccd2d5221f1ebf3c096aa0594532287123ae21282a8f0a",
+      "url": "https://tistcochin.edu.in/wp-content/uploads/2024/01/KTU-2019-SCHEME-CURRICULUM-CIVIL-ENGINEERING.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "ce"
+      ]
+    },
+    "ml19b": {
+      "pages": 23,
+      "sha256": "cb3b0004aaf05dc1d4e584c6afb8a54f52545bb243db1e5f3267605b92d60d9f",
+      "url": "https://www.sctce.ac.in/uploads/CSE%28AI%26ML%29_Curriculum.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "ml"
+      ]
+    },
+    "ad19b": {
+      "pages": 22,
+      "sha256": "747fcdef887e990944a418204e34b24a31720932d653ed35043640788095a2a4",
+      "url": "https://mgmits.ac.in/storage/16257/2019-scheme-curriculum---AI%26DS.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "ad"
+      ]
+    },
+    "it19": {
+      "pages": 430,
+      "sha256": "53fb0a388216b3367a759ed70f0ca3af2c12d1354ffd2c046c619d289048e86c",
+      "url": "https://www.rajagiritech.ac.in/home/IT/Handouts/BTech%20IT%20APJ%20KTU%20%282019%20scheme%29.pdf",
+      "scheme": "2019",
+      "version": "KTU 2019 Scheme, full-time branch curriculum",
+      "branches": [
+        "it"
+      ]
+    }
+  },
+  "schedules": [
+    {
+      "scheme": "2024",
+      "semester": 1,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "regular",
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "december-2026",
+        "label": "December 2026"
+      },
+      "slots": {
+        "A": ["2026-12-14", "FN", 2],
+        "B": ["2026-12-17", "FN", 2],
+        "C": ["2026-12-29", "FN", 2],
+        "D": ["2026-12-31", "FN", 2],
+        "F": ["2027-01-05", "FN", 2]
+      },
+      "coverageNote": "Slot B includes alternatives. Labs and special exams are outside this listing.",
+      "branches": {
+        "cse": {
+          "curriculum": "cs",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT101", "Mathematics for Information Science-1", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GMEST103", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GXEST104", "Introduction to Electrical & Electronics Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ece",
+          "group": "B",
+          "page": 2,
+          "papers": [
+            ["A", "GYMAT101", "Mathematics for Electrical Science-1", "theory"],
+            ["B", "GBPHT121", "Physics for Electrical Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Electrical Science", "shared-theory"],
+            ["C", "GMEST103", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GXEST104", "Introduction to Electrical & Electronics Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me",
+          "group": "C",
+          "page": 2,
+          "papers": [
+            ["A", "GYMAT101", "Mathematics for Physical Science-1", "theory"],
+            ["B", "GZPHT121", "Physics for Physical Science", "shared-theory"],
+            ["B", "GCCYT122", "Chemistry for Physical Science", "shared-theory"],
+            ["C", "GCEST103", "Engineering Mechanics", "theory"],
+            ["D", "GCEST104", "Introduction to Mechanical Engineering & Civil Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "merged",
+          "group": "C",
+          "page": 15,
+          "papers": [
+            ["A", "GYMAT101", "Mathematics for Physical Science-1", "theory"],
+            ["B", "GZPHT121", "Physics for Physical Science", "shared-theory"],
+            ["B", "GCCYT122", "Chemistry for Physical Science", "shared-theory"],
+            ["C", "GCEST103", "Engineering Mechanics", "theory"],
+            ["D", "GCEST104", "Introduction to Mechanical Engineering & Civil Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "merged",
+          "group": "B",
+          "page": 29,
+          "papers": [
+            ["A", "GYMAT101", "Mathematics for Electrical Science-1", "theory"],
+            ["B", "GBPHT121", "Physics for Electrical Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Electrical Science", "shared-theory"],
+            ["C", "GMEST103", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GXEST104", "Introduction to Electrical & Electronics Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT101", "Mathematics for Information Science-1", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GMEST103", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GXEST104", "Introduction to Electrical & Electronics Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT101", "Mathematics for Information Science-1", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GMEST103", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GXEST104", "Introduction to Electrical & Electronics Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT101", "Mathematics for Information Science-1", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GMEST103", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GXEST104", "Introduction to Electrical & Electronics Engineering", "theory"],
+            ["F", "UCEST105", "Algorithmic Thinking with Python", "theory"]
+          ]
+        }
+      },
+      "window": ["2026-12-14", "2027-01-05"]
+    },
+    {
+      "scheme": "2024",
+      "semester": 2,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "january-2027",
+        "label": "January 2027"
+      },
+      "slots": {
+        "A": ["2027-01-07", "FN", 3],
+        "B": ["2027-01-12", "FN", 3],
+        "C": ["2027-01-14", "FN", 3],
+        "D": ["2027-01-16", "FN", 3],
+        "E": ["2027-01-19", "FN", 3],
+        "F": ["2027-01-21", "FN", 3]
+      },
+      "coverageNote": "Slot B includes alternatives. Labs and special exams are outside this listing.",
+      "branches": {
+        "cse": {
+          "curriculum": "cs",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT201", "Mathematics for Information Science-2", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GXEST203", "Foundations of Computing: From Hardware Essentials to Web Design", "theory"],
+            ["D", "GXEST204", "Programming in C", "theory"],
+            ["E", "PCCST205", "Discrete Mathematics", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ece",
+          "group": "B",
+          "page": 2,
+          "papers": [
+            ["A", "GYMAT201", "Mathematics for Electrical Science-2", "theory"],
+            ["B", "GBPHT121", "Physics for Electrical Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Electrical Science", "shared-theory"],
+            ["C", "GXEST203", "Foundations of Computing: From Hardware Essentials to Web Design", "theory"],
+            ["D", "GXEST204", "Programming in C", "theory"],
+            ["E", "PCECT205", "Network Theory", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me",
+          "group": "C",
+          "page": 3,
+          "papers": [
+            ["A", "GYMAT201", "Mathematics for Physical Science-2", "theory"],
+            ["B", "GZPHT121", "Physics for Physical Science", "shared-theory"],
+            ["B", "GCCYT122", "Chemistry for Physical Science", "shared-theory"],
+            ["C", "GCEST203", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GZEST204", "Basic Electrical & Electronics Engineering", "theory"],
+            ["E", "PCMET205", "Material Science and Engineering", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "merged",
+          "group": "C",
+          "page": 16,
+          "papers": [
+            ["A", "GYMAT201", "Mathematics for Physical Science-2", "theory"],
+            ["B", "GZPHT121", "Physics for Physical Science", "shared-theory"],
+            ["B", "GCCYT122", "Chemistry for Physical Science", "shared-theory"],
+            ["C", "GCEST203", "Engineering Graphics and Computer Aided Drawing", "theory"],
+            ["D", "GZEST204", "Basic Electrical & Electronics Engineering", "theory"],
+            ["E", "PCCET205", "Mechanics of Solids", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "merged",
+          "group": "B",
+          "page": 29,
+          "papers": [
+            ["A", "GYMAT201", "Mathematics for Electrical Science-2", "theory"],
+            ["B", "GBPHT121", "Physics for Electrical Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Electrical Science", "shared-theory"],
+            ["C", "GBEST213", "Engineering Mechanics", "theory"],
+            ["D", "GXEST204", "Programming in C", "theory"],
+            ["E", "PCEET205", "Measurements and Instrumentation", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT201", "Mathematics for Information Science-2", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GXEST203", "Foundations of Computing: From Hardware Essentials to Web Design", "theory"],
+            ["D", "GXEST204", "Programming in C", "theory"],
+            ["E", "PCCST205", "Discrete Mathematics", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad",
+          "group": "A",
+          "page": 2,
+          "papers": [
+            ["A", "GAMAT201", "Mathematics for Information Science-2", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GXEST203", "Foundations of Computing: From Hardware Essentials to Web Design", "theory"],
+            ["D", "GXEST204", "Programming in C", "theory"],
+            ["E", "PCCST205", "Discrete Mathematics", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it",
+          "group": "A",
+          "page": 3,
+          "papers": [
+            ["A", "GAMAT201", "Mathematics for Information Science-2", "theory"],
+            ["B", "GAPHT121", "Physics for Information Science", "shared-theory"],
+            ["B", "GXCYT122", "Chemistry for Information Science", "shared-theory"],
+            ["C", "GXEST203", "Foundations of Computing: From Hardware Essentials to Web Design", "theory"],
+            ["D", "GXEST204", "Programming in C", "theory"],
+            ["E", "PCITT205", "Discrete Mathematical Structures", "theory"],
+            ["F", "UCEST206", "Engineering Entrepreneurship & IPR", "theory"]
+          ]
+        }
+      },
+      "window": ["2027-01-07", "2027-01-21"]
+    },
+    {
+      "scheme": "2024",
+      "semester": 4,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "january-2027",
+        "label": "January 2027"
+      },
+      "slots": {
+        "A": ["2027-01-06", "FN", 2],
+        "B": ["2027-01-08", "FN", 3],
+        "C": ["2027-01-11", "FN", 3],
+        "D": ["2027-01-13", "FN", 3],
+        "E": ["2027-01-15", "FN", 3],
+        "G": ["2027-01-18", "FN", 3]
+      },
+      "coverageNote": "Professional elective papers for Slot E are pending confirmation. Labs and special exams are outside this listing.",
+      "branches": {
+        "cse": {
+          "curriculum": "cs",
+          "group": "A",
+          "page": 4,
+          "papers": [
+            ["A", "GAMAT401", "Mathematics for Information Science-4", "theory"],
+            ["B", "PCCST402", "Database Management Systems", "theory"],
+            ["C", "PCCST403", "Operating Systems", "theory"],
+            ["D", "PBCST404", "Computer Organization and Architecture", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ece",
+          "group": "B",
+          "page": 4,
+          "papers": [
+            ["A", "GBMAT401", "Mathematics for Electrical Science-4", "theory"],
+            ["B", "PCECT402", "Signals and Systems", "theory"],
+            ["C", "PCECT403", "Linear Integrated Circuits", "theory"],
+            ["D", "PBECT404", "Microcontrollers", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me",
+          "group": "C",
+          "page": 4,
+          "papers": [
+            ["A", "GCMAT401", "Mathematics for Physical Science-4", "theory"],
+            ["B", "PCMET402", "Machine Tools and Metrology", "theory"],
+            ["C", "PCMET403", "Engineering Thermodynamics", "theory"],
+            ["D", "PBMET404", "Mechanics of Machinery", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "merged",
+          "group": "C",
+          "page": 17,
+          "papers": [
+            ["A", "GCMAT401", "Mathematics for Physical Science-4", "theory"],
+            ["B", "PCCET402", "Soil mechanics", "theory"],
+            ["C", "PCCET403", "Structural analysis-II", "theory"],
+            ["D", "PBCET404", "Design of concrete structures", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "merged",
+          "group": "B",
+          "page": 31,
+          "papers": [
+            ["A", "GBMAT401", "Mathematics for Electrical Science - 4", "theory"],
+            ["B", "PCEET402", "Synchronous and Induction Machines", "theory"],
+            ["C", "PCEET403", "Power Electronics and Drives", "theory"],
+            ["D", "PBEET404", "Digital Electronics", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml",
+          "group": "A",
+          "page": 4,
+          "papers": [
+            ["A", "GAMAT401", "Mathematics for Information Science - 4", "theory"],
+            ["B", "PCCMT402", "Fundamentals of Artificial Intelligence", "theory"],
+            ["C", "PCCST403", "Operating Systems", "theory"],
+            ["D", "PBCMT404", "Database Systems", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad",
+          "group": "A",
+          "page": 4,
+          "papers": [
+            ["A", "GAMAT401", "Mathematics for Information Science -IV", "theory"],
+            ["B", "PCCST402", "Database Management Systems", "theory"],
+            ["C", "PCCST403", "Operating Systems", "theory"],
+            ["D", "PBCST404", "Computer Organization and Architecture", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it",
+          "group": "A",
+          "page": 5,
+          "papers": [
+            ["A", "GAMAT401", "Mathematics for Information Science-4", "theory"],
+            ["B", "PCITT402", "Computer Networks", "theory"],
+            ["C", "PCITT403", "Operating Systems", "theory"],
+            ["D", "PBITT404", "Data Science", "theory-with-project"],
+            ["G", "UCHUT346", "Economics for Engineers", "shared-theory"],
+            ["G", "UCHUT347", "Engineering Ethics and Sustainable Development", "shared-theory"]
+          ]
+        }
+      },
+      "window": ["2027-01-06", "2027-01-18"]
+    },
+    {
+      "scheme": "2019",
+      "semester": 3,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "january-2027",
+        "label": "January 2027"
+      },
+      "window": ["2027-01-18", "2027-02-01"],
+      "slots": {
+        "A": ["2027-01-18", "FN", 3],
+        "B": ["2027-01-20", "FN", 3],
+        "C": ["2027-01-22", "FN", 3],
+        "D": ["2027-01-25", "FN", 3],
+        "E": ["2027-01-27", "FN", 3],
+        "F": ["2027-01-29", "FN", 3],
+        "CST201": ["2027-02-01", "FN", 3]
+      },
+      "branches": {
+        "cse": {
+          "curriculum": "cs19",
+          "page": 11,
+          "papers": [
+            ["A", "MAT203", "DISCRETE MATHEMATICAL STRUCTURES", "theory"],
+            ["B", "CST201", "DATA STRUCTURES", "theory"],
+            ["C", "CST203", "LOGIC SYSTEM DESIGN", "theory"],
+            ["D", "CST205", "OBJECT ORIENTED PROGRAMMING USING JAVA", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "shared-theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ec19",
+          "page": 7,
+          "papers": [
+            ["A", "MAT201", "PARTIAL DIFFERENTIAL EQUATION AND COMPLEX ANALYSIS", "theory"],
+            ["B", "ECT201", "SOLID STATE DEVICES", "theory"],
+            ["C", "ECT203", "LOGIC CIRCUIT DESIGN", "theory"],
+            ["D", "ECT205", "NETWORK THEORY", "theory"],
+            ["E", "EST200", "DESIGN AND ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN201", "SUSTAINABLE ENGINEERING", "theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "ee19",
+          "page": 8,
+          "papers": [
+            ["A", "MAT201", "PARTIAL DIFFERENTIAL EQUATION AND COMPLEX ANALYSIS", "theory"],
+            ["B", "EET201", "CIRCUITS AND NETWORKS", "theory"],
+            ["C", "EET203", "MEASUREMENTS AND INSTRUMENTATION", "theory"],
+            ["D", "EET205", "ANALOG ELECTRONICS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN201", "SUSTAINABLE ENGINEERING", "theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me19",
+          "page": 7,
+          "papers": [
+            ["A", "MAT201", "PARTIAL DIFFERENTIAL EQUATION AND COMPLEX ANALYSIS", "theory"],
+            ["B", "MET201", "MECHANICS OF SOLIDS", "theory"],
+            ["C", "MET203", "MECHANICS OF FLUIDS", "theory"],
+            ["D", "MET205", "METALLURGY & MATERIAL SCIENCE", "theory"],
+            ["E", "EST200", "DESIGN AND ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN201", "SUSTAINABLE ENGINEERING", "theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "ce19",
+          "page": 7,
+          "papers": [
+            ["A", "MAT201", "PARTIAL DIFFERENTIAL EQUATION AND COMPLEX ANALYSIS", "theory"],
+            ["B", "CET201", "MECHANICS OF SOLIDS", "theory"],
+            ["C", "CET203", "FLUID MECHANICS & HYDRAULICS", "theory"],
+            ["D", "CET205", "SURVEYING & GEOMATICS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN201", "SUSTAINABLE ENGINEERING", "theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml19b",
+          "page": 7,
+          "papers": [
+            ["A", "MAT203", "DISCRETE MATHEMATICAL STRUCTURES", "theory"],
+            ["B", "CST201", "DATA STRUCTURES", "theory"],
+            ["C", "CST203", "LOGIC SYSTEM DESIGN", "theory"],
+            ["D", "CST205", "OBJECT ORIENTED PROGRAMMING USING JAVA", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "shared-theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad19b",
+          "page": 7,
+          "papers": [
+            ["A", "MAT203", "DISCRETE MATHEMATICAL STRUCTURES", "theory"],
+            ["B", "CST201", "DATA STRUCTURES", "theory"],
+            ["C", "CST203", "LOGIC SYSTEM DESIGN", "theory"],
+            ["D", "CST205", "OBJECT ORIENTED PROGRAMMING USING JAVA", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "shared-theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN201", "SUSTAINABLE ENGINEERING", "theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it19",
+          "page": 26,
+          "papers": [
+            ["A", "MAT203", "DISCRETE MATHEMATICAL STRUCTURES", "theory"],
+            ["B", "ITT201", "DATA STRUCTURES", "theory"],
+            ["C", "ITT203", "DIGITAL SYSTEM DESIGN", "theory"],
+            ["D", "ITT205", "PROBLEM SOLVING USING PYTHON", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN201", "SUSTAINABLE ENGINEERING", "theory"]
+          ]
+        }
+      },
+      "coverageNote": "The listing covers verified theory papers. Labs, special papers and any unresolved course codes are outside this listing."
+    },
+    {
+      "scheme": "2019",
+      "semester": 4,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "february-2027",
+        "label": "February 2027"
+      },
+      "window": ["2027-02-02", "2027-02-15"],
+      "slots": {
+        "A": ["2027-02-02", "AN", 3],
+        "B": ["2027-02-04", "AN", 3],
+        "C": ["2027-02-06", "AN", 3],
+        "D": ["2027-02-08", "AN", 3],
+        "E": ["2027-02-10", "AN", 3],
+        "F": ["2027-02-12", "AN", 3],
+        "CST206": ["2027-02-15", "AN", 3]
+      },
+      "branches": {
+        "cse": {
+          "curriculum": "cs19",
+          "page": 12,
+          "papers": [
+            ["A", "MAT206", "GRAPH THEORY", "theory"],
+            ["B", "CST202", "COMPUTER ORGANISATION AND ARCHITECTURE", "theory"],
+            ["C", "CST204", "DATABASE MANAGEMENT SYSTEMS", "theory"],
+            ["D", "CST206", "OPERATING SYSTEMS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "shared-theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ec19",
+          "page": 8,
+          "papers": [
+            ["A", "MAT204", "PROBABILITY, RANDOM PROCESS AND NUMERICAL METHODS", "theory"],
+            ["B", "ECT202", "ANALOG CIRCUITS", "theory"],
+            ["C", "ECT204", "SIGNALS AND SYSTEMS", "theory"],
+            ["D", "ECT206", "COMPUTER ARCHITECTURE AND MICROCONTROLLERS", "theory"],
+            ["E", "EST200", "DESIGN AND ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "ee19",
+          "page": 9,
+          "papers": [
+            ["A", "MAT204", "PROBABILITY, RANDOM PROCESSES AND NUMERICAL METHODS", "theory"],
+            ["B", "EET202", "DC MACHINES AND TRANSFORMERS", "theory"],
+            ["C", "EET204", "ELECTROMAGNETIC THEORY", "theory"],
+            ["D", "EET206", "DIGITAL ELECTRONICS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me19",
+          "page": 8,
+          "papers": [
+            ["A", "MAT202", "PROBABILITY, STATISTICS AND NUMERICAL METHODS", "theory"],
+            ["B", "MET202", "ENGINEERING THERMODYNAMICS", "theory"],
+            ["C", "MET204", "MANUFACTURING PROCESS", "theory"],
+            ["D", "MET206", "FLUID MACHINERY", "theory"],
+            ["E", "EST200", "DESIGN AND ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "ce19",
+          "page": 8,
+          "papers": [
+            ["A", "MAT202", "PROBABILITY, STATISTICS AND NUMERICAL METHODS", "theory"],
+            ["B", "CET202", "ENGINEERING GEOLOGY", "theory"],
+            ["C", "CET204", "GEOTECHNICAL ENGINEERING – I", "theory"],
+            ["D", "CET206", "TRANSPORTATION ENGINEERING", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml19b",
+          "page": 8,
+          "papers": [
+            ["A", "MAT216", "MATHEMATICAL FOUNDATION FOR MACHINE LEARNING", "theory"],
+            ["B", "CST202", "COMPUTER ORGANISATION AND ARCHITECTURE", "theory"],
+            ["C", "CST204", "DATABASE MANAGEMENT SYSTEMS", "theory"],
+            ["D", "CST206", "OPERATING SYSTEMS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "shared-theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad19b",
+          "page": 8,
+          "papers": [
+            ["A", "MAT256", "PROBABILITY AND STATISTICAL MODELING", "theory"],
+            ["B", "CST202", "COMPUTER ORGANISATION AND ARCHITECTURE", "theory"],
+            ["C", "CST204", "DATABASE MANAGEMENT SYSTEMS", "theory"],
+            ["D", "CST206", "OPERATING SYSTEMS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "shared-theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it19",
+          "page": 27,
+          "papers": [
+            ["A", "MAT208", "PROBABILITY, STATISTICS AND ADVANCED GRAPH THEORY", "theory"],
+            ["B", "ITT202", "PRINCIPLES OF OBJECT ORIENTED TECHNIQUES", "theory"],
+            ["C", "ITT204", "COMPUTER ORGANIZATION", "theory"],
+            ["D", "ITT206", "DATABASE MANAGEMENT SYSTEMS", "theory"],
+            ["E", "EST200", "DESIGN & ENGINEERING", "theory"],
+            ["E", "HUT200", "PROFESSIONAL ETHICS", "shared-theory"],
+            ["F", "MCN202", "CONSTITUTION OF INDIA", "theory"]
+          ]
+        }
+      },
+      "coverageNote": "The listing covers verified theory papers. Labs, special papers and any unresolved course codes are outside this listing."
+    },
+    {
+      "scheme": "2019",
+      "semester": 5,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "january-2027",
+        "label": "January 2027"
+      },
+      "window": ["2027-01-07", "2027-01-21"],
+      "slots": {
+        "A": ["2027-01-07", "AN", 3],
+        "B": ["2027-01-11", "AN", 3],
+        "C": ["2027-01-13", "AN", 3],
+        "D": ["2027-01-15", "AN", 3],
+        "E": ["2027-01-19", "AN", 3],
+        "F": ["2027-01-21", "AN", 3]
+      },
+      "branches": {
+        "cse": {
+          "curriculum": "cs19",
+          "page": 13,
+          "papers": [
+            ["A", "CST301", "FORMAL LANGUAGES AND AUTOMATA THEORY", "theory"],
+            ["B", "CST303", "COMPUTER NETWORKS", "theory"],
+            ["C", "CST305", "SYSTEM SOFTWARE", "theory"],
+            ["D", "CST307", "MICROPROCESSORS AND MICROCONTROLLERS", "theory"],
+            ["E", "CST309", "MANAGEMENT OF SOFTWARE SYSTEMS", "theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ec19",
+          "page": 9,
+          "papers": [
+            ["A", "ECT301", "LINEAR INTEGRATED CIRCUITS", "theory"],
+            ["B", "ECT303", "DIGITAL SIGNAL PROCESSING", "theory"],
+            ["C", "ECT305", "ANALOG AND DIGITAL COMMUNICATION", "theory"],
+            ["D", "ECT307", "CONTROL SYSTEMS", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS AND FOREIGN TRADE", "theory"],
+            ["E", "HUT310", "MANAGEMENT FOR ENGINEERS", "shared-theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "ee19",
+          "page": 10,
+          "papers": [
+            ["A", "EET301", "POWER SYSTEMS I", "theory"],
+            ["B", "EET303", "MICROPROCESSORS AND MICROCONTROLLERS", "theory"],
+            ["C", "EET305", "SIGNALS AND SYSTEMS", "theory"],
+            ["D", "EET307", "SYNCHRONOUS AND INDUCTION MACHINES", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"],
+            ["E", "HUT310", "MANAGEMENT FOR ENGINEERS", "shared-theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me19",
+          "page": 9,
+          "papers": [
+            ["A", "MET301", "MECHANICS OF MACHINERY", "theory"],
+            ["B", "MET303", "THERMAL ENGINEERING", "theory"],
+            ["C", "MET305", "INDUSTRIAL & SYSTEMS ENGINEERING", "theory"],
+            ["D", "MET307", "MACHINE TOOLS AND METROLOGY", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS AND FOREIGN TRADE", "theory"],
+            ["E", "HUT310", "MANAGEMENT FOR ENGINEERS", "shared-theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "ce19",
+          "page": 9,
+          "papers": [
+            ["A", "CET301", "STRUCTURAL ANALYSIS – I", "theory"],
+            ["B", "CET303", "DESIGN OF CONCRETE STRUCTURES", "theory"],
+            ["C", "CET305", "GEOTECHNICAL ENGINEERING – II", "theory"],
+            ["D", "CET307", "HYDROLOGY & WATER RESOURCES ENGINEERING", "theory"],
+            ["E", "CET309", "CONSTRUCTION TECHNOLOGY & MANAGEMENT", "theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml19b",
+          "page": 9,
+          "papers": [
+            ["A", "CST301", "FORMAL LANGUAGES AND AUTOMATA THEORY", "theory"],
+            ["B", "CST303", "COMPUTER NETWORKS", "theory"],
+            ["C", "AMT305", "INTRODUCTION TO MACHINE LEARNING", "theory"],
+            ["D", "AIT307", "INTRODUCTION TO ARTIFICIAL INTELLIGENCE", "theory"],
+            ["E", "CST309", "MANAGEMENT OF SOFTWARE SYSTEM", "theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad19b",
+          "page": 9,
+          "papers": [
+            ["A", "ADT301", "FOUNDATIONS OF DATA SCIENCE", "theory"],
+            ["B", "CST303", "COMPUTER NETWORKS", "theory"],
+            ["C", "AMT305", "INTRODUCTION TO MACHINE LEARNING", "theory"],
+            ["D", "AIT307", "INTRODUCTION TO ARTIFICIAL INTELLIGENCE", "theory"],
+            ["E", "CST309", "MANAGEMENT OF SOFTWARE SYSTEMS", "theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it19",
+          "page": 28,
+          "papers": [
+            ["A", "ITT301", "WEB APPLICATION DEVELOPMENT", "theory"],
+            ["B", "ITT303", "OPERATING SYSTEM CONCEPTS", "theory"],
+            ["C", "ITT305", "DATA COMMUNICATION AND NETWORKING", "theory"],
+            ["D", "ITT307", "FORMAL LANGUAGES AND AUTOMATA THEORY", "theory"],
+            ["E", "ITT309", "MANAGEMENT FOR SOFTWARE ENGINEERS", "theory"],
+            ["F", "MCN301", "DISASTER MANAGEMENT", "theory"]
+          ]
+        }
+      },
+      "coverageNote": "The listing covers verified theory papers. Labs, special papers and any unresolved course codes are outside this listing."
+    },
+    {
+      "scheme": "2019",
+      "semester": 6,
+      "programmeMode": "full-time",
+      "examTypes": [
+        "supplementary"
+      ],
+      "cycle": {
+        "id": "december-2026",
+        "label": "December 2026"
+      },
+      "window": ["2026-12-11", "2026-12-30"],
+      "slots": {
+        "A": ["2026-12-11", "AN", 2],
+        "B": ["2026-12-14", "AN", 2],
+        "C": ["2026-12-16", "AN", 2],
+        "D": ["2026-12-18", "AN", 2],
+        "E": ["2026-12-28", "AN", 2],
+        "F": ["2026-12-30", "AN", 2]
+      },
+      "branches": {
+        "cse": {
+          "curriculum": "cs19",
+          "page": 14,
+          "papers": [
+            ["A", "CST302", "COMPILER DESIGN", "theory"],
+            ["B", "CST304", "COMPUTER GRAPHICS AND IMAGE PROCESSING", "theory"],
+            ["C", "CST306", "ALGORITHM ANALYSIS AND DESIGN", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"]
+          ]
+        },
+        "ece": {
+          "curriculum": "ec19",
+          "page": 10,
+          "papers": [
+            ["A", "ECT302", "ELECTROMAGNETICS", "theory"],
+            ["B", "ECT304", "VLSI CIRCUIT DESIGN", "theory"],
+            ["C", "ECT306", "INFORMATION THEORY AND CODING", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS AND FOREIGN TRADE", "theory"],
+            ["E", "HUT310", "MANAGEMENT FOR ENGINEERS", "shared-theory"]
+          ]
+        },
+        "eee": {
+          "curriculum": "ee19",
+          "page": 11,
+          "papers": [
+            ["A", "EET302", "LINEAR CONTROL SYSTEMS", "theory"],
+            ["B", "EET304", "POWER SYSTEMS II", "theory"],
+            ["C", "EET306", "POWER ELECTRONICS", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"],
+            ["E", "HUT310", "MANAGEMENT FOR ENGINEERS", "shared-theory"]
+          ]
+        },
+        "me": {
+          "curriculum": "me19",
+          "page": 10,
+          "papers": [
+            ["A", "MET302", "HEAT & MASS TRANSFER", "theory"],
+            [
+              "B",
+              "MET304",
+              "Dynamics and Design of Machinery",
+              "theory",
+              [
+                "revisions19",
+                2
+              ]
+            ],
+            ["C", "MET306", "ADVANCED MANUFACTURING ENGINEERING", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS AND FOREIGN TRADE", "theory"],
+            ["E", "HUT310", "MANAGEMENT FOR ENGINEERS", "shared-theory"]
+          ]
+        },
+        "ce": {
+          "curriculum": "ce19",
+          "page": 10,
+          "papers": [
+            ["A", "CET302", "STRUCTURAL ANALYSIS – II", "theory"],
+            ["B", "CET304", "ENVIRONMENTAL ENGINEERING", "theory"],
+            ["C", "CET306", "DESIGN OF HYDRAULIC STRUCTURES", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"]
+          ]
+        },
+        "ml": {
+          "curriculum": "ml19b",
+          "page": 10,
+          "papers": [
+            ["A", "AMT302", "CONCEPTS IN NATURAL LANGUAGE PROCESSING", "theory"],
+            ["B", "AIT304", "ROBOTICS AND INTELLIGENT SYSTEM", "theory"],
+            ["C", "CST306", "ALGORITHM ANALYSIS AND DESIGN", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"]
+          ]
+        },
+        "ad": {
+          "curriculum": "ad19b",
+          "page": 10,
+          "papers": [
+            ["A", "ADT302", "CONCEPTS IN BIG DATA ANALYTICS", "theory"],
+            ["B", "AIT304", "ROBOTICS AND INTELLIGENT SYSTEM", "theory"],
+            ["C", "CST306", "ALGORITHM ANALYSIS AND DESIGN", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"]
+          ]
+        },
+        "it": {
+          "curriculum": "it19",
+          "page": 29,
+          "papers": [
+            ["A", "ITT302", "INTERNETWORKING WITH TCP/IP", "theory"],
+            ["B", "ITT304", "ALGORITHM ANALYSIS AND DESIGN", "theory"],
+            ["C", "ITT306", "DATA SCIENCE", "theory"],
+            ["E", "HUT300", "INDUSTRIAL ECONOMICS & FOREIGN TRADE", "theory"]
+          ]
+        }
+      },
+      "coverageNote": "Electives, comprehensive coursework and labs await confirmation from the detailed timetable."
+    }
+  ]
+}

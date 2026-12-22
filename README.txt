@@ -7,22 +7,16 @@ Local site
   npm run test:web
   npm run preview
 
-Netlify uses npm run build and publishes dist/. Its URL environment variable
-supplies the canonical domain for static timetable pages and sitemap.xml. To
-build a manual deployment with sitemap, set SITE_URL to your production origin.
-Upload the whole dist folder. It contains the KTU, VTU, and Anna route pages,
-the published timetable directory, picker JSON, shared assets, and _redirects.
-A static server must serve directory index files. The published schedule and
-source links are visible while the interactive timetable loads, and remain
-available if its JavaScript or data request fails.
+For Cloudflare Workers Static Assets settings, production verification and search submission,
+see docs/LAUNCH.md. Set SITE_URL to the production origin to generate sitemap
+and canonical metadata. The build publishes approved KTU and VTU documents to
+dist/. Direct timetable pages remain readable when interactive features fail.
 
 Homepage footer
   Set githubUrl in homepage.mjs to the public repository or maintainer profile.
-  Set issueUrl to a verified public issue tracker or reporting form.
-  Alternatively, for Netlify hosting, enable Form detection in Netlify, set
-  netlifyIssueForm to true in homepage.mjs, and rebuild/redeploy. Reports then
-  arrive in the Netlify Forms dashboard as examwhen-issue. With neither option
-  configured, the report page explains that this deployment cannot receive reports.
+  The Report an issue page submits to Formspree. The public endpoint and subject
+  are configured in report.mjs. In Formspree, enable an email notification and
+  choose the verified recipient. The email field supplies the Reply-To address.
 
 Initial import
 The published 22 Oct 2026 notice (posted 23 Oct) supplies the base B.E./B.Tech.
@@ -124,8 +118,8 @@ Keep candidate drafts under review/. After checking the original source,
 promote approved branch JSON into public/data/ktu/2024/s1 (or s3/s5), mark
 publication.status as approved and classification as final or revised, and
 include the confirmed source and cycle. Build regenerates the KTU route
-index. S1 becomes selectable as soon as an eligible approved branch is
-deployed. A draft or a supplementary-only dataset does not make it selectable.
+index. S1 becomes selectable under Regular Exams as soon as an eligible
+regular branch is deployed. Supplementary availability is tracked separately.
 Source PDF links prefer verified official URLs and can point to approved
 archived copies where a public original attachment URL is unavailable.
 
@@ -189,7 +183,6 @@ branch slug and links.json mapping those slugs to their official CAC URLs.
 Never build confirmed public data directly from a monitoring proposal.
 Use the same approval workflow to promote reviewed JSON and index entries.
 
-The production bundle now uses shared Vite assets so hundreds of static pages
-can share the same JavaScript and CSS. Deploy the whole dist directory,
-including assets/, data/, sources/ and _redirects. Netlify supplies URL for
-canonical URLs and sitemap, or set SITE_URL for a manual production build.
+The production bundle shares Vite JavaScript and CSS between static pages.
+Wrangler deploys the whole dist directory, including assets/, data/ and
+sources/. Set SITE_URL=https://examwhen.info for a local production build.

@@ -1,4 +1,4 @@
-import {timetableScope} from './selection.mjs';
+import {UNIVERSITIES,timetableScope} from './selection.mjs';
 
 export const BRANCH_IDS = ['cse','ece','me','ce','eee','ml','ad','it'];
 export function parseRoute(path, ktuEntries=[]) {
@@ -37,33 +37,51 @@ export function dateKey(now) {
   const parts=istDate.formatToParts(now);
   return ['year','month','day'].map(type=>parts.find(part=>part.type===type).value).join('-');
 }
-export function calendarDays(exams,today) {
+export function calendarDays(exams,now) {
   if (!exams.length) return [];
-  const first=exams[0].date<today?exams[0].date:today,last=exams.at(-1).date;
-  const rows=[];
-  for(let t=Date.parse(first+'T00:00:00Z');t<=Date.parse(last+'T00:00:00Z');t+=86400000) rows.push(new Date(t).toISOString().slice(0,10));
-  return rows;
+  const today = dateKey(now);
+  const upcoming = nextExam(exams,now);
+  const dates = [...new Set(exams.map(exam=>exam.date))];
+  if (!upcoming) return dates;
+  const first = Math.max(Date.parse(today),Date.parse(upcoming.date)-3*86400000);
+  const future = [];
+  for (let day=first; day<=Date.parse(dates.at(-1)); day+=86400000) {
+    future.push(new Date(day).toISOString().slice(0,10));
+  }
+  const history = dates.filter(date=>Date.parse(date)<first);
+  return [...history,...future];
 }
 export function officialDate(data) {
   return data.source.revisedOn?{label:'Revised',value:data.source.revisedOn}:data.source.publishedOn?{label:'Published',value:data.source.publishedOn}:data.source.documentDate?{label:'Dated',value:data.source.documentDate}:null;
 }
-export function timetableCoverageNote(data) {
-  if (data.selectionMode === 'registered-papers') {
-    return 'Remove any papers that aren’t on your hall ticket. The official timetable may include regular, arrear and elective papers.';
-  }
-  return usesRegisteredPapers(data) ? 'Keep only the backlog papers listed on your hall ticket.' : data.coverageNote;
+export function verifiedOn(data) {
+  const {lastVerifiedOn,lastVerifiedAt} = data.verification || {};
+  const value = lastVerifiedOn || lastVerifiedAt;
+  return value && Number.isFinite(Date.parse(value)) ? dateKey(Date.parse(value)) : null;
 }
 
-export function ktuSupply(data) {
-  return (data.universityId || 'ktu') === 'ktu' && timetableScope(data).mode === 'supplementary';
+export function timetableIdentity(data) {
+  const {university,mode} = timetableScope(data);
+  const label = UNIVERSITIES.find(item=>item.id===university).label;
+  const kind = {supplementary:'Supplementary',arrear:'Backlog','registered-papers':'Registered Papers'}[mode];
+  const type = kind ? kind+' Exam Timetable' : 'Exam Timetable';
+  const scheme = data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme';
+  const term = data.cycle.label;
+  const headingContext = label+' S'+data.semester+' '+type;
+  return {
+    heading:data.branch.name+' · '+headingContext,headingContext,universityLabel:label,
+    title:label+' S'+data.semester+' '+data.branch.label+' '+type+' · '+term+' · '+scheme+' | ExamWhen?',
+    context:[data.programme || (university==='vtu' ? 'B.E. / B.Tech' : 'B.Tech'),scheme,
+      kind ? kind+' Exams' : mode==='regular' ? 'Regular Exams' : null,term].filter(Boolean).join(' · '),
+    description:`${label} Semester ${data.semester} ${data.branch.name} ${kind ? kind.toLowerCase()+' ' : ''}exam dates and IST sessions for ${term}, ${scheme}. `+
+      (isSlotBased(data) ? 'Mapped from the university calendar and curriculum.' : 'Includes paper codes and the official timetable source.'),
+  };
 }
-
-export function selectedSupplyExams(exams, codes) {
-  return Array.isArray(codes) ? exams.filter(exam => codes.includes(exam.code)) : [];
-}
+export const isSlotBased = data => data.source.documentKind==='slot-wise-calendar';
+export const slotBasedNotice = 'Subject dates mapped from KTU’s examination calendar and curriculum. Detailed timetable pending.';
 
 export function usesRegisteredPapers(data) {
-  return data.selectionMode === 'registered-papers' || (data.universityId === 'vtu' && timetableScope(data).mode === 'arrear');
+  return ['registered-papers','supplementary','arrear'].includes(timetableScope(data).mode);
 }
 export function validateTimetable(data,route) {
   if(data.schemaVersion!==1||data.scheme!==(route.scheme||'2024')||data.semester!==route.semester||data.branch.id!==route.branch||(route.cycle&&(data.cycle.id!==route.cycle||(data.universityId||'ktu')!==route.university))||(route.institutionScope&&data.institutionScope!==route.institutionScope)) throw Error('Timetable identity does not match this address.');
