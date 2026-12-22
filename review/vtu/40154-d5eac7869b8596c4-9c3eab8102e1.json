@@ -1,0 +1,49 @@
+{
+  "noticeId": "40154",
+  "url": "https://vtu.ac.in/wp-content/uploads/2026/05/RevTT_VII-SemB.E._Cir143_JJ26.pdf",
+  "sha256": "9c3eab8102e1d66ab87fb839c2ead6433f446780b3c056198aaba8ed3888ea9b",
+  "previousSha256": null,
+  "classification": "revised",
+  "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
+  "lastSuccessfulCheck": "2026-12-22T00:51:11.222305+00:00",
+  "examCategory": "unspecified",
+  "notice": {
+    "id": "40154",
+    "url": "https://vtu.ac.in/2026/05/40154/",
+    "title": "CIRCULAR – Revised Time Table for B.E./ B.Tech. VII Semester Examinations, June / July 2026",
+    "rssPublishedAt": null,
+    "pdfs": [
+      "https://vtu.ac.in/pdf/affiliation/15.PGDHC.pdf",
+      "https://vtu.ac.in/pdf/affiliation/AntiRagging.pdf",
+      "https://vtu.ac.in/pdf/affiliation/CHAPTER-X.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Grievance-Redressal.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Permanent-Affiliation.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Readmission.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Temporary-Affiliation.pdf",
+      "https://vtu.ac.in/pdf/affiliation/application.pdf",
+      "https://vtu.ac.in/pdf/affiliation/research-centres.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2020/06/Application-for-EQUIVALENCE.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2021/10/details.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2021/12/VTU_M.Plan_Regulations.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2024/08/VTU-PhD-Manual-2024-Final.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2024/10/Exam_manual_updated_28.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2025/12/12B.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2026/05/RevTT_VII-SemB.E._Cir143_JJ26.pdf"
+    ],
+    "localOnly": false,
+    "classification": "revised",
+    "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
+    "lastSuccessfulCheck": "2026-12-22T00:51:11.222305+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}

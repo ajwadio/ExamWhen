@@ -1,0 +1,49 @@
+{
+  "noticeId": "40293",
+  "url": "https://vtu.ac.in/wp-content/uploads/2020/06/Application-for-EQUIVALENCE.pdf",
+  "sha256": "7078a8e80f75704c5f58e2604a024e13fd717c73047b18ef68a2e9ffb231de39",
+  "previousSha256": "7078a8e80f75704c5f58e2604a024e13fd717c73047b18ef68a2e9ffb231de39",
+  "classification": "final-candidate",
+  "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
+  "lastSuccessfulCheck": "2026-12-22T00:51:11.222305+00:00",
+  "examCategory": "unspecified",
+  "notice": {
+    "id": "40293",
+    "url": "https://vtu.ac.in/2026/06/40293/",
+    "title": "CIRCULAR – Time Table for Eligible students of UG-2025 Scheme for Even Semester, June / July 2026",
+    "rssPublishedAt": null,
+    "pdfs": [
+      "https://vtu.ac.in/pdf/affiliation/15.PGDHC.pdf",
+      "https://vtu.ac.in/pdf/affiliation/AntiRagging.pdf",
+      "https://vtu.ac.in/pdf/affiliation/CHAPTER-X.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Grievance-Redressal.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Permanent-Affiliation.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Readmission.pdf",
+      "https://vtu.ac.in/pdf/affiliation/Temporary-Affiliation.pdf",
+      "https://vtu.ac.in/pdf/affiliation/application.pdf",
+      "https://vtu.ac.in/pdf/affiliation/research-centres.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2020/06/Application-for-EQUIVALENCE.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2021/10/details.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2021/12/VTU_M.Plan_Regulations.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2024/08/VTU-PhD-Manual-2024-Final.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2024/10/Exam_manual_updated_28.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2025/12/12B.pdf",
+      "https://vtu.ac.in/wp-content/uploads/2026/06/TT_2025Scheme_314_JJ26.pdf"
+    ],
+    "localOnly": false,
+    "classification": "final-candidate",
+    "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
+    "lastSuccessfulCheck": "2026-12-22T00:51:11.222305+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}
