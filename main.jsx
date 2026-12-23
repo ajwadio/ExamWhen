@@ -4,6 +4,7 @@ const status = document.getElementById('enhancement-status');
 const message = status.querySelector('[role="status"]');
 const retry = status.querySelector('button');
 const page = published.dataset.page;
+const hasSharedHeader = publishedToggle.closest('.site-header') !== null;
 const route = location.pathname.replace(/\/$/, '');
 
 function showStatus(text, canRetry = false) {
@@ -28,10 +29,12 @@ async function enhance() {
       route,
       root: document.getElementById('root'),
       onReady() {
-        const transferFocus = document.activeElement === publishedToggle;
         published.hidden = true;
-        publishedToggle.hidden = true;
-        if (transferFocus) document.querySelector('#root .theme-toggle')?.focus();
+        if (!hasSharedHeader) {
+          const transferFocus = document.activeElement === publishedToggle;
+          publishedToggle.hidden = true;
+          if (transferFocus) document.querySelector('#root .theme-toggle')?.focus();
+        }
         showStatus('');
       },
       onError() {

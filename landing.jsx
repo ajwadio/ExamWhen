@@ -5,12 +5,11 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
 import {HStack} from '@astryxdesign/core/HStack';
-import {Link} from '@astryxdesign/core/Link';
 import {examwhenTheme} from './examwhen.js';
 import {useThemeChoice} from './app-theme.js';
 import ThemeChoice from './theme-choice.jsx';
 import {BRANCHES, PICKER_UNIVERSITIES, universityNames, pickerUrl, pickerBreadcrumbs, pickerContext, semesterPickerContext, applicableSchedules, ktuSchemePicker, examModeLabels} from './selection.mjs';
-import {homeLinks, taglines} from './homepage.mjs';
+import {taglines} from './homepage.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import './examwhen.css';
 import './landing.css';
@@ -383,11 +382,6 @@ export default function Landing() {
     <VStack className="home-shell">
       <ThemeChoice mode={themeMode} floating/>
       {picker}
-      <VStack as="footer" className="home-footer" hAlign="center" inert={Boolean(university)}>
-        <HStack as="nav" className="home-links" aria-label="Site information" hAlign="center" wrap="wrap">
-          {homeLinks.map(([label, href, external]) => <Link key={label} href={href} className="home-link" isStandalone isExternalLink={external}>{label}</Link>)}
-        </HStack>
-      </VStack>
     </VStack>
   </Theme>;
 }

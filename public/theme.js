@@ -68,6 +68,6 @@
     render();
     subscribe(render);
     button.addEventListener('click', toggle);
-    button.hidden = document.getElementById('published').hidden;
+    button.hidden = !button.closest('.site-header') && document.getElementById('published').hidden;
   }, {once:true});
 })();

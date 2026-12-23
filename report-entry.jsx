@@ -9,7 +9,6 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {VStack} from '@astryxdesign/core/VStack';
 import {useThemeChoice} from './app-theme.js';
-import ThemeChoice from './theme-choice.jsx';
 import {examwhenTheme} from './examwhen.js';
 import {mountEnhanced} from './enhancement.jsx';
 import {reportEndpoint, reportSubject, reportMessageLimit, reportPrivacyNote, reportFailure, sendReport} from './report.mjs';
@@ -92,18 +91,10 @@ function Report() {
 
   return <Theme theme={examwhenTheme} mode={mode}>
     <VStack as="main" className="report-page">
-      <ThemeChoice mode={mode} floating/>
       <VStack className="report-shell" gap={5}>
-        <VStack as="header" gap={4}>
-          <nav aria-label="Site navigation">
-            <Link href="/" isStandalone aria-label="ExamWhen? home" className="report-home">
-              <Icon icon="chevronLeft" size="sm" aria-hidden="true"/>ExamWhen<em>?</em>
-            </Link>
-          </nav>
-          <VStack gap={1}>
-            <Heading level={1} className="report-heading">Report an issue</Heading>
-            <Text color="secondary">Something wrong? Let me know.</Text>
-          </VStack>
+        <VStack gap={1}>
+          <Heading level={1} className="report-heading">Report an issue</Heading>
+          <Text color="secondary">Something wrong? Let me know.</Text>
         </VStack>
         {sent ? <VStack as="section" className="report-success" gap={3} aria-labelledby="report-success">
           <Icon icon="check" size="lg" className="report-check" aria-hidden="true"/>

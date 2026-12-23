@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, pickerBreadcrumbs, timetableBreadcrumbs, applicableSchedules} from './selection.mjs';
 import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
@@ -10,23 +11,49 @@ const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
 const home = file('index.html');
 const directory = file('timetables/index.html');
+const stylesheetVersion = createHash('sha256').update(file('published.css')).digest('hex').slice(0,16);
+const stylesheetLink = '<link rel="stylesheet" href="/published.css?v='+stylesheetVersion+'">';
+const themeVersion = createHash('sha256').update(file('theme.js')).digest('hex').slice(0,16);
 function checkThemeBootstrap(html) {
-  const script = html.indexOf('<script src="/theme.js"></script>');
-  assert.ok(script > 0 && script < html.indexOf('/published.css'), 'Theme preference must load before styles');
+  const script = html.indexOf('<script src="/theme.js?v='+themeVersion+'"></script>');
+  assert.ok(script > 0 && script < html.indexOf(stylesheetLink), 'The versioned CSS must load after the theme preference');
   assert.equal((html.match(/id="published-theme-toggle"/g) || []).length, 1);
   assert.match(html, /id="published-theme-toggle"[^>]+type="button" hidden>/);
 }
 checkThemeBootstrap(home);
-for (const page of ['about','privacy','timetables','github']) {
+for (const page of ['about','privacy','timetables']) {
   if (!fs.existsSync('dist/' + page + '/index.html')) continue;
   const html = file(page + '/index.html');
   checkThemeBootstrap(html);
   assert.doesNotMatch(html, /<script type="module"/, 'Static pages should only load the theme bootstrap');
 }
+for (const name of fs.readdirSync('dist',{recursive:true}).filter(name=>name.endsWith('.html'))) {
+  const html = file(name);
+  assert.ok(html.includes(stylesheetLink),name);
+  const headers = [...html.matchAll(/<header class="site-header">([\s\S]*?)<\/header>/g)];
+  assert.equal(headers.length,name==='index.html' ? 0 : 1,name);
+  if (headers.length) {
+    const header = headers[0][1];
+    assert.match(header,/<a class="site-wordmark" href="\/" aria-label="ExamWhen\? home">ExamWhen<em>\?<\/em><\/a>/);
+    assert.match(header,/id="published-theme-toggle"/);
+    assert.equal(header.includes('id="timetable-share-slot"'),html.includes('data-page="timetable"'),name);
+    assert.doesNotMatch(header,/<h1\b|theme-toggle--floating/,name);
+  }
+  const footers = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)];
+  assert.equal(footers.length,1,name);
+  assert.deepEqual([...footers[0][1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([,href,label])=>[href,label]),[
+    ['/about/','About'],
+    ['/timetables/','Timetable directory'],
+    ['/report/','Report an issue'],
+    ['/privacy/','Privacy'],
+  ],name);
+  assert.doesNotMatch(footers[0][1],/github/i,name);
+}
 assert.ok(fs.existsSync('dist/theme.js'));
 assert.match(home, /KTU and VTU/);
 assert.match(home, /<a href="\/timetables\/">/);
 assert.match(directory, /data-page="directory"/);
+assert.match(directory, /<h1>Timetable directory<\/h1>/);
 assert.ok(directory.includes(universityNames));
 const report = file('report/index.html');
 checkThemeBootstrap(report);
@@ -85,6 +112,10 @@ for (const {id} of PICKER_UNIVERSITIES) {
   }
   for (const semester of semesters) {
     const picker = json('data/' + id + '/s' + semester + '/picker.json');
+    const disclosure = new RegExp('<details id="'+id+'-s'+semester+'" name="'+id+'-semesters">([\\s\\S]*?)</details>').exec(directory)?.[1];
+    assert.ok(disclosure?.includes(picker.length+' '+(picker.length===1?'timetable':'timetables')+'</span>'));
+    assert.deepEqual([...disclosure.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href).sort(),
+      picker.map(({path})=>path+'/').sort());
     assert.deepEqual(picker.map(entry=>entry.path), index.filter(entry=>entry.semester===semester).map(entry=>entry.path));
     if (id==='anna-university' && context.semesters.includes(semester)) {
       const regular = applicableSchedules(picker,context);

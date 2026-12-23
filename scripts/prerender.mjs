@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {PICKER_UNIVERSITIES, universityNames, pickerUrl, timetableScope, timetableBreadcrumbs} from '../selection.mjs';
+import {createHash} from 'node:crypto';
+import {BRANCHES, PICKER_UNIVERSITIES, examModeLabels, universityNames, pickerUrl, timetableScope, timetableBreadcrumbs} from '../selection.mjs';
 import {examDateTime, parseRoute, validateTimetable, isSlotBased, slotBasedNotice, timetableIdentity, officialDate, verifiedOn} from '../timetable-data.mjs';
 import {isPublishedVtu} from '../vtu-picker.mjs';
-import {homeLinks, githubUrl} from '../homepage.mjs';
 import {reportEndpoint, reportSubject, reportMessageLimit, reportPrivacyNote, reportUrl, reportPath} from '../report.mjs';
 import ktu from '../public/data/ktu/index.json' with {type:'json'};
 import ktuCycles from '../public/data/ktu/cycles.json' with {type:'json'};
@@ -12,9 +12,22 @@ import vtu from '../public/data/vtu/index.json' with {type:'json'};
 import vtuCycles from '../public/data/vtu/cycles.json' with {type:'json'};
 import {buildTarget} from './site-origin.mjs';
 import {verifySite} from './verify-site.mjs';
+import {examwhenTheme} from '../examwhen.js';
+import {timetableTheme} from '../timetable.js';
 
 const {site,preview} = buildTarget(process.env,process.argv.includes('--production'));
-const template = fs.readFileSync('dist/index.html', 'utf8');
+const shellTokens = ['--color-background-body','--color-background-surface','--color-text-primary','--color-text-secondary',
+  '--color-text-accent','--color-border','--color-overlay-hover','--color-overlay-pressed','--radius-element','--font-family-body'];
+const themeRule = (selector, theme) => `${selector}{${shellTokens.map(key=>key+':'+theme.tokens[key]).join(';')}}`;
+const publishedStyles = fs.readFileSync('public/published.css','utf8')+'\n'+[
+  themeRule(':root[data-shell="support"]:not([data-astryx-theme])',examwhenTheme),
+  themeRule(':root[data-shell="timetable"]:not([data-astryx-theme]),.site-header',timetableTheme),
+].join('\n');
+const themeScript = fs.readFileSync('public/theme.js');
+const version = content => createHash('sha256').update(content).digest('hex').slice(0,16);
+const template = fs.readFileSync('dist/index.html', 'utf8')
+  .replace('href="/published.css"', 'href="/published.css?v='+version(publishedStyles)+'"')
+  .replace('src="/theme.js"', 'src="/theme.js?v='+version(themeScript)+'"');
 const loadData = route => JSON.parse(fs.readFileSync('public/data' + route + '.json', 'utf8'));
 const publishedVtu = vtu.filter(entry => {
   const data = loadData(entry.path);
@@ -62,11 +75,20 @@ function renderPage(address, type, title, description, body, schema) {
   let html = template.replace(/<meta name="description"[^>]*>\s*<title>[^<]*<\/title>/, () => metadata)
     .replace(/<main id="published"[\s\S]*?<\/main>/, () =>
       '<main id="published" class="published" data-page="' + type + '">' + body + '</main>');
+  if (type !== 'landing') {
+    const timetable = type === 'timetable';
+    html = html.replace('<html lang="en">','<html lang="en" data-shell="'+(timetable ? 'timetable' : 'support')+'">')
+      .replace(/<button id="published-theme-toggle"[\s\S]*?<\/button>/, toggle =>
+        '<header class="site-header"><div class="site-header-inner">'+
+        '<a class="site-wordmark" href="/" aria-label="ExamWhen? home">ExamWhen<em>?</em></a>'+
+        '<div class="site-header-actions">'+(timetable ? '<span id="timetable-share-slot"></span>' : '')+
+        toggle.replace(' theme-toggle--floating','')+'</div></div></header>');
+  }
   if (type === 'info' || type === 'directory' || type==='error') html = html.replace(/<script type="module"[^>]*><\/script>/, '');
   writeFile(documentPath(address), html);
 }
 
-const staticFiles = new Set(['/theme.js','/published.css','/_headers','/favicon.png',shareCard]);
+const staticFiles = new Set(['/_headers','/favicon.png',shareCard]);
 for (const route of routes) {
   staticFiles.add('/data'+route+'.json');
   const archive = datasets.get(route).source.archivedPdf;
@@ -80,10 +102,50 @@ for (const {id} of PICKER_UNIVERSITIES) {
   if (fs.existsSync('public'+mark)) staticFiles.add(mark);
 }
 for (const file of staticFiles) writeFile(file.slice(1),fs.readFileSync('public'+file));
+writeFile('published.css',publishedStyles);
+writeFile('theme.js',themeScript);
+
+function universityName({id,label,name}, heading = false) {
+  const tag = heading ? 'h2' : 'strong';
+  return '<span class="university-emblem" aria-hidden="true" style="--university-mark:url(/university-marks/'+escape(id)+'-monochrome.svg)"></span>'+
+    '<'+tag+'>'+escape(label)+'</'+tag+'><span class="university-full-name">'+escape(name || label)+'</span>';
+}
+
+function directorySemester(id, semester, entries) {
+  const calendars = Object.groupBy(entries, ({path})=>{
+    const data = datasets.get(path);
+    return JSON.stringify([data.scheme,timetableScope(data).mode,data.cycle.id]);
+  });
+  const groups = Object.values(calendars).map(entries=>{
+    const data = datasets.get(entries[0].path);
+    const firstExam = entries.flatMap(({path})=>datasets.get(path).exams.map(exam=>exam.date)).sort()[0] || '';
+    return {entries,data,firstExam,mode:timetableScope(data).mode};
+  }).sort((a,b)=>b.data.scheme.localeCompare(a.data.scheme,'en',{numeric:true}) ||
+    Number(b.mode==='regular')-Number(a.mode==='regular') ||
+    a.firstExam.localeCompare(b.firstExam) || a.data.cycle.id.localeCompare(b.data.cycle.id));
+  const content = groups.map(({entries,data,mode})=>{
+    const type = id==='vtu' && mode==='arrear' ? 'Backlogs' : examModeLabels[mode] || 'Exams';
+    const scheme = data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme';
+    const links = entries.toSorted((a,b)=>{
+      const branchOrder = entry => BRANCHES.indexOf(entry.branch.toUpperCase())+1 || BRANCHES.length+1;
+      return branchOrder(a)-branchOrder(b) || a.branch.localeCompare(b.branch);
+    }).map(({path})=>{
+      const {label,name} = datasets.get(path).branch;
+      return '<li><a href="'+escape(path)+'/"'+(label===name ? '' : ' aria-label="'+escape(label+' · '+name)+'"')+
+        '>'+escape(label)+'</a></li>';
+    });
+    return '<section class="directory-group"><h3>'+escape(scheme)+'<span>'+escape(data.cycle.label)+'</span></h3>'+
+      '<p>'+escape(type)+'</p><ul class="directory-branches">'+links.join('')+'</ul></section>';
+  });
+  return '<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"><summary><span>Semester '+semester+
+    '</span><span class="directory-count">'+entries.length+' '+(entries.length===1 ? 'timetable' : 'timetables')+
+    '</span></summary>'+content.join('')+'</details>';
+}
 
 const directory = [];
 const branchPickerRoutes = new Set();
-for (const {id, label} of PICKER_UNIVERSITIES) {
+for (const university of PICKER_UNIVERSITIES) {
+  const {id} = university;
   const catalogue = catalogues[id];
   writeFile('data/'+id+'/index.json',JSON.stringify(catalogue));
   const semesters = [...new Set(catalogue.map(entry=>entry.semester))].sort((a,b)=>a-b);
@@ -113,49 +175,44 @@ for (const {id, label} of PICKER_UNIVERSITIES) {
       if (group.length>1) for (const {path} of group) branchPickerRoutes.add(path);
     }
     writeFile('data/' + id + '/s' + semester + '/picker.json', JSON.stringify(compact));
-    const links = entries.map(entry=>{
-      const data = datasets.get(entry.path);
-      const identity = timetableIdentity(data);
-      return '<li>'+link(entry.path+'/',label+' S'+semester+' '+data.branch.label+' · '+identity.context)+'</li>';
-    });
-    return '<details id="'+id+'-s'+semester+'"><summary>'+label+' Semester '+semester+'</summary><ul>'+links.join('')+'</ul></details>';
+    return directorySemester(id,semester,entries);
   });
-  directory.push('<section id="' + id + '"><h2>' + escape(label) + '</h2>' + groups.join('') + '</section>');
+  if (groups.length) directory.push('<section id="'+id+'" class="directory-university"><div class="university-identity">'+
+    universityName(university,true)+'</div><div class="directory-semesters">'+groups.join('')+'</div></section>');
 }
 
-const footer = '<footer><nav class="published-links" aria-label="Site information">' +
-  homeLinks.map(([label, href, external]) => external
-    ? '<a href="' + escape(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-      escape(label + ' (opens in new tab)') + '">' + escape(label) + ' ' +
-      '<svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5m0-5L7 9m6 0v4H3V3h4"/></svg></a>'
-    : link(href, label)).join('') + '</nav></footer>';
 renderPage('/', 'landing', 'ExamWhen? | KTU and VTU Exam Timetables',
   'Find KTU and VTU B.Tech exam timetables by semester, branch and scheme. View subject codes, dates, IST sessions and live countdowns.',
-  '<h1>ExamWhen?</h1><p>Exam timetables for '+escape(universityNames)+'.</p>'+footer,'WebSite');
+  '<h1>ExamWhen?</h1><p>Exam timetables for '+escape(universityNames)+'.</p>','WebSite');
 
 function siteInfo(address, title, description, content) {
   renderPage(address, 'info', title + ' · ExamWhen?', description,
-    '<nav aria-label="Site navigation">' + link('/', 'ExamWhen? home') + '</nav><h1>' + escape(title) + '</h1>' + content);
+    '<h1>' + escape(title) + '</h1>' + content);
 }
 
 siteInfo('/about/', 'About ExamWhen?', 'An independent exam timetable tool for students.',
-  '<p>ExamWhen? is an independent project that helps students find exam timetables, see how long they have until the next paper, and plan study days.</p>' +
-  '<p>Coverage includes APJ Abdul Kalam Technological University (KTU) and Visvesvaraya Technological University (VTU). ExamWhen? is independent of both universities.</p>'+
-  '<p>Detailed listings come from university exam PDFs. Where a university publishes dates by slot, verified curriculum tables link those slots to papers. Those pages are labelled slot-based until a detailed timetable is available. Revisions are reviewed against university notices and applied to the same timetable URL when the exam identity stays the same.</p>'+
-  '<p>Check your hall ticket and official notices before an exam. '+link(reportPath,'Report an issue')+' if you find a discrepancy, or '+link('/timetables/','browse all timetables')+'.</p>');
+  '<p class="support-lead">Exam timetables, made simpler.</p>'+
+  '<p>ExamWhen? helps students find their exam timetables, see how long they have until their next paper, and plan preparation days.</p>'+
+  '<section class="support-section"><h2>Supported universities</h2><ul class="about-universities">'+
+  PICKER_UNIVERSITIES.filter(({id})=>catalogues[id].length).map(university=>'<li><a class="university-identity" href="'+
+    escape(pickerUrl({university:university.id}))+'">'+universityName(university)+'</a></li>').join('')+'</ul></section>'+
+  '<section class="support-section"><h2>Where the timetables come from</h2>'+
+  '<p>Detailed listings come from official university exam PDFs. When a university publishes dates by slot, we use verified curriculum tables to map those slots to papers. These schedules are labelled slot-based until a detailed timetable is available.</p>'+
+  '<p>Revisions are checked against university notices. When a revision covers the same examination, its timetable keeps the same link.</p></section>'+
+  '<section class="support-section"><h2>Before your exam</h2>'+
+  '<p>ExamWhen? is independent of the universities it covers. Check your hall ticket and official university notices before an exam.</p></section>'+
+  '<section class="support-section"><h2>Found something incorrect?</h2><p>'+link(reportPath,'Report an issue')+' to help us correct it.</p></section>');
 
 siteInfo('/privacy/', 'Privacy', 'How ExamWhen? handles browser preferences and issue reports.',
-  '<p>ExamWhen? stores theme and elective preferences in this browser’s local storage. Papers you hide return when you refresh the page. Clear this site’s data in your browser to remove saved preferences.</p>' +
-  '<p>The site itself has no accounts or analytics scripts. The hosting provider may log standard requests. External links, including university sources, are subject to the destination site’s privacy practices.</p>' +
-  '<p>If you send an issue report, you voluntarily share your email address and issue description with Formspree. When you report from a timetable, the form may include published timetable details. The maintainer uses reports to investigate problems and respond when appropriate. See ' +
-  link('https://formspree.io/legal/privacy-policy/', 'Formspree’s Privacy Policy') + '.</p>');
-
-if (!githubUrl) siteInfo('/github/', 'GitHub', 'Public source for ExamWhen?.',
-  '<p>A public GitHub link is not available yet.</p>');
+  '<p class="support-lead">How ExamWhen? handles your information.</p>'+
+  '<section class="support-section"><h2>Browser preferences</h2><p>Theme and elective preferences are saved in this browser. Papers you hide return when you refresh the page. Clear this site’s data in your browser to remove saved preferences.</p></section>'+
+  '<section class="support-section"><h2>Accounts and website usage</h2><p>ExamWhen? does not require an account. The hosting provider may log standard requests. The hosted site uses Cloudflare Web Analytics to measure visits and site performance.</p></section>'+
+  '<section class="support-section"><h2>Issue reports</h2><p>If you send an issue report, you voluntarily share your email address and description through Formspree. Reports opened from a timetable may also include published timetable details. The maintainer uses reports to investigate problems and respond when appropriate. See '+
+  link('https://formspree.io/legal/privacy-policy/', 'Formspree’s Privacy Policy') + '.</p></section>'+
+  '<section class="support-section"><h2>External websites</h2><p>University source links and other external websites are subject to their own privacy practices.</p></section>');
 
 renderPage(reportPath, 'report', 'Report an issue · ExamWhen?', 'Report a wrong exam date, missing subject, broken link, or bug.',
-  '<nav aria-label="Site navigation"><a href="/" aria-label="ExamWhen? home">ExamWhen?</a></nav><h1>Report an issue</h1>' +
-  '<p>Something wrong? Let me know.</p>' +
+  '<h1>Report an issue</h1><p class="support-lead">Something wrong? Let me know.</p>' +
   '<form action="' + escape(reportEndpoint) + '" method="POST">' +
   '<label for="published-report-email">Your email<input id="published-report-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>' +
   '<label for="published-report-message">What&#39;s the issue?<textarea id="published-report-message" name="message" rows="6" maxlength="' + reportMessageLimit +
@@ -166,12 +223,11 @@ renderPage(reportPath, 'report', 'Report an issue · ExamWhen?', 'Report a wrong
 
 renderPage('/timetables/', 'directory', 'Published Exam Timetables · ExamWhen?',
   'Browse verified published examination timetables for ' + universityNames + '.',
-  '<nav>' + link('/', 'ExamWhen? home') + '</nav><h1>Published timetables</h1><nav class="published-links" aria-label="Universities">' +
-  PICKER_UNIVERSITIES.map(({id,label})=>link('#' + id,label)).join('') + '</nav>' + directory.join(''));
+  '<h1>Timetable directory</h1><p class="support-lead">Browse published examination timetables.</p>'+directory.join(''));
 
 renderPage('/404.html','error','Page not found | ExamWhen?','The requested ExamWhen? page is unavailable.',
-  '<h1>Page not found</h1><p>Find a published exam timetable or start a new search.</p>'+
-  '<nav class="published-links" aria-label="Timetable navigation">'+link('/','ExamWhen? home')+link('/timetables/','All timetables')+'</nav>');
+  '<h1>Page not found</h1><p class="support-lead">This page may have moved, or the timetable may be unavailable.</p>'+
+  '<p class="error-actions"><a class="support-button" href="/">Back to homepage</a>'+link('/timetables/','Browse timetable directory')+'</p>');
 
 for (const route of routes) {
   const data = datasets.get(route);
