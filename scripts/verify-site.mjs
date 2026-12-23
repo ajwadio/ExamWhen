@@ -30,6 +30,10 @@ export function verifySite(site) {
 
   const titles = new Set(), descriptions = new Set(), visibleSchedules = new Set();
   const directory = read('timetables/index.html');
+  const directoryMain = directory.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const directoryLinks = [...directoryMain.matchAll(/<a\s+href="([^"]+)"/g)].map(([,href])=>href);
+  assert.deepEqual(directoryLinks.sort(),[...schedules].map(route=>route+'/').sort(),
+    'The directory must link to every approved schedule exactly once');
   const fileSet = new Set(files);
   for (const name of pages) {
     const url = site+'/'+name.slice(0,-'index.html'.length);
@@ -64,7 +68,6 @@ export function verifySite(site) {
     if (!isTimetable) continue;
     visibleSchedules.add(route);
     const data = json('data'+route+'.json');
-    assert.ok(directory.includes('href="'+route+'/"'),route+' is missing from the directory');
     assert.ok([data.source.archivedPdf,data.source.url,data.source.noticeUrl].some(source=>source&&html.includes(source.replaceAll('&','&amp;'))),route);
     for (const row of [...data.exams,...data.choiceGroups.flatMap(group=>group.options)]) {
       assert.ok(html.includes(row.code)&&html.includes('datetime="'+row.date+'"'),route+' is missing '+row.code);

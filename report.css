@@ -1,21 +1,9 @@
 .report-page {
-  min-block-size: 100svh;
-  padding: clamp(var(--spacing-5), 8vh, var(--spacing-12)) max(var(--spacing-4), env(safe-area-inset-right))
-    max(var(--spacing-6), env(safe-area-inset-bottom)) max(var(--spacing-4), env(safe-area-inset-left));
   background: var(--color-background-body);
   color: var(--color-text-primary);
 }
 
-.report-shell { inline-size: min(100%, 29rem); margin-inline: auto; }
-.report-heading { font-size: clamp(1.9rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -.035em; }
-.report-page .report-home {
-  display: inline-flex; align-items: center; min-block-size: 2.75rem;
-  color: var(--color-text-primary); font-size: var(--font-size-xl);
-  font-weight: 600; letter-spacing: -.04em; text-decoration: none;
-}
-.report-home svg { color: var(--color-text-secondary); margin-inline-end: var(--spacing-2); }
-.report-home em { font-style: normal; color: var(--color-text-accent); transform: rotate(8deg); }
-.report-page .report-home:hover { color: var(--color-text-accent); }
+.report-shell { inline-size: 100%; }
 .report-page :is(input[type="email"], textarea) { font-size: 1rem; }
 .report-page :is(input[type="email"], textarea)::placeholder { color: var(--color-text-secondary); opacity: 1; }
 .report-page textarea { resize: vertical; }

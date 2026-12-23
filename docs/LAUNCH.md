@@ -2,14 +2,14 @@
 
 ## Readiness on 3 December 2026
 
-The local build produces 104 approved timetables and 109 indexable pages. It already generated a static timetable and could emit a sitemap and canonicals when given an origin. The launch changes add a production-origin check, robots.txt, a static 404, page-specific social previews, WebSite and WebPage JSON-LD, and an audit of the complete catalogue. The homepage footer links to All timetables. Individual pages link to their semester’s section, show their source status, and share the direct canonical URL. The build copies approved datasets and the source PDFs those datasets reference.
+The local build produces 104 approved timetables and 109 indexable pages. It already generated a static timetable and could emit a sitemap and canonicals when given an origin. The launch changes add a production-origin check, robots.txt, a static 404, page-specific social previews, WebSite and WebPage JSON-LD, and an audit of the complete catalogue. The shared footer links to the Timetable directory. Individual pages link to their semester’s section, show their source status, and share the direct canonical URL. The build copies approved datasets and the source PDFs those datasets reference.
 
 The registrar delegates `examwhen.info` to Cloudflare nameservers. The Workers configuration is ready locally. Check zone activation in the dashboard before connecting the domain. Live HTTPS, search indexing, rankings and field Core Web Vitals remain unverified.
 
 ### Implementation files
 
 - Build and audit in [prerender](../scripts/prerender.mjs), [site-origin validation](../scripts/site-origin.mjs), [production audit](../scripts/verify-site.mjs), [Vite config](../vite.config.js) and [static-build tests](../web-build.test.mjs).
-- Shared timetable identity and sharing in [timetable-data.mjs](../timetable-data.mjs), [src.jsx](../src.jsx), [timetable-entry.jsx](../timetable-entry.jsx) and [style.css](../style.css). The homepage footer link lives in [homepage.mjs](../homepage.mjs).
+- Shared timetable identity and sharing in [timetable-data.mjs](../timetable-data.mjs), [src.jsx](../src.jsx), [timetable-entry.jsx](../timetable-entry.jsx) and [style.css](../style.css).
 - The public template and assets are [index.html](../index.html), [published fallback CSS](../public/published.css), [Cloudflare headers](../public/_headers), [favicon](../public/favicon.png) and [share card](../public/share-card.png). The old SPA rewrite was removed.
 - The [Wrangler configuration](../wrangler.json) deploys the built directory as Worker Static Assets. Wrangler is pinned in the npm lockfile as a development dependency.
 - The [monitor workflow](../.github/workflows/timetable-monitor.yml) reports incomplete access and the last successful check. The [README](../README.txt) links to deployment and manual intake.
@@ -109,7 +109,7 @@ npx wrangler dev --local --ip 127.0.0.1
 
 | Student search | Canonical URL after launch |
 |---|---|
-| ExamWhen KTU or VTU schedules | [Homepage](https://examwhen.info/) · [All timetables](https://examwhen.info/timetables/) |
+| ExamWhen KTU or VTU schedules | [Homepage](https://examwhen.info/) · [Timetable directory](https://examwhen.info/timetables/) |
 | KTU S5 IT regular November 2026 | [2024 Scheme S5 IT](https://examwhen.info/ktu/2024/s5/it/) |
 | KTU S3 CSE regular November 2026 | [2024 Scheme S3 CSE](https://examwhen.info/ktu/2024/s3/cse/) |
 | KTU S1 IT Supply December 2026 | [2024 Scheme S1 IT](https://examwhen.info/ktu/2024/s1/it/december-2026-supplementary/) |

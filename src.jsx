@@ -1,4 +1,5 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {createPortal} from 'react-dom';
 import {Theme} from '@astryxdesign/core/theme';
 import {Button} from '@astryxdesign/core/Button';
 import {Icon} from '@astryxdesign/core/Icon';
@@ -11,7 +12,6 @@ import {HStack} from '@astryxdesign/core/HStack';
 import {Selector} from '@astryxdesign/core/Selector';
 import {timetableTheme} from './timetable';
 import {useThemeChoice} from './app-theme.js';
-import ThemeChoice from './theme-choice.jsx';
 import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
 import {timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {reportUrl} from './report.mjs';
@@ -124,9 +124,9 @@ function Countdown({exams, showYear, allHidden}) {
   </HStack>;
 }
 
-function FooterClock() {
+function TimetableClock() {
   const now = useClock(1000);
-  return <HStack as="footer" hAlign="end" wrap="wrap" gap={3} className="footer">
+  return <HStack hAlign="end" wrap="wrap" gap={3} className="timetable-clock">
     <Text type="supporting" hasTabularNumbers><time dateTime={new Date(now).toISOString()}>{footerTime.format(now).toUpperCase()} IST</time></Text>
   </HStack>;
 }
@@ -270,7 +270,7 @@ function Schedule({exams,allExams,data,preferences,choose,remove,registered,expa
   </section>;
 }
 
-function TimetableContent({data,theme,registered,hasBranchPicker,archived}) {
+function TimetableContent({data,registered,hasBranchPicker,archived}) {
   const key = preferenceKey(data);
   const [preferences,setPreferences] = useState(()=>readPreferences(key));
   const [hidden,setHidden] = useState([]);
@@ -357,15 +357,11 @@ function TimetableContent({data,theme,registered,hasBranchPicker,archived}) {
     }
   }
 
+  const shareSlot = document.getElementById('timetable-share-slot');
   return <>
-    <header className="topbar"><HStack className="nav" vAlign="center" hAlign="between" gap={4}>
-      <Button className="timetable-logo" variant="ghost" label="ExamWhen? home" href="/">ExamWhen<em>?</em></Button>
-      <HStack gap={2}>
-        <IconButton size="lg" variant="ghost" className="timetable-share" label="Share timetable" tooltip="Share timetable"
-          onClick={shareTimetable} icon={<Icon icon="upload" color="secondary"/>}/>
-        <ThemeChoice mode={theme.mode}/>
-      </HStack>
-    </HStack></header>
+    {shareSlot && createPortal(<IconButton size="lg" variant="ghost" className="timetable-share"
+      label="Share timetable" tooltip="Share timetable" onClick={shareTimetable}
+      icon={<Icon icon="upload" color="secondary"/>}/>,shareSlot)}
     <VStack as="main" className="page" gap={8}>
       <Text as="p" className="print-title">{identity.universityLabel} BTECH {data.branch.label} Sem. Exam TimeTable</Text>
       <VStack as="section" className="screen-intro" gap={3}>
@@ -425,7 +421,7 @@ function TimetableContent({data,theme,registered,hasBranchPicker,archived}) {
         {unselected.length>0 && <Text type="supporting" className="choice-note">{unselected.map(group=>
           group.kind==='programme-elective'?'Choose your registered elective.':'Your college assigns the Slot G common paper.').join(' ')}</Text>}
       </VStack>
-      <FooterClock/>
+      <TimetableClock/>
     </VStack>
   </>;
 }
@@ -434,8 +430,9 @@ export default function Timetable({data,hasBranchPicker,archived}) {
   const theme=useThemeChoice();
   const registered=usesRegisteredPapers(data);
   return <Theme theme={timetableTheme} mode={theme.mode}>
-    <ToastViewport key={preferenceKey(data)+':'+timetableScope(data).mode} position="bottomEnd">
-      <TimetableContent data={data} theme={theme} registered={registered} hasBranchPicker={hasBranchPicker} archived={archived}/>
+    <ToastViewport key={preferenceKey(data)+':'+timetableScope(data).mode} position="bottomEnd"
+      inset={{bottom:'var(--site-footer-clearance)'}}>
+      <TimetableContent data={data} registered={registered} hasBranchPicker={hasBranchPicker} archived={archived}/>
     </ToastViewport>
   </Theme>;
 }

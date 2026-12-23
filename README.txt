@@ -12,8 +12,8 @@ see docs/LAUNCH.md. Set SITE_URL to the production origin to generate sitemap
 and canonical metadata. The build publishes approved KTU and VTU documents to
 dist/. Direct timetable pages remain readable when interactive features fail.
 
-Homepage footer
-  Set githubUrl in homepage.mjs to the public repository or maintainer profile.
+Site footer
+  The shared footer links live in index.html.
   The Report an issue page submits to Formspree. The public endpoint and subject
   are configured in report.mjs. In Formspree, enable an email notification and
   choose the verified recipient. The email field supplies the Reply-To address.

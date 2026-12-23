@@ -2,7 +2,6 @@ import React, {Component, useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import './font-local.css';
 
 class EnhancementBoundary extends Component {
   state = {failed: false};
