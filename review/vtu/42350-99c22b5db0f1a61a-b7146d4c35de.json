@@ -1,0 +1,34 @@
+{
+  "noticeId": "42350",
+  "url": "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_I_SEM_D26J27.pdf",
+  "sha256": "b7146d4c35de4a8184d59249b97976c60fc4e91b3227931144ae3077387fd92e",
+  "previousSha256": null,
+  "classification": "revised",
+  "discoveredAt": "2026-12-23T14:06:11.400786+00:00",
+  "lastSuccessfulCheck": "2026-12-23T14:06:11.400786+00:00",
+  "examCategory": "unspecified",
+  "notice": {
+    "id": "42350",
+    "url": "https://vtu.ac.in/2026/12/42350/",
+    "title": "CIRCULAR – Revised Time Table for Eligible Students of B.E./B.Tech. (2025 Scheme – I & II), B.Arch.-B.Plan.-Integrated M.Plan. (2026 Scheme), BBA, BCA as per the Revised Academic Calendar for the I Semester, Examination, Dec.2026/Jan.2027",
+    "rssPublishedAt": "2026-12-23T09:36:29+00:00",
+    "pdfs": [
+      "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_I_SEM_D26J27.pdf"
+    ],
+    "localOnly": false,
+    "classification": "revised",
+    "firstSeenAt": "2026-12-23T14:06:11.400786+00:00",
+    "lastSuccessfulCheck": "2026-12-23T14:06:11.400786+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}

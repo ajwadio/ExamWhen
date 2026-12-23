@@ -1,0 +1,34 @@
+{
+  "noticeId": "42353",
+  "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_2018UG_D26J27.pdf",
+  "sha256": "34e3ce13d8dc48a990ac5a1fb3f223b7290bcb42c148118b33b8d61b4934f43d",
+  "previousSha256": null,
+  "classification": "final-candidate",
+  "discoveredAt": "2026-12-23T14:06:11.400786+00:00",
+  "lastSuccessfulCheck": "2026-12-23T14:06:11.400786+00:00",
+  "examCategory": "unspecified",
+  "notice": {
+    "id": "42353",
+    "url": "https://vtu.ac.in/2026/12/42353/",
+    "title": "CIRCULAR – Time Table for Eligible students of UG courses Semester End Examination, Dec.2026/Jan.2027",
+    "rssPublishedAt": "2026-12-23T09:38:01+00:00",
+    "pdfs": [
+      "https://vtu.ac.in/wp-content/uploads/2026/12/TT_2018UG_D26J27.pdf"
+    ],
+    "localOnly": false,
+    "classification": "final-candidate",
+    "firstSeenAt": "2026-12-23T14:06:11.400786+00:00",
+    "lastSuccessfulCheck": "2026-12-23T14:06:11.400786+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}
