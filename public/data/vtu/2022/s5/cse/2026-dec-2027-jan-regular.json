@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 5,
+  "branch": {
+    "id": "cse",
+    "label": "CSE",
+    "name": "Computer Science and Engineering",
+    "programmeCode": "CS"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ]
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "regular",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BCS501",
+      "code": "BCS501",
+      "name": "Software Engineering & Project Management",
+      "slot": "501",
+      "date": "2027-01-12",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "PCC"
+    },
+    {
+      "id": "BCS502",
+      "code": "BCS502",
+      "name": "Computer Networks",
+      "slot": "502",
+      "date": "2027-01-19",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCS503",
+      "code": "BCS503",
+      "name": "Theory of Computation",
+      "slot": "503",
+      "date": "2027-01-22",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "PCC"
+    },
+    {
+      "id": "BRMK557",
+      "code": "BRMK557",
+      "name": "Research Methodology and IPR",
+      "slot": "557",
+      "date": "2027-02-02",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "AEC"
+    },
+    {
+      "id": "BCS508",
+      "code": "BCS508",
+      "name": "Environmental Studies and E-waste Management",
+      "slot": "508",
+      "date": "2027-02-04",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 5
+      },
+      "courseCategory": "HSMS"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCS515A",
+          "code": "BCS515A",
+          "name": "Computer Graphics",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 6
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCS515B",
+          "code": "BCS515B",
+          "name": "Artificial Intelligence",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 6
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCS515C",
+          "code": "BCS515C",
+          "name": "Unix System Programming",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 6
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCS515D",
+          "code": "BCS515D",
+          "name": "Distributed Systems",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 6
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 5 theory papers. Choose your registered professional elective (515 series). Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": []
+}

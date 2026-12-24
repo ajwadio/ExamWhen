@@ -21,57 +21,26 @@
   },
   "selectionMode": "supplementary",
   "source": {
-    "url": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axpwhs6wi8wr/b/ktunotes-files/o/notifications/2026/11/ug-programmes-revised-examination-calendar-november-2026-to--1794827477.pdf",
-    "archivedPdf": "/sources/ktu/undergraduate-revised-calendar-2026-11-16.pdf",
-    "sha256": "703f621149b567873af15b9a5816cddafed21ecbe7a17ab9c0b6e66dff6555af",
+    "sha256": "173c33cd98d8230a504553583820249ee9fd8543c87da85d49068876b2b4dd54",
     "noticeNumber": "KTU/SOEX-IV/2122/2024",
-    "documentDate": "2026-11-16",
-    "revisedOn": "2026-11-16",
-    "documentKind": "slot-wise-calendar",
-    "mappingMethod": "official-slot-curriculum",
+    "documentDate": "2026-12-09",
+    "publishedOn": "2026-12-09",
+    "revisedOn": "2026-12-09",
+    "documentKind": "detailed-timetable",
     "cycle": "november-2026",
-    "sessionTiming": {
-      "basis": "scheme",
-      "starts": {
-        "FN": "09:30",
-        "AN": "13:30",
-        "fridayAN": "14:00"
-      },
-      "durationMinutes": 180,
-      "source": {
-        "url": "https://www.mescet.ac.in/userfiles/B_TechS4may2024-Approved.pdf",
-        "sha256": "21ce48b2bd78ab394a1f754abfedafc874d735dcb6cf3639e68edfbc5aada656",
-        "pages": 5,
-        "page": 5
-      },
-      "manual": {
-        "url": "https://ukfcet.ac.in/pdf/EXAMINATION%20MANUAL.pdf",
-        "sha256": "8dc0a0587aa5a1cae72614c2a2394e93c75653ddbcb73766302e30b5fa7e52d1",
-        "pages": 97,
-        "page": 44
-      }
-    },
+    "officialPdfStatus": "public-url-unverified",
     "dateEvidence": {
       "page": 1,
-      "location": "Printed date on the Controller of Examinations notice"
+      "location": "Printed date on APJAKTU Controller of Examinations notification"
     },
-    "supersedes": "2026-10-13"
+    "supersedes": "2026-11-16",
+    "archivedPdf": "/sources/ktu/2019-s6-december-2026-supply.pdf"
   },
-  "curriculumSource": {
-    "pages": 391,
-    "sha256": "89c7cbd296d1571534fc63af73ed04730e72ade5761d74f36efec3eb8fced7aa",
-    "url": "https://www.rajagiritech.ac.in/home/CSE/pdf/BTech%20APJ%20KTU%202019%20scheme.pdf",
-    "scheme": "2019",
-    "version": "KTU 2019 Scheme, full-time branch curriculum",
-    "branches": [
-      "cse"
-    ],
-    "page": 14
-  },
-  "coverageNote": "Electives, comprehensive coursework and labs await confirmation from the detailed timetable.",
+  "coverageNote": "Detailed timetable including Slot D programme electives (18 December 2026) and Slot F Comprehensive Course Work (30 December 2026). Confirm registered papers on your hall ticket.",
   "verification": {
-    "status": "verified-slot-mapping",
-    "method": "Reviewed calendar cells joined to reviewed programme curriculum rows"
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Cross-checked against two independent public copies of the signed APJAKTU digital-file notification (09 Dec 2026, 9 pages); archived locally for direct PDF access."
   },
   "publication": {
     "status": "approved",
@@ -84,20 +53,13 @@
       "name": "COMPILER DESIGN",
       "slot": "A",
       "date": "2026-12-11",
-      "session": "AN",
-      "timezone": "Asia/Kolkata",
-      "sourcePages": [
-        2
-      ],
       "startTime": "14:00",
       "endTime": "17:00",
-      "timingEvidence": {
-        "basis": "scheme"
-      },
-      "curriculumEvidence": {
-        "page": 14,
-        "courseType": "theory"
-      }
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
     },
     {
       "id": "CST304",
@@ -105,20 +67,13 @@
       "name": "COMPUTER GRAPHICS AND IMAGE PROCESSING",
       "slot": "B",
       "date": "2026-12-14",
-      "session": "AN",
-      "timezone": "Asia/Kolkata",
-      "sourcePages": [
-        2
-      ],
       "startTime": "13:30",
       "endTime": "16:30",
-      "timingEvidence": {
-        "basis": "scheme"
-      },
-      "curriculumEvidence": {
-        "page": 14,
-        "courseType": "theory"
-      }
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ]
     },
     {
       "id": "CST306",
@@ -126,20 +81,13 @@
       "name": "ALGORITHM ANALYSIS AND DESIGN",
       "slot": "C",
       "date": "2026-12-16",
-      "session": "AN",
-      "timezone": "Asia/Kolkata",
-      "sourcePages": [
-        2
-      ],
       "startTime": "13:30",
       "endTime": "16:30",
-      "timingEvidence": {
-        "basis": "scheme"
-      },
-      "curriculumEvidence": {
-        "page": 14,
-        "courseType": "theory"
-      }
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        4
+      ]
     },
     {
       "id": "HUT300",
@@ -147,22 +95,109 @@
       "name": "INDUSTRIAL ECONOMICS & FOREIGN TRADE",
       "slot": "E",
       "date": "2026-12-28",
-      "session": "AN",
-      "timezone": "Asia/Kolkata",
-      "sourcePages": [
-        2
-      ],
       "startTime": "13:30",
       "endTime": "16:30",
-      "timingEvidence": {
-        "basis": "scheme"
-      },
-      "curriculumEvidence": {
-        "page": 14,
-        "courseType": "theory"
-      }
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        8
+      ]
+    },
+    {
+      "id": "CST308",
+      "code": "CST308",
+      "name": "Comprehensive Course Work",
+      "slot": "F",
+      "date": "2026-12-30",
+      "startTime": "13:30",
+      "endTime": "16:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        8
+      ]
     }
   ],
-  "choiceGroups": [],
-  "unresolved": []
+  "choiceGroups": [
+    {
+      "id": "elective-d",
+      "label": "Programme elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "CST312",
+          "code": "CST312",
+          "name": "Foundations of Machine Learning",
+          "slot": "D",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            6
+          ]
+        },
+        {
+          "id": "CST322",
+          "code": "CST322",
+          "name": "Data Analytics",
+          "slot": "D",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            6
+          ]
+        },
+        {
+          "id": "CST332",
+          "code": "CST332",
+          "name": "Foundations of Security in Computing",
+          "slot": "D",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            6
+          ]
+        },
+        {
+          "id": "CST362",
+          "code": "CST362",
+          "name": "Programming in Python",
+          "slot": "D",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            6
+          ]
+        },
+        {
+          "id": "CST372",
+          "code": "CST372",
+          "name": "Data and Computer Communication",
+          "slot": "D",
+          "date": "2026-12-18",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "additionalNotices": []
 }

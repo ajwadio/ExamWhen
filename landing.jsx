@@ -17,6 +17,7 @@ import './landing.css';
 const vtuBranches = ['CSE','ECE','ISE','AIML','EEE','CV','ME','CSE-DS'];
 const collapsedBranchCount = 8;
 const validSlug = value => /^[a-z0-9-]+$/.test(value || '') ? value : undefined;
+const completedUniversities = new Set((document.getElementById('published')?.dataset.completedUniversities || '').split(/\s+/).filter(Boolean));
 const PickerBreadcrumbs = lazy(()=>import('./picker-breadcrumbs.jsx'));
 const PickerExamTypes = lazy(()=>import('./picker-exam-types.jsx'));
 
@@ -176,16 +177,19 @@ export default function Landing() {
       a.branchLabel.localeCompare(b.branchLabel);
   }) : isVtu && mode === 'arrear' ? [...byBranch.keys()] : (isVtu ? vtuBranches : BRANCHES).map(value => value.toLowerCase());
   const choices = !university ? PICKER_UNIVERSITIES.map(item => ({
-    ...item, key: item.id, next: {university: item.id},
+    ...item, key: item.id, next: {university: item.id}, completed: completedUniversities.has(item.id),
   })) : !validSemester ? displaySemesters.map(label => {
     const value = Number(label.slice(1));
-    return {key:label,label,next:{...branchScope,semester:value},unavailable:!validSemesters.includes(value)};
+    const unavailable = !validSemesters.includes(value);
+    const completed = !unavailable && Boolean(manifest.data?.completedSemesters?.[mode]?.includes(value));
+    return {key:label,label,next:{...branchScope,semester:value},unavailable,completed};
   }) :
     branchIds.map(id => {
       const options = byBranch.get(id) || [];
       return {key: id, label: isAnna || (isVtu && mode === 'arrear') ? options[0].branchLabel : id.toUpperCase(),
         href: options.length === 1 ? options[0].path + '/' : null,
-        next: {...branchScope,semester,branch:id}, unavailable: !options.length};
+        next: {...branchScope,semester,branch:id}, unavailable: !options.length,
+        completed: options.length > 0 && options.every(entry => entry.completed)};
     });
 
   const prompt = !university ? 'Choose Your University' : !cycle ? 'Choose Your Exam Cycle' :
@@ -194,7 +198,15 @@ export default function Landing() {
     choosingVariant ? variants[0].branchLabel : undefined);
   const loading = !!base && ((!manifest.data && !manifest.error) || (validSemester && !data && !error));
   const modes = Object.keys(cycle?.modes || {});
-  const examTypes = context.examTypes ?? modes.map(value=>({value,label:examModeLabels[value] || 'Other published exams'}));
+  const examTypes = (context.examTypes ?? modes.map(value=>({value,label:examModeLabels[value] || 'Other published exams'}))).map(option => {
+    const list = cycle?.modes?.[option.value] || [];
+    const done = manifest.data?.completedSemesters?.[option.value] || [];
+    return {...option, completed: !option.disabled && list.length > 0 && list.every(sem => done.includes(sem))};
+  });
+  const schemeOptions = schemePicker?.options.map(option => {
+    const matching = entries.filter(entry => entry.curriculum === option.value);
+    return {...option, completed: !option.disabled && matching.length > 0 && matching.every(entry => entry.completed)};
+  });
   const canExpand = isArrearsBranchPicker && choices.length > collapsedBranchCount;
   const isExpanded = canExpand && expandedBranches;
   const primaryChoices = canExpand ? choices.slice(0,collapsedBranchCount) : choices;
@@ -282,7 +294,9 @@ export default function Landing() {
       className={option.name ? 'choice university-choice' : option.key === 'anna-university' ? 'choice anna-choice' : 'choice'}
       data-university={option.name ? option.id : undefined}
       data-revealed-branch={revealed ? '' : undefined}
-      label={option.name ? `${option.label}, ${option.name}, ${option.state}` : option.label}
+      label={(option.name ? `${option.label}, ${option.name}, ${option.state}` : option.label) + (option.completed ? ', completed archive' : '')}
+      title={option.completed ? 'Completed archive — click to view' : undefined}
+      data-completed={option.completed ? '' : undefined}
       isDisabled={option.unavailable} variant="secondary"
       href={option.href || (option.next && pickerUrl(option.next))}
       aria-current={choosingVariant && option.key===branch ? 'true' : undefined}
@@ -325,14 +339,19 @@ export default function Landing() {
                 <PickerExamTypes value={mode} options={examTypes}
                   onChange={value=>updateStep({...scope,cycle:cycle.id,mode:value},null)}/>
               </Suspense>}
-            {schemePicker?.options.length > 1 && !loading && !error &&
+            {schemeOptions?.length > 1 && !loading && !error &&
               <Suspense fallback={<VStack className="picker-exam-types" aria-hidden="true"/>}>
-                <PickerExamTypes label="Scheme" value={schemePicker.scheme} options={schemePicker.options}
+                <PickerExamTypes label="Scheme" value={schemePicker.scheme} options={schemeOptions}
                   onChange={scheme=>updateStep({...scope,cycle:cycle.id,mode,semester,scheme},null)}/>
               </Suspense>}
             {choosingVariant && isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" hAlign="center">
               {variants.map((option,index)=><Button key={option.path} ref={index===0 ? variantSelector : undefined}
-                variant="secondary" size="sm" label={option.label} href={option.path+'/'}/>)}
+                variant="secondary" size="sm" data-completed={option.completed ? '' : undefined}
+                label={option.label + (option.completed ? ', completed archive' : '')}
+                title={option.completed ? 'Completed archive — click to view' : undefined}
+                href={option.path+'/'}>
+                <Text type="inherit">{option.label}</Text>
+              </Button>)}
             </HStack>}
             {choosingVariant && !isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" vAlign="end" hAlign="center">
               <label className="picker-field">

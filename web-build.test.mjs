@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, pickerBreadcrumbs, timetableBreadcrumbs, applicableSchedules} from './selection.mjs';
-import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
+import {dateKey, examDateTime, nextExam, allTimetableRows, scheduleCompletion, formatExamDate} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
 import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
@@ -41,10 +41,11 @@ for (const name of fs.readdirSync('dist',{recursive:true}).filter(name=>name.end
   }
   const footers = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)];
   assert.equal(footers.length,1,name);
+  const expectedReport = html.includes('data-page="timetable"') ? reportUrl('/'+name.replaceAll('\\','/').slice(0,-'index.html'.length)) : '/report/';
   assert.deepEqual([...footers[0][1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([,href,label])=>[href,label]),[
     ['/about/','About'],
     ['/timetables/','Timetable directory'],
-    ['/report/','Report an issue'],
+    [expectedReport,'Report an issue'],
     ['/privacy/','Privacy'],
   ],name);
   assert.doesNotMatch(footers[0][1],/github/i,name);
@@ -74,12 +75,15 @@ for (const {id} of PICKER_UNIVERSITIES) {
   const index = json('data/' + id + '/index.json');
   const semesters = [...new Set(index.map(entry=>entry.semester))].sort((a,b)=>a-b);
   const metadata = json('data/' + id + '/picker.json');
+  assert.equal(Boolean(metadata.completed),index.length>0 && index.every(entry=>scheduleCompletion(allTimetableRows(json('data'+entry.path+'.json'))).completed),id);
+  const homeCompleted = new Set((home.match(/data-completed-universities="([^"]*)"/)?.[1] || '').split(/\s+/).filter(Boolean));
+  assert.equal(homeCompleted.has(id),Boolean(metadata.completed),id);
   const context = pickerContext(metadata);
   if (id==='ktu') {
     const current = semesterPickerContext(metadata,{},'supplementary','Supply Exams');
     assert.equal(current.mode,'regular');
     assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
-    assert.deepEqual(current.semesters,[3,5,7]);
+    assert.deepEqual(current.semesters,[1,3,5,7]);
     assert.equal(current.examTypes[1].disabled,false);
     const supply = semesterPickerContext(metadata,{mode:'supplementary'},'supplementary','Supply Exams');
     assert.deepEqual(supply.displaySemesters,[1,2,3,4,5,6,7,8]);
@@ -98,11 +102,13 @@ for (const {id} of PICKER_UNIVERSITIES) {
     const current = vtuPickerContext(metadata,{});
     assert.equal(current.mode,'regular');
     assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
-    assert.deepEqual(current.semesters,[7]);
-    assert.equal(current.examTypes.find(option=>option.value==='arrear').disabled,true);
-    assert.equal(vtuPickerContext(metadata,{mode:'arrear'}).mode,'regular');
+    assert.deepEqual(current.semesters,[3,5,7]);
+    assert.equal(current.examTypes.find(option=>option.value==='arrear').disabled,false);
+    assert.deepEqual(vtuPickerContext(metadata,{mode:'arrear'}).semesters,[4,6]);
     const fixture = {cycles:[{id:'fixture',modes:{regular:[7],arrear:[4,6]}}]};
     assert.deepEqual(vtuPickerContext(fixture,{mode:'arrear'}).semesters,[4,6]);
+    const regularOnly = {cycles:[{id:'fixture',modes:{regular:[7]}}]};
+    assert.equal(vtuPickerContext(regularOnly,{mode:'arrear'}).mode,'regular');
   }
   if (id==='anna-university') {
     assert.equal(context.cycle.id,'nov-dec-2026');
@@ -112,11 +118,27 @@ for (const {id} of PICKER_UNIVERSITIES) {
   }
   for (const semester of semesters) {
     const picker = json('data/' + id + '/s' + semester + '/picker.json');
-    const disclosure = new RegExp('<details id="'+id+'-s'+semester+'" name="'+id+'-semesters">([\\s\\S]*?)</details>').exec(directory)?.[1];
+    const disclosure = new RegExp('<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"(?: data-completed)?>([\\s\\S]*?)</details>').exec(directory)?.[1];
     assert.ok(disclosure?.includes(picker.length+' '+(picker.length===1?'timetable':'timetables')+'</span>'));
     assert.deepEqual([...disclosure.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href).sort(),
       picker.map(({path})=>path+'/').sort());
     assert.deepEqual(picker.map(entry=>entry.path), index.filter(entry=>entry.semester===semester).map(entry=>entry.path));
+    const groupStates = [...disclosure.matchAll(/<section class="directory-group"( data-completed)?>/g)].map(([,done])=>Boolean(done));
+    assert.deepEqual(groupStates,[...groupStates].sort((a,b)=>Number(a)-Number(b)),'Active directory groups must precede completed ones');
+    const summaryDone = disclosure.includes('<summary><span>Semester '+semester+' <span class="status-tag">Completed</span></span>');
+    const innerGroupTags = (disclosure.match(/<section class="directory-group"[^>]*>[\s\S]*?<span class="status-tag">Completed<\/span>/g) || []).length;
+    if (summaryDone) assert.equal(innerGroupTags,0,'Completed semester should not repeat Completed tag on inner groups: '+id+'-s'+semester);
+    for (const entry of picker) {
+      const status = scheduleCompletion(allTimetableRows(json('data'+entry.path+'.json')));
+      assert.equal(Boolean(entry.completed),status.completed,entry.path);
+      const page = file(entry.path.slice(1)+'/index.html');
+      assert.equal(page.includes('class="completed-notice"'),status.completed,entry.path);
+      if (status.completed) {
+        assert.ok(page.includes(formatExamDate(status.lastDate)),entry.path);
+        assert.ok(page.includes('href="/?university='+id+'"'),entry.path);
+        assert.ok(disclosure.includes('href="'+entry.path+'/" data-completed'),entry.path);
+      }
+    }
     if (id==='anna-university' && context.semesters.includes(semester)) {
       const regular = applicableSchedules(picker,context);
       assert.ok(regular.length>0 && regular.every(entry=>entry.curriculum===(semester<=3?'2025':'2021')));

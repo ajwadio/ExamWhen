@@ -115,6 +115,47 @@ body{
 .published-crumbs>ol{gap:.375rem;margin:0;padding:0;list-style:none;font-size:.875rem}
 .published-crumbs li{display:flex;align-items:center;gap:.375rem}
 .published-crumbs [aria-current="page"]{font-weight:600}
+.published-meta{margin:.25rem 0 .75rem;color:var(--color-text-secondary,GrayText);font-size:.9375rem}
+.published .source-details{margin-block:.5rem 1rem}
+.published .source-details summary{
+  display:inline-flex;align-items:center;gap:var(--spacing-2,.5rem);list-style:none;cursor:pointer;
+  min-block-size:2rem;padding:var(--spacing-1,.25rem) var(--spacing-2,.5rem);border-radius:var(--radius-element,.625rem);
+  font-size:.8125rem;color:var(--color-text-secondary,GrayText)
+}
+.published .source-details summary::-webkit-details-marker{display:none}
+.published .source-details summary::after{
+  content:"";inline-size:.45rem;block-size:.45rem;margin-inline:.1rem;
+  border:solid currentColor;border-width:0 thin thin 0;transform:rotate(-45deg)
+}
+.published .source-details[open] summary::after{transform:translateY(-.1rem) rotate(45deg)}
+@media(hover:hover){.published .source-details summary:hover{background:var(--color-overlay-hover,transparent);color:var(--color-text-primary,CanvasText)}}
+.published .source-notice-count{
+  display:inline-block;margin-inline-start:var(--spacing-2,.5rem);padding:0 var(--spacing-2,.5rem);
+  border-radius:9999px;background:var(--color-background-gray,Canvas);color:var(--color-text-gray,CanvasText);
+  font-size:.75rem;font-weight:500;line-height:1.5;vertical-align:middle
+}
+.published .source-details-panel{
+  box-sizing:border-box;width:100%;
+  margin-block-start:var(--spacing-2,.5rem);padding:var(--spacing-3,.75rem) var(--spacing-4,1rem);
+  border:thin solid var(--color-border,GrayText);border-radius:var(--radius-container,.75rem);
+  background:var(--color-background-surface,Canvas);font-size:.8125rem;color:var(--color-text-secondary,GrayText)
+}
+.published .source-details-panel p{margin:0}
+.published .source-details-panel p+p{margin-block-start:var(--spacing-2,.5rem)}
+.published .source-details-panel a{color:inherit;text-underline-offset:.15em}
+.published .source-footer{margin-block:var(--spacing-6,1.5rem) 0;padding-block-start:var(--spacing-4,1rem);border-block-start:thin solid var(--color-border,GrayText)}
+.published a.source-button{
+  box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--spacing-2,.5rem);
+  min-block-size:2rem;padding:var(--spacing-1,.25rem) var(--spacing-3,.75rem);
+  border:thin solid var(--color-border,GrayText);border-radius:var(--radius-element,.625rem);
+  background:var(--color-background-surface,Canvas);color:var(--color-text-primary,CanvasText);
+  font-size:.875rem;font-weight:500;text-decoration:none
+}
+.published a.source-button svg{inline-size:1rem;block-size:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.published a.source-button:hover{background:var(--color-overlay-hover,transparent)}}
+@media(pointer:coarse){
+  .published .source-details summary,.published a.source-button{min-block-size:2.75rem}
+}
 @media(pointer:coarse){
   .picker-breadcrumbs a,.published .published-crumbs a{
     display:inline-flex;align-items:center;justify-content:center;min-block-size:2.75rem;min-inline-size:2.75rem;
@@ -173,6 +214,35 @@ body{
 .directory-semesters details[open] summary::after{transform:translateY(.125rem) rotate(225deg)}
 .directory-semesters details[open] summary{background:var(--color-overlay-hover,transparent)}
 .directory-count,.directory-group h3 span,.published .directory-group p{color:var(--color-text-secondary,GrayText);font-size:.875rem;font-weight:400}
+.status-tag{
+  display:inline-block;margin-inline-start:var(--spacing-2,.5rem);padding:.1rem .45rem;
+  border:thin solid var(--color-border,GrayText);border-radius:var(--radius-element,.75rem);
+  background:var(--color-background-muted,Canvas);color:var(--color-text-secondary,GrayText);
+  font-size:.75rem;font-weight:500;line-height:1.4;vertical-align:middle
+}
+.directory-semesters details[data-completed] summary,.directory-group[data-completed] h3,.published .directory-branches a[data-completed]{
+  color:var(--color-text-secondary,GrayText)
+}
+.published .directory-branches a[data-completed]{
+  background:var(--color-background-muted,Canvas);border-style:dashed;
+  border-color:var(--color-border-emphasized,GrayText)
+}
+.published .directory-branches a[data-completed]:focus-visible{
+  background:var(--color-background-surface,Canvas);color:var(--color-text-primary,CanvasText)
+}
+@media(hover:hover){
+  .published .directory-branches a[data-completed]:hover{
+    background:var(--color-background-surface,Canvas);color:var(--color-text-primary,CanvasText)
+  }
+}
+.completed-notice{
+  margin-block:var(--spacing-4,1rem);padding:var(--spacing-3,.75rem) var(--spacing-4,1rem);
+  border:thin solid var(--color-border,GrayText);border-radius:var(--radius-element,.75rem);
+  background:var(--color-background-muted,Canvas);color:var(--color-text-secondary,GrayText)
+}
+.completed-notice p{margin:0}
+.completed-notice p+p{margin-block-start:var(--spacing-1,.25rem)}
+.completed-notice strong,.completed-notice a{color:var(--color-text-primary,CanvasText)}
 .directory-group{margin-inline:var(--spacing-4,1rem);padding-block:var(--spacing-4,1rem)}
 .directory-group+.directory-group{border-block-start:thin solid var(--color-border,GrayText)}
 .published .directory-group h3{
@@ -226,5 +296,5 @@ body{
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:120ms}
 }
-@media print{.theme-toggle,.enhancement-status,.published nav,.published .published-note{display:none!important}.published{padding:0;color:black}.published>:first-child{padding-inline-end:0}.published tr{break-inside:avoid}}
+@media print{.theme-toggle,.enhancement-status,.published nav,.published .published-note,.published .source-footer,.published .source-details{display:none!important}.published{padding:0;color:black}.published>:first-child{padding-inline-end:0}.published tr{break-inside:avoid}}
 @media print{body{display:block;min-block-size:0}.site-header,.site-footer{display:none!important}}

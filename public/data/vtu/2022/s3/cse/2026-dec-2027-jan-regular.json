@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 3,
+  "branch": {
+    "id": "cse",
+    "label": "CSE",
+    "name": "Computer Science and Engineering",
+    "programmeCode": "CS"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ]
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42347/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "revised",
+    "documentDate": "2026-12-22",
+    "publishedOn": "2026-12-01",
+    "revisedOn": "2026-12-22",
+    "supersedes": "https://vtu.ac.in/2026/12/42178/",
+    "history": [
+      {
+        "kind": "revision",
+        "url": "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_15JanHol_D26J27.pdf",
+        "noticeUrl": "https://vtu.ac.in/2026/12/42347/",
+        "sha256": "e134a626a3c0a654e273d433fe827daf5650b7c9834a2ca07f357d29f04fbf5a",
+        "documentDate": "2026-12-22",
+        "label": "15 January 2027 holiday reschedule (Ref 1587): moved to 30 January 2027"
+      }
+    ],
+    "examCategory": "regular",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 and 15 Jan 2027 holiday reschedule circular Ref 1587 visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BCS301",
+      "code": "BCS301",
+      "name": "Mathematics for Computer Science",
+      "slot": "301",
+      "date": "2027-01-04",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "PCC/BSC"
+    },
+    {
+      "id": "BCS302",
+      "code": "BCS302",
+      "name": "Digital Design & Computer Organization",
+      "slot": "302",
+      "date": "2027-01-08",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCS303",
+      "code": "BCS303",
+      "name": "Operating Systems",
+      "slot": "303",
+      "date": "2027-01-12",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCS304",
+      "code": "BCS304",
+      "name": "Data Structures and Applications",
+      "slot": "304",
+      "date": "2027-01-30",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3,
+        1
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "PCC",
+      "previousDate": "2027-01-15",
+      "rescheduledBy": "https://vtu.ac.in/2026/12/42347/"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "esc",
+      "label": "ESC / ETC / PLC elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCS306A",
+          "code": "BCS306A",
+          "name": "Object Oriented Programming with Java",
+          "slot": "306",
+          "date": "2027-01-19",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BCS306B",
+          "code": "BCS306B",
+          "name": "Object Oriented Programming with C++",
+          "slot": "306",
+          "date": "2027-01-19",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "ESC"
+        }
+      ]
+    },
+    {
+      "id": "aec",
+      "label": "AEC / SEC course",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCSL358A",
+          "code": "BCSL358A",
+          "name": "Data Analytics with Excel",
+          "slot": "358",
+          "date": "2027-01-06",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCSL358B",
+          "code": "BCSL358B",
+          "name": "R Programming",
+          "slot": "358",
+          "date": "2027-01-06",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCSL358C",
+          "code": "BCSL358C",
+          "name": "Project Management with Git",
+          "slot": "358",
+          "date": "2027-01-06",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCSL358D",
+          "code": "BCSL358D",
+          "name": "Data Visualization with Python",
+          "slot": "358",
+          "date": "2027-01-06",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "AEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 3 theory papers. The 304 paper originally scheduled for 15 January 2027 is rescheduled to 30 January 2027 (Saturday) due to the Makara Sankranti holiday (VTU Circular Ref 1587). Confirm registered ESC/ETC/PLC and AEC/SEC course codes with your college.",
+  "additionalNotices": [],
+  "unresolved": []
+}

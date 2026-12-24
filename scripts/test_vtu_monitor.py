@@ -114,6 +114,32 @@ class MonitorTests(TestCase):
                 self.assertEqual(len(list(review.glob("*.json"))),2)
                 self.assertTrue(any(json.loads(p.read_text())["previousSha256"] for p in review.glob("*.json")))
 
+    def test_relevant_handles_hyphenated_timetable_and_reschedule(self):
+        self.assertTrue(monitor.relevant("Revised Time-Table for B.E./B.Tech. Dec.2026/Jan.2027"))
+        self.assertTrue(monitor.relevant("Rescheduling of UG/PG Examinations scheduled on 15/01/2027"))
+        self.assertTrue(monitor.relevant("Postponement of B.E. Examinations"))
+        self.assertTrue(monitor.relevant("Corrigendum for UG Examination scheduled on 15/01/2027"))
+        self.assertFalse(monitor.relevant("Rescheduling of MBA Examinations"))
+
+    def test_gemini_failure_falls_back_without_failing_run(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            state, review = folder/"state.json", folder/"review"
+            def fetch(url):
+                return FEED if url.endswith("feed/") else b"%PDF-mocked"
+            with patch.object(monitor,"fetch",side_effect=fetch), patch.object(monitor.delay,"sleep"), patch.object(
+                monitor,"load_json",side_effect=lambda path,fallback:
+                    json.loads(path.read_text()) if path != Path("scripts/vtu-seed.json") and path.exists() else fallback
+            ), patch.object(monitor,"parsed_pdf",return_value=[""]), patch.object(
+                monitor,"local_setting",side_effect=lambda key,default=None: "placeholder" if key=="GEMINI_API_KEY" else default
+            ), patch.object(monitor,"gemini",side_effect=TimeoutError("timed out")):
+                self.assertFalse(monitor.monitor(state,review,2,True))
+            docs = list(json.loads(state.read_text())["documents"].values())
+            self.assertEqual(docs[0]["status"],"needs-ai-or-manual-transcription")
+            reviews = list(review.glob("*.json"))
+            self.assertEqual(len(reviews),1)
+            self.assertEqual(json.loads(reviews[0].read_text())["status"],"needs-ai-or-manual-transcription")
+
 
 if __name__ == "__main__":
     main()

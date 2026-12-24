@@ -120,7 +120,7 @@ def vtu_exam_category(title):
 
 def relevant(title):
     undergraduate = re.search(r"\b(?:UG|B\.?\s*(?:E|Tech)|undergraduate|SUMMER\s*[/–-]\s*MAKEUP)\b", title, re.I)
-    return bool(undergraduate and (re.search(r"\b(?:time\s*table|(?:exam|examination) schedule)\b", title, re.I)
+    return bool(undergraduate and (re.search(r"\b(?:time[\s-]*table|(?:exam|examination) schedule|reschedul\w*|postpon\w*|corrigendum)\b", title, re.I)
                                    or vtu_exam_category(title) == "on-demand"))
 
 
@@ -556,10 +556,15 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                 if not extracted:
                     key = local_setting("GEMINI_API_KEY") if ai else None
                     if key:
-                        extracted = gemini(pdf,key,local_setting("GEMINI_MODEL",MODEL),university.upper())
-                        if not extracted:
-                            raise ValueError("No timetable rows in model transcription")
-                        status = "model-transcription"
+                        try:
+                            extracted = gemini(pdf,key,local_setting("GEMINI_MODEL",MODEL),university.upper())
+                            if not extracted:
+                                raise ValueError("No timetable rows in model transcription")
+                            status = "model-transcription"
+                        except Exception as error:
+                            print(f"::warning::notice {identity}, PDF {doc_id}: model transcription failed ({type(error).__name__}); falling back to manual review")
+                            extracted = []
+                            status = "needs-ai-or-manual-transcription"
                     else:
                         status = "needs-ai-or-manual-transcription"
                 valid = validate_rows(extracted,page_count)

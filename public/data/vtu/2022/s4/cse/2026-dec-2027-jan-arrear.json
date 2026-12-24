@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 4,
+  "branch": {
+    "id": "cse",
+    "label": "CSE",
+    "name": "Computer Science and Engineering",
+    "programmeCode": "CS"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-arrear",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "arrear"
+    ]
+  },
+  "selectionMode": "arrear",
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "arrear",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BCS401",
+      "code": "BCS401",
+      "name": "Analysis & Design of Algorithms",
+      "slot": "401",
+      "date": "2027-01-05",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "PCC/BSC"
+    },
+    {
+      "id": "BCS402",
+      "code": "BCS402",
+      "name": "Microcontrollers",
+      "slot": "402",
+      "date": "2027-01-07",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCS403",
+      "code": "BCS403",
+      "name": "Database Management Systems",
+      "slot": "403",
+      "date": "2027-01-13",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BBOC407",
+      "code": "BBOC407",
+      "name": "Biology for Computer Engineers",
+      "slot": "407",
+      "date": "2027-01-28",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "BSC"
+    },
+    {
+      "id": "BUHK408",
+      "code": "BUHK408",
+      "name": "Universal Human Values Course",
+      "slot": "408",
+      "date": "2027-01-20",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "UHV"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "esc",
+      "label": "ESC / ETC / PLC elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCS405A",
+          "code": "BCS405A",
+          "name": "Discrete Mathematical Structures",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BCS405B",
+          "code": "BCS405B",
+          "name": "Graph Theory",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BCS405C",
+          "code": "BCS405C",
+          "name": "Optimization Technique",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BCS405D",
+          "code": "BCS405D",
+          "name": "Linear Algebra",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        }
+      ]
+    },
+    {
+      "id": "aec",
+      "label": "AEC / SEC course",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCS456A",
+          "code": "BCS456A",
+          "name": "Green IT and Sustainability",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCS456B",
+          "code": "BCS456B",
+          "name": "Capacity Planning for IT",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCS456C",
+          "code": "BCS456C",
+          "name": "UI/UX",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCSL456D",
+          "code": "BCSL456D",
+          "name": "Technical Writing using LaTeX",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38csesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 4 backlog (arrear) theory papers. Select only the papers you have registered for; confirm ESC/ETC/PLC and AEC/SEC course codes with your college.",
+  "additionalNotices": [],
+  "unresolved": []
+}

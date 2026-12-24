@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 6,
+  "branch": {
+    "id": "aiml",
+    "label": "AIML",
+    "name": "Artificial Intelligence and Machine Learning",
+    "programmeCode": "AI"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-arrear",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "arrear"
+    ]
+  },
+  "selectionMode": "arrear",
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "arrear",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BAI601",
+      "code": "BAI601",
+      "name": "Natural Language Processing",
+      "slot": "601",
+      "date": "2027-01-21",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+        "page": 7
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BAI602",
+      "code": "BAI602",
+      "name": "Machine Learning-I",
+      "slot": "602",
+      "date": "2027-01-27",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+        "page": 7
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BAI613A",
+          "code": "BAI613A",
+          "name": "Human-Centred AI",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 7
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCS613A",
+          "code": "BCS613A",
+          "name": "Blockchain Technology",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 7
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BIS613D",
+          "code": "BIS613D",
+          "name": "Cloud Computing and Security",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 7
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BAI613D",
+          "code": "BAI613D",
+          "name": "Time Series Analysis",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 7
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    },
+    {
+      "id": "aec",
+      "label": "AEC / SDC course",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCGL657A",
+          "code": "BCGL657A",
+          "name": "Mobile Application Development with Flutter",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 8
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BADL657B",
+          "code": "BADL657B",
+          "name": "UI/UX",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 8
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BAIL657C",
+          "code": "BAIL657C",
+          "name": "Generative AI",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 8
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCSL657D",
+          "code": "BCSL657D",
+          "name": "DevOps",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+            "page": 8
+          },
+          "courseCategory": "AEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 6 backlog (arrear) theory papers. Select only registered papers; the 3 February open elective requires your registered course code from another department.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2027-02-03",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "pattern": "B**654*",
+      "slot": "654",
+      "sourcePages": [
+        3
+      ]
+    }
+  ]
+}

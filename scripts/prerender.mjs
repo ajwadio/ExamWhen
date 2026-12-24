@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {BRANCHES, PICKER_UNIVERSITIES, examModeLabels, universityNames, pickerUrl, timetableScope, timetableBreadcrumbs} from '../selection.mjs';
-import {examDateTime, parseRoute, validateTimetable, isSlotBased, slotBasedNotice, timetableIdentity, officialDate, verifiedOn} from '../timetable-data.mjs';
+import {examDateTime, parseRoute, validateTimetable, isSlotBased, slotBasedNotice, choiceCaveats, activeNoticeCount, timetableIdentity, officialDate, verifiedOn, allTimetableRows, scheduleCompletion, formatExamDate} from '../timetable-data.mjs';
 import {isPublishedVtu} from '../vtu-picker.mjs';
 import {reportEndpoint, reportSubject, reportMessageLimit, reportPrivacyNote, reportUrl, reportPath} from '../report.mjs';
 import ktu from '../public/data/ktu/index.json' with {type:'json'};
@@ -16,8 +16,8 @@ import {examwhenTheme} from '../examwhen.js';
 import {timetableTheme} from '../timetable.js';
 
 const {site,preview} = buildTarget(process.env,process.argv.includes('--production'));
-const shellTokens = ['--color-background-body','--color-background-surface','--color-text-primary','--color-text-secondary',
-  '--color-text-accent','--color-border','--color-overlay-hover','--color-overlay-pressed','--radius-element','--font-family-body'];
+const shellTokens = ['--color-background-body','--color-background-surface','--color-background-muted','--color-background-gray','--color-text-primary','--color-text-secondary',
+  '--color-text-accent','--color-text-gray','--color-border','--color-overlay-hover','--color-overlay-pressed','--radius-element','--radius-container','--font-family-body'];
 const themeRule = (selector, theme) => `${selector}{${shellTokens.map(key=>key+':'+theme.tokens[key]).join(';')}}`;
 const publishedStyles = fs.readFileSync('public/published.css','utf8')+'\n'+[
   themeRule(':root[data-shell="support"]:not([data-astryx-theme])',examwhenTheme),
@@ -39,6 +39,9 @@ const publishedVtu = vtu.filter(entry => {
 const catalogues = {ktu, vtu: publishedVtu, 'anna-university': annaUniversity};
 const routes = PICKER_UNIVERSITIES.flatMap(({id})=>catalogues[id].map(entry=>entry.path));
 const datasets = new Map(routes.map(route=>[route,loadData(route)]));
+const buildNow = Date.now();
+const routeStatus = new Map(routes.map(route=>[route,scheduleCompletion(allTimetableRows(datasets.get(route)),buildNow)]));
+const completedUniversities = PICKER_UNIVERSITIES.filter(({id})=>catalogues[id].length && catalogues[id].every(entry=>routeStatus.get(entry.path).completed)).map(({id})=>id);
 const cycleSettings = {ktu:ktuCycles,vtu:vtuCycles};
 const currentCycles = {'anna-university':'nov-dec-2026', ktu:ktuCycles.defaultCycle, vtu:vtuCycles.defaultCycle};
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
@@ -74,7 +77,10 @@ function renderPage(address, type, title, description, body, schema) {
   if (!template.includes('<main id="published"')) throw Error('Missing fallback mount point');
   let html = template.replace(/<meta name="description"[^>]*>\s*<title>[^<]*<\/title>/, () => metadata)
     .replace(/<main id="published"[\s\S]*?<\/main>/, () =>
-      '<main id="published" class="published" data-page="' + type + '">' + body + '</main>');
+      '<main id="published" class="published" data-page="' + type + '"' +
+      (type==='landing' && completedUniversities.length ? ' data-completed-universities="' + escape(completedUniversities.join(' ')) + '"' : '') +
+      (type==='timetable' && routeStatus.get(address.replace(/\/$/,''))?.completed ? ' data-completed' : '') +
+      '>' + body + '</main>');
   if (type !== 'landing') {
     const timetable = type === 'timetable';
     html = html.replace('<html lang="en">','<html lang="en" data-shell="'+(timetable ? 'timetable' : 'support')+'">')
@@ -83,6 +89,10 @@ function renderPage(address, type, title, description, body, schema) {
         '<a class="site-wordmark" href="/" aria-label="ExamWhen? home">ExamWhen<em>?</em></a>'+
         '<div class="site-header-actions">'+(timetable ? '<span id="timetable-share-slot"></span>' : '')+
         toggle.replace(' theme-toggle--floating','')+'</div></div></header>');
+    if (timetable) {
+      html = html.replace('<a href="/report/">Report an issue</a>',
+        '<a href="'+escape(reportUrl(address.replace(/\/$/,'')))+'">Report an issue</a>');
+    }
   }
   if (type === 'info' || type === 'directory' || type==='error') html = html.replace(/<script type="module"[^>]*><\/script>/, '');
   writeFile(documentPath(address), html);
@@ -91,10 +101,12 @@ function renderPage(address, type, title, description, body, schema) {
 const staticFiles = new Set(['/_headers','/favicon.png',shareCard]);
 for (const route of routes) {
   staticFiles.add('/data'+route+'.json');
-  const archive = datasets.get(route).source.archivedPdf;
-  if (archive) {
-    if (!/^\/sources\/[a-z0-9/-]+\.pdf$/i.test(archive)) throw Error('Invalid public source PDF: '+archive);
-    staticFiles.add(archive);
+  const data = datasets.get(route);
+  for (const candidate of [data.source.archivedPdf, data.source.noticeUrl, ...(data.unresolved || []).map(row => row.noticeUrl)]) {
+    if (candidate?.startsWith('/sources/')) {
+      if (!/^\/sources\/[a-z0-9/-]+\.pdf$/i.test(candidate)) throw Error('Invalid public source PDF: '+candidate);
+      staticFiles.add(candidate);
+    }
   }
 }
 for (const {id} of PICKER_UNIVERSITIES) {
@@ -118,12 +130,15 @@ function directorySemester(id, semester, entries) {
   });
   const groups = Object.values(calendars).map(entries=>{
     const data = datasets.get(entries[0].path);
-    const firstExam = entries.flatMap(({path})=>datasets.get(path).exams.map(exam=>exam.date)).sort()[0] || '';
-    return {entries,data,firstExam,mode:timetableScope(data).mode};
-  }).sort((a,b)=>b.data.scheme.localeCompare(a.data.scheme,'en',{numeric:true}) ||
+    const firstExam = entries.flatMap(({path})=>allTimetableRows(datasets.get(path)).map(exam=>exam.date)).sort()[0] || '';
+    const completed = entries.every(({path})=>routeStatus.get(path).completed);
+    return {entries,data,firstExam,mode:timetableScope(data).mode,completed};
+  }).sort((a,b)=>Number(a.completed)-Number(b.completed) ||
+    b.data.scheme.localeCompare(a.data.scheme,'en',{numeric:true}) ||
     Number(b.mode==='regular')-Number(a.mode==='regular') ||
     a.firstExam.localeCompare(b.firstExam) || a.data.cycle.id.localeCompare(b.data.cycle.id));
-  const content = groups.map(({entries,data,mode})=>{
+  const allCompleted = groups.length > 0 && groups.every(group=>group.completed);
+  const content = groups.map(({entries,data,mode,completed})=>{
     const type = id==='vtu' && mode==='arrear' ? 'Backlogs' : examModeLabels[mode] || 'Exams';
     const scheme = data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme';
     const links = entries.toSorted((a,b)=>{
@@ -131,14 +146,16 @@ function directorySemester(id, semester, entries) {
       return branchOrder(a)-branchOrder(b) || a.branch.localeCompare(b.branch);
     }).map(({path})=>{
       const {label,name} = datasets.get(path).branch;
-      return '<li><a href="'+escape(path)+'/"'+(label===name ? '' : ' aria-label="'+escape(label+' · '+name)+'"')+
+      const done = routeStatus.get(path).completed;
+      const aria = [label!==name && label+' · '+name, done && 'Completed'].filter(Boolean).join(' · ');
+      return '<li><a href="'+escape(path)+'/"'+(done ? ' data-completed' : '')+(aria ? ' aria-label="'+escape(aria)+'"' : '')+
         '>'+escape(label)+'</a></li>';
     });
-    return '<section class="directory-group"><h3>'+escape(scheme)+'<span>'+escape(data.cycle.label)+'</span></h3>'+
-      '<p>'+escape(type)+'</p><ul class="directory-branches">'+links.join('')+'</ul></section>';
+    return '<section class="directory-group"'+(completed ? ' data-completed' : '')+'><h3>'+escape(scheme)+'<span>'+escape(data.cycle.label)+'</span></h3>'+
+      '<p>'+escape(type)+(completed && !allCompleted ? ' <span class="status-tag">Completed</span>' : '')+'</p><ul class="directory-branches">'+links.join('')+'</ul></section>';
   });
-  return '<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"><summary><span>Semester '+semester+
-    '</span><span class="directory-count">'+entries.length+' '+(entries.length===1 ? 'timetable' : 'timetables')+
+  return '<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"'+(allCompleted ? ' data-completed' : '')+'><summary><span>Semester '+semester+
+    (allCompleted ? ' <span class="status-tag">Completed</span>' : '')+'</span><span class="directory-count">'+entries.length+' '+(entries.length===1 ? 'timetable' : 'timetables')+
     '</span></summary>'+content.join('')+'</details>';
 }
 
@@ -157,7 +174,20 @@ for (const university of PICKER_UNIVERSITIES) {
     const modes = cycles.get(cycle).modes;
     (modes[mode] ||= new Set()).add(entry.semester);
   }
+  const byCycleMode = Object.groupBy(catalogue, entry=>{
+    const {cycle,mode} = timetableScope(datasets.get(entry.path));
+    return JSON.stringify([cycle,mode,entry.semester]);
+  });
+  const completedSemesters = {};
+  for (const entries of Object.values(byCycleMode)) {
+    if (!entries.every(entry=>routeStatus.get(entry.path).completed)) continue;
+    const {cycle,mode,semester} = timetableScope(datasets.get(entries[0].path));
+    if (cycle === currentCycles[id]) (completedSemesters[mode] ||= []).push(semester);
+  }
+  for (const list of Object.values(completedSemesters)) list.sort((a,b)=>a-b);
   const picker = {defaultCycle:cycles.has(currentCycles[id]) ? currentCycles[id] : null,
+    completed:catalogue.length>0 && catalogue.every(entry=>routeStatus.get(entry.path).completed),
+    completedSemesters,
     cycles:[...cycles.values()].map(cycle=>({...cycle,modes:Object.fromEntries(
       Object.entries(cycle.modes).map(([mode,available])=>[mode,[...available].sort((a,b)=>a-b)]))}))};
   writeFile('data/' + id + '/picker.json', JSON.stringify(picker));
@@ -166,8 +196,10 @@ for (const university of PICKER_UNIVERSITIES) {
     const compact = entries.map(entry => {
       const data = datasets.get(entry.path);
       const {cycle, mode} = timetableScope(data);
+      const {completed} = routeStatus.get(entry.path);
       return {branch:entry.branch,path:entry.path,label:entry.label,
-        branchLabel:entry.branchLabel || data.branch.label,branchName:data.branch.name,curriculum:data.scheme,cycle,mode};
+        branchLabel:entry.branchLabel || data.branch.label,branchName:data.branch.name,curriculum:data.scheme,cycle,mode,
+        ...(completed && {completed:true})};
     });
     const byBranch = Object.groupBy(compact, ({cycle,mode,branch,curriculum})=>
       [cycle,mode,branch,id==='ktu' ? curriculum : ''].join('/'));
@@ -233,56 +265,82 @@ for (const route of routes) {
   const data = datasets.get(route);
   const universityId = data.universityId || 'ktu';
   const mapped = isSlotBased(data);
-  const {title,description,heading,context} = timetableIdentity(data);
+  const {title,description,metaLine,universityLabel} = timetableIdentity(data);
   const publication = officialDate(data);
   const verified = verifiedOn(data);
+  const noticeCount = activeNoticeCount(data);
   const currentCycle = currentCycles[universityId];
   const archived = currentCycle && timetableScope(data).cycle!==currentCycle;
   const rows = [...data.exams, ...data.choiceGroups.flatMap(group=>group.options.map(row=>({...row,elective:group.label}))),
-    ...(data.unresolved || []).filter(row=>row.date)].sort((a,b)=>a.date.localeCompare(b.date));
-  const exams = rows.map(row => '<tr><td>' + dateTime(row.date) + '</td><th scope="row">' +
-    escape([row.code,row.name||row.label,row.elective].filter(Boolean).join(' · ')) + '</th><td>' +
-    (row.startTime ? dateTime(examDateTime(row.date,row.startTime),row.startTime) + '–' +
-      dateTime(examDateTime(row.date,row.endTime),row.endTime) : escape((mapped
-        ? [row.session==='FN' ? 'Forenoon' : 'Afternoon','Exact time pending']
-        : [row.session,'Time pending']).filter(Boolean).join(' · '))) +
-    '</td></tr>');
+    ...(data.unresolved || []).filter(row=>row.date || row.status==='postponed')]
+    .sort((a,b)=>Number(b.status==='postponed')-Number(a.status==='postponed') || (a.date||'9999-99-99').localeCompare(b.date||'9999-99-99'));
+  const exams = rows.map(row => row.status==='postponed'
+    ? '<tr><td>Postponed<br>Revised date TBA</td><th scope="row">' +
+      escape([row.pattern||row.code,row.label||row.name,row.slot && 'Slot '+row.slot].filter(Boolean).join(' · ')) +
+      (row.originalDate ? ' — Originally ' + dateTime(row.originalDate,formatExamDate(row.originalDate)) : ' — Postponed · revised date TBA') +
+      (row.noticeNumber ? ' · ' + (row.noticeUrl ? link(row.noticeUrl, row.noticeNumber + (row.noticeDate ? ' (' + formatExamDate(row.noticeDate) + ')' : '')) : escape(row.noticeNumber + (row.noticeDate ? ' (' + formatExamDate(row.noticeDate) + ')' : ''))) : '') +
+      '</th><td>' + escape(row.originalStartTime && row.originalEndTime ? row.originalStartTime+'–'+row.originalEndTime+' · Date TBA' : 'TBA') + '</td></tr>'
+    : '<tr><td>' + dateTime(row.date) + '</td><th scope="row">' +
+      escape([row.code,row.name||row.label,row.elective].filter(Boolean).join(' · ')) + '</th><td>' +
+      (row.startTime ? dateTime(examDateTime(row.date,row.startTime),row.startTime) + '–' +
+        dateTime(examDateTime(row.date,row.endTime),row.endTime) : escape((mapped
+          ? [row.session==='FN' ? 'Forenoon' : 'Afternoon','Exact time pending']
+          : [row.session,'Time pending']).filter(Boolean).join(' · '))) +
+      '</td></tr>');
   for (const notice of data.additionalNotices || []) {
     exams.push('<tr><td>' + dateTime(notice.startDate) + '–' + dateTime(notice.endDate) + '</td><th scope="row">' +
       escape(notice.title) + '</th><td>Possible date window · exact date and time unannounced</td></tr>');
   }
-  const pdf = data.source.url || data.source.archivedPdf;
+  const pdf = data.source.archivedPdf || data.source.url;
+  const primaryLabel = mapped ? 'Official exam calendar' : data.source.archivedPdf ? 'Source PDF (archived copy)' : 'Source PDF';
+  const primaryHref = mapped ? data.source.archivedPdf : pdf;
   const timingSource = data.source.sessionTiming?.manual || data.source.sessionTiming?.source;
-  const sources = [
-    data.source.noticeUrl && link(data.source.noticeUrl,'Official notice'),
-    pdf && (mapped ? link(data.source.archivedPdf,'Official exam calendar') : link(pdf, data.source.url ? 'Source PDF' : 'Source PDF (archived copy)')),
+  const secondarySources = [
+    !mapped && data.source.noticeUrl && link(data.source.noticeUrl,'Official notice'),
     mapped && link(data.curriculumSource.url+'#page='+data.curriculumSource.page,'Curriculum'),
     timingSource && link(timingSource.url+'#page='+timingSource.page,'Session timing rules'),
-    data.curriculumSource && data.choiceGroups.some(group=>group.kind==='open-elective') && link(data.curriculumSource,'Elective curriculum'),
+    !mapped && data.curriculumSource && data.choiceGroups.some(group=>group.kind==='open-elective') && link(data.curriculumSource,'Elective curriculum'),
     ...(data.universityId === 'anna-university' ? (data.source.history || []).map(entry =>
       link(entry.url, entry.kind === 'addition' ? 'Official addition' : 'Official amendment')) : []),
   ].filter(Boolean);
   const hasBranchPicker = branchPickerRoutes.has(route);
   const trail = timetableBreadcrumbs(data,hasBranchPicker);
-  const siblingDir = '/timetables/#'+universityId+'-s'+data.semester;
+  const status = routeStatus.get(route);
+  const completedNotice = status.completed ? '<section class="completed-notice" aria-label="Examination status"><p><strong>Completed</strong> — last exam held on '+
+    dateTime(status.lastDate,formatExamDate(status.lastDate))+'.</p><p>'+
+    link(pickerUrl({university:universityId}),'Browse '+universityLabel+' timetables')+'</p></section>' : '';
+  const sourceMeta = [
+    mapped ? '<strong>Slot-based timetable</strong> · '+escape(slotBasedNotice) : 'Detailed timetable',
+    publication && escape(publication.label)+' '+dateTime(publication.value),
+    verified && 'Last verified '+dateTime(verified),
+  ].filter(Boolean).join(' · ');
+  const noticeBadge = noticeCount > 0 ? ' <span class="source-notice-count">'+noticeCount+' '+(noticeCount===1?'notice':'notices')+'</span>' : '';
+  const notesText = data.coverageNote ? escape(data.coverageNote)
+    : 'Check official '+escape(universityLabel)+' notices and your hall ticket before reporting to the exam hall.';
+  const caveatsHtml = choiceCaveats(data).map(note=>'<p>'+escape(note)+'</p>').join('');
+  const externalSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>';
   renderPage(route + '/', 'timetable', title, description,
     '<nav class="published-crumbs" aria-label="Timetable path"' + (hasBranchPicker ? ' data-branch-picker' : '') +
     '><ol>' + trail.map(({label,step},index)=>'<li>' + (index ? '<span aria-hidden="true">›</span>' : '') +
       (index===trail.length-1 ? '<span aria-current="page">' + escape(label) + '</span>' : link(pickerUrl(step),label)) +
       '</li>').join('') + '</ol></nav>' +
-    '<nav class="published-links" aria-label="Timetable navigation">' +
-    (data.registeredPapersPath ? link(data.registeredPapersPath+'/', 'View all hall-ticket papers') : '') +
-    link(siblingDir,'Other S'+data.semester+' timetables') + link(reportUrl(route), 'Report an issue') + '</nav>' +
-    '<h1>' + escape(heading) + '</h1><p'+(archived ? ' data-archived-cycle' : '')+'>' + escape(context)+(archived ? ' · Archived cycle' : '')+'</p>'+
-    '<p>' + (mapped ? '<strong>Slot-based timetable</strong> · ' + escape(slotBasedNotice) : 'Based on the university’s detailed timetable.') +
-    (publication ? ' '+escape(publication.label)+' '+dateTime(publication.value)+'.' : '')+
-    (verified ? ' Last verified '+dateTime(verified)+'.' : '')+'</p>' +
-    (data.coverageNote ? '<p>' + escape(data.coverageNote) + '</p>' : '') +
+    '<h1>' + escape(data.branch.name) + '</h1>' +
+    '<p class="published-meta"'+(archived ? ' data-archived-cycle' : '')+'>' + escape(metaLine)+(archived ? ' · Archived' : '')+
+    (data.institutionScope==='affiliated-colleges' ? ' · Affiliated non-autonomous colleges' : '')+'</p>' +
+    '<details class="source-details"><summary><span>Details &amp; notes'+noticeBadge+'</span></summary>' +
+    '<div class="source-details-panel">' +
+    '<p>'+sourceMeta+'</p>' +
+    (secondarySources.length ? '<p class="published-links">'+secondarySources.join(' · ')+'</p>' : '') +
+    '<p>'+notesText+'</p>' +
+    caveatsHtml +
+    (data.registeredPapersPath ? '<p>'+link(data.registeredPapersPath+'/','View all hall-ticket papers')+'</p>' : '') +
+    '</div></details>' +
+    completedNotice +
     '<p class="published-note">This is the published listing. Personal filters and the live countdown require the interactive view.</p>' +
-    '<p class="published-links">' + sources.join('') + '</p>' +
     '<section class="published-table" aria-label="Published exams" tabindex="0"><table><caption>Published exam schedule</caption>' +
     '<thead><tr><th scope="col">Date</th><th scope="col">Course</th><th scope="col">Session (IST)</th></tr></thead><tbody>' +
-    exams.join('') + '</tbody></table></section>','WebPage');
+    exams.join('') + '</tbody></table></section>' +
+    (pdf ? '<p class="source-footer"><a class="source-button" href="'+escape(primaryHref)+'">'+externalSvg+'<span>'+escape(primaryLabel)+'</span></a></p>' : ''),'WebPage');
 }
 
 writeFile('robots.txt','User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n'+(site ? '\nSitemap: '+site+'/sitemap.xml\n' : ''));
