@@ -5,7 +5,7 @@
   "previousSha256": "d9749ebed080fc4332335fec01f17e1a19ae8038f07084af46cf5c5eb536640f",
   "classification": "final-candidate",
   "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-  "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+  "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
   "examCategory": "makeup",
   "notice": {
     "id": "41354",
@@ -33,7 +33,7 @@
     "localOnly": false,
     "classification": "final-candidate",
     "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-    "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+    "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
   },
   "status": "needs-ai-or-manual-transcription",
   "validation": "requires-source-review",
