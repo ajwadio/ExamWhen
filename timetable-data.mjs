@@ -99,6 +99,19 @@ export function nextExam(exams, now) {
   const today=dateKey(now);
   return exams.find(exam=>exam.endTime ? now<examEnd(exam) : exam.date>=today);
 }
+const completedDate = new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+export const formatExamDate = value => completedDate.format(Date.parse(value+'T00:00:00Z'));
+export const allTimetableRows = data => [
+  ...data.exams,
+  ...data.choiceGroups.flatMap(group=>group.options),
+  ...(data.unresolved || []).filter(row=>row.date),
+];
+export function scheduleCompletion(rows, now = Date.now()) {
+  if (!rows.length) return {completed:false,lastDate:null};
+  const today=dateKey(now);
+  const lastDate=rows.map(row=>row.date).sort().at(-1);
+  return {completed:rows.every(row=>row.endTime ? now>=examEnd(row) : row.date<today),lastDate};
+}
 export function examDaysAway(exam, now) {
   return Math.max(0,(Date.parse(exam.date+'T00:00:00Z')-Date.parse(dateKey(now)+'T00:00:00Z'))/86400000);
 }

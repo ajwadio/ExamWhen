@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import {PICKER_UNIVERSITIES, UNIVERSITIES, universityNames, pickerUrl, pickerContext, semesterPickerContext, timetableScope, pickerBreadcrumbs, timetableBreadcrumbs, applicableSchedules} from './selection.mjs';
-import {dateKey, examDateTime, nextExam} from './timetable-data.mjs';
+import {dateKey, examDateTime, nextExam, allTimetableRows, scheduleCompletion, formatExamDate} from './timetable-data.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
 import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
@@ -74,6 +74,9 @@ for (const {id} of PICKER_UNIVERSITIES) {
   const index = json('data/' + id + '/index.json');
   const semesters = [...new Set(index.map(entry=>entry.semester))].sort((a,b)=>a-b);
   const metadata = json('data/' + id + '/picker.json');
+  assert.equal(Boolean(metadata.completed),index.length>0 && index.every(entry=>scheduleCompletion(allTimetableRows(json('data'+entry.path+'.json'))).completed),id);
+  const homeCompleted = new Set((home.match(/data-completed-universities="([^"]*)"/)?.[1] || '').split(/\s+/).filter(Boolean));
+  assert.equal(homeCompleted.has(id),Boolean(metadata.completed),id);
   const context = pickerContext(metadata);
   if (id==='ktu') {
     const current = semesterPickerContext(metadata,{},'supplementary','Supply Exams');
@@ -112,11 +115,24 @@ for (const {id} of PICKER_UNIVERSITIES) {
   }
   for (const semester of semesters) {
     const picker = json('data/' + id + '/s' + semester + '/picker.json');
-    const disclosure = new RegExp('<details id="'+id+'-s'+semester+'" name="'+id+'-semesters">([\\s\\S]*?)</details>').exec(directory)?.[1];
+    const disclosure = new RegExp('<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"(?: data-completed)?>([\\s\\S]*?)</details>').exec(directory)?.[1];
     assert.ok(disclosure?.includes(picker.length+' '+(picker.length===1?'timetable':'timetables')+'</span>'));
     assert.deepEqual([...disclosure.matchAll(/<a href="([^"]+)"/g)].map(([,href])=>href).sort(),
       picker.map(({path})=>path+'/').sort());
     assert.deepEqual(picker.map(entry=>entry.path), index.filter(entry=>entry.semester===semester).map(entry=>entry.path));
+    const groupStates = [...disclosure.matchAll(/<section class="directory-group"( data-completed)?>/g)].map(([,done])=>Boolean(done));
+    assert.deepEqual(groupStates,[...groupStates].sort((a,b)=>Number(a)-Number(b)),'Active directory groups must precede completed ones');
+    for (const entry of picker) {
+      const status = scheduleCompletion(allTimetableRows(json('data'+entry.path+'.json')));
+      assert.equal(Boolean(entry.completed),status.completed,entry.path);
+      const page = file(entry.path.slice(1)+'/index.html');
+      assert.equal(page.includes('class="completed-notice"'),status.completed,entry.path);
+      if (status.completed) {
+        assert.ok(page.includes(formatExamDate(status.lastDate)),entry.path);
+        assert.ok(page.includes('href="/?university='+id+'"'),entry.path);
+        assert.ok(disclosure.includes('href="'+entry.path+'/" data-completed'),entry.path);
+      }
+    }
     if (id==='anna-university' && context.semesters.includes(semester)) {
       const regular = applicableSchedules(picker,context);
       assert.ok(regular.length>0 && regular.every(entry=>entry.curriculum===(semester<=3?'2025':'2021')));

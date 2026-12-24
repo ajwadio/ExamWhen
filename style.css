@@ -8,6 +8,8 @@ body{font-family:var(--font-family-body,system-ui);background:var(--color-backgr
 .share-fallback{display:grid;gap:var(--spacing-2);color:var(--color-text-secondary)}
 .share-fallback input{inline-size:min(100%,32rem);font:inherit;padding:var(--spacing-2);border:thin solid var(--color-border);border-radius:var(--radius-element)}
 .hero{padding:var(--spacing-8);border:thin solid var(--color-border);border-block-start:.2rem solid var(--timetable-accent);border-radius:var(--radius-container);background:var(--color-background-surface)}
+.hero[data-completed]{border-block-start-color:var(--color-border-emphasized,var(--color-border));background:var(--color-background-muted);color:var(--color-text-secondary)}
+.hero[data-completed] h2{color:var(--color-text-primary)}
 .hero h2{letter-spacing:-.025em}
 .timer{flex-shrink:0}
 .unit{position:relative;min-width:4rem}

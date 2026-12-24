@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {BRANCHES, PICKER_UNIVERSITIES, examModeLabels, universityNames, pickerUrl, timetableScope, timetableBreadcrumbs} from '../selection.mjs';
-import {examDateTime, parseRoute, validateTimetable, isSlotBased, slotBasedNotice, timetableIdentity, officialDate, verifiedOn} from '../timetable-data.mjs';
+import {examDateTime, parseRoute, validateTimetable, isSlotBased, slotBasedNotice, timetableIdentity, officialDate, verifiedOn, allTimetableRows, scheduleCompletion, formatExamDate} from '../timetable-data.mjs';
 import {isPublishedVtu} from '../vtu-picker.mjs';
 import {reportEndpoint, reportSubject, reportMessageLimit, reportPrivacyNote, reportUrl, reportPath} from '../report.mjs';
 import ktu from '../public/data/ktu/index.json' with {type:'json'};
@@ -16,7 +16,7 @@ import {examwhenTheme} from '../examwhen.js';
 import {timetableTheme} from '../timetable.js';
 
 const {site,preview} = buildTarget(process.env,process.argv.includes('--production'));
-const shellTokens = ['--color-background-body','--color-background-surface','--color-text-primary','--color-text-secondary',
+const shellTokens = ['--color-background-body','--color-background-surface','--color-background-muted','--color-text-primary','--color-text-secondary',
   '--color-text-accent','--color-border','--color-overlay-hover','--color-overlay-pressed','--radius-element','--font-family-body'];
 const themeRule = (selector, theme) => `${selector}{${shellTokens.map(key=>key+':'+theme.tokens[key]).join(';')}}`;
 const publishedStyles = fs.readFileSync('public/published.css','utf8')+'\n'+[
@@ -39,6 +39,9 @@ const publishedVtu = vtu.filter(entry => {
 const catalogues = {ktu, vtu: publishedVtu, 'anna-university': annaUniversity};
 const routes = PICKER_UNIVERSITIES.flatMap(({id})=>catalogues[id].map(entry=>entry.path));
 const datasets = new Map(routes.map(route=>[route,loadData(route)]));
+const buildNow = Date.now();
+const routeStatus = new Map(routes.map(route=>[route,scheduleCompletion(allTimetableRows(datasets.get(route)),buildNow)]));
+const completedUniversities = PICKER_UNIVERSITIES.filter(({id})=>catalogues[id].length && catalogues[id].every(entry=>routeStatus.get(entry.path).completed)).map(({id})=>id);
 const cycleSettings = {ktu:ktuCycles,vtu:vtuCycles};
 const currentCycles = {'anna-university':'nov-dec-2026', ktu:ktuCycles.defaultCycle, vtu:vtuCycles.defaultCycle};
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
@@ -74,7 +77,10 @@ function renderPage(address, type, title, description, body, schema) {
   if (!template.includes('<main id="published"')) throw Error('Missing fallback mount point');
   let html = template.replace(/<meta name="description"[^>]*>\s*<title>[^<]*<\/title>/, () => metadata)
     .replace(/<main id="published"[\s\S]*?<\/main>/, () =>
-      '<main id="published" class="published" data-page="' + type + '">' + body + '</main>');
+      '<main id="published" class="published" data-page="' + type + '"' +
+      (type==='landing' && completedUniversities.length ? ' data-completed-universities="' + escape(completedUniversities.join(' ')) + '"' : '') +
+      (type==='timetable' && routeStatus.get(address.replace(/\/$/,''))?.completed ? ' data-completed' : '') +
+      '>' + body + '</main>');
   if (type !== 'landing') {
     const timetable = type === 'timetable';
     html = html.replace('<html lang="en">','<html lang="en" data-shell="'+(timetable ? 'timetable' : 'support')+'">')
@@ -118,12 +124,15 @@ function directorySemester(id, semester, entries) {
   });
   const groups = Object.values(calendars).map(entries=>{
     const data = datasets.get(entries[0].path);
-    const firstExam = entries.flatMap(({path})=>datasets.get(path).exams.map(exam=>exam.date)).sort()[0] || '';
-    return {entries,data,firstExam,mode:timetableScope(data).mode};
-  }).sort((a,b)=>b.data.scheme.localeCompare(a.data.scheme,'en',{numeric:true}) ||
+    const firstExam = entries.flatMap(({path})=>allTimetableRows(datasets.get(path)).map(exam=>exam.date)).sort()[0] || '';
+    const completed = entries.every(({path})=>routeStatus.get(path).completed);
+    return {entries,data,firstExam,mode:timetableScope(data).mode,completed};
+  }).sort((a,b)=>Number(a.completed)-Number(b.completed) ||
+    b.data.scheme.localeCompare(a.data.scheme,'en',{numeric:true}) ||
     Number(b.mode==='regular')-Number(a.mode==='regular') ||
     a.firstExam.localeCompare(b.firstExam) || a.data.cycle.id.localeCompare(b.data.cycle.id));
-  const content = groups.map(({entries,data,mode})=>{
+  const allCompleted = groups.length > 0 && groups.every(group=>group.completed);
+  const content = groups.map(({entries,data,mode,completed})=>{
     const type = id==='vtu' && mode==='arrear' ? 'Backlogs' : examModeLabels[mode] || 'Exams';
     const scheme = data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme';
     const links = entries.toSorted((a,b)=>{
@@ -131,14 +140,16 @@ function directorySemester(id, semester, entries) {
       return branchOrder(a)-branchOrder(b) || a.branch.localeCompare(b.branch);
     }).map(({path})=>{
       const {label,name} = datasets.get(path).branch;
-      return '<li><a href="'+escape(path)+'/"'+(label===name ? '' : ' aria-label="'+escape(label+' · '+name)+'"')+
+      const done = routeStatus.get(path).completed;
+      const aria = [label!==name && label+' · '+name, done && 'Completed'].filter(Boolean).join(' · ');
+      return '<li><a href="'+escape(path)+'/"'+(done ? ' data-completed' : '')+(aria ? ' aria-label="'+escape(aria)+'"' : '')+
         '>'+escape(label)+'</a></li>';
     });
-    return '<section class="directory-group"><h3>'+escape(scheme)+'<span>'+escape(data.cycle.label)+'</span></h3>'+
-      '<p>'+escape(type)+'</p><ul class="directory-branches">'+links.join('')+'</ul></section>';
+    return '<section class="directory-group"'+(completed ? ' data-completed' : '')+'><h3>'+escape(scheme)+'<span>'+escape(data.cycle.label)+'</span></h3>'+
+      '<p>'+escape(type)+(completed ? ' <span class="status-tag">Completed</span>' : '')+'</p><ul class="directory-branches">'+links.join('')+'</ul></section>';
   });
-  return '<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"><summary><span>Semester '+semester+
-    '</span><span class="directory-count">'+entries.length+' '+(entries.length===1 ? 'timetable' : 'timetables')+
+  return '<details id="'+id+'-s'+semester+'" name="'+id+'-semesters"'+(allCompleted ? ' data-completed' : '')+'><summary><span>Semester '+semester+
+    (allCompleted ? ' <span class="status-tag">Completed</span>' : '')+'</span><span class="directory-count">'+entries.length+' '+(entries.length===1 ? 'timetable' : 'timetables')+
     '</span></summary>'+content.join('')+'</details>';
 }
 
@@ -157,7 +168,20 @@ for (const university of PICKER_UNIVERSITIES) {
     const modes = cycles.get(cycle).modes;
     (modes[mode] ||= new Set()).add(entry.semester);
   }
+  const byCycleMode = Object.groupBy(catalogue, entry=>{
+    const {cycle,mode} = timetableScope(datasets.get(entry.path));
+    return JSON.stringify([cycle,mode,entry.semester]);
+  });
+  const completedSemesters = {};
+  for (const entries of Object.values(byCycleMode)) {
+    if (!entries.every(entry=>routeStatus.get(entry.path).completed)) continue;
+    const {cycle,mode,semester} = timetableScope(datasets.get(entries[0].path));
+    if (cycle === currentCycles[id]) (completedSemesters[mode] ||= []).push(semester);
+  }
+  for (const list of Object.values(completedSemesters)) list.sort((a,b)=>a-b);
   const picker = {defaultCycle:cycles.has(currentCycles[id]) ? currentCycles[id] : null,
+    completed:catalogue.length>0 && catalogue.every(entry=>routeStatus.get(entry.path).completed),
+    completedSemesters,
     cycles:[...cycles.values()].map(cycle=>({...cycle,modes:Object.fromEntries(
       Object.entries(cycle.modes).map(([mode,available])=>[mode,[...available].sort((a,b)=>a-b)]))}))};
   writeFile('data/' + id + '/picker.json', JSON.stringify(picker));
@@ -166,8 +190,10 @@ for (const university of PICKER_UNIVERSITIES) {
     const compact = entries.map(entry => {
       const data = datasets.get(entry.path);
       const {cycle, mode} = timetableScope(data);
+      const {completed} = routeStatus.get(entry.path);
       return {branch:entry.branch,path:entry.path,label:entry.label,
-        branchLabel:entry.branchLabel || data.branch.label,branchName:data.branch.name,curriculum:data.scheme,cycle,mode};
+        branchLabel:entry.branchLabel || data.branch.label,branchName:data.branch.name,curriculum:data.scheme,cycle,mode,
+        ...(completed && {completed:true})};
     });
     const byBranch = Object.groupBy(compact, ({cycle,mode,branch,curriculum})=>
       [cycle,mode,branch,id==='ktu' ? curriculum : ''].join('/'));
@@ -265,6 +291,11 @@ for (const route of routes) {
   const hasBranchPicker = branchPickerRoutes.has(route);
   const trail = timetableBreadcrumbs(data,hasBranchPicker);
   const siblingDir = '/timetables/#'+universityId+'-s'+data.semester;
+  const status = routeStatus.get(route);
+  const universityLabel = PICKER_UNIVERSITIES.find(item=>item.id===universityId).label;
+  const completedNotice = status.completed ? '<section class="completed-notice" aria-label="Examination status"><p><strong>Completed</strong> — last exam held on '+
+    dateTime(status.lastDate,formatExamDate(status.lastDate))+'.</p><p>'+
+    link(pickerUrl({university:universityId}),'Browse '+universityLabel+' timetables')+'</p></section>' : '';
   renderPage(route + '/', 'timetable', title, description,
     '<nav class="published-crumbs" aria-label="Timetable path"' + (hasBranchPicker ? ' data-branch-picker' : '') +
     '><ol>' + trail.map(({label,step},index)=>'<li>' + (index ? '<span aria-hidden="true">›</span>' : '') +
@@ -278,6 +309,7 @@ for (const route of routes) {
     (publication ? ' '+escape(publication.label)+' '+dateTime(publication.value)+'.' : '')+
     (verified ? ' Last verified '+dateTime(verified)+'.' : '')+'</p>' +
     (data.coverageNote ? '<p>' + escape(data.coverageNote) + '</p>' : '') +
+    completedNotice +
     '<p class="published-note">This is the published listing. Personal filters and the live countdown require the interactive view.</p>' +
     '<p class="published-links">' + sources.join('') + '</p>' +
     '<section class="published-table" aria-label="Published exams" tabindex="0"><table><caption>Published exam schedule</caption>' +

@@ -13,9 +13,9 @@ import {Selector} from '@astryxdesign/core/Selector';
 import {timetableTheme} from './timetable';
 import {useThemeChoice} from './app-theme.js';
 import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
-import {timetableBreadcrumbs, timetableScope} from './selection.mjs';
+import {pickerUrl, timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {reportUrl} from './report.mjs';
-import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, usesRegisteredPapers, isSlotBased, slotBasedNotice, timetableIdentity, verifiedOn} from './timetable-data.mjs';
+import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, scheduleCompletion, formatExamDate, usesRegisteredPapers, isSlotBased, slotBasedNotice, timetableIdentity, verifiedOn} from './timetable-data.mjs';
 import './timetable.css';
 import './style.css';
 
@@ -95,12 +95,13 @@ function ExamTime({exam, end = false}) {
   return <time dateTime={examDateTime(exam.date, clock)}>{time(end ? examEnd(exam) : examStart(exam))}</time>;
 }
 
-function Countdown({exams, showYear, allHidden}) {
+function Countdown({exams, showYear, allHidden, universityId, universityLabel}) {
   const now = useClock(1000);
   const exam = nextExam(exams, now);
   const ongoing = exam?.startTime && now >= examStart(exam);
   const days = exam && !exam.startTime ? examDaysAway(exam, now) : null;
-  return <HStack as="section" className="hero" gap={8} vAlign="center" hAlign="between" aria-label="Next exam countdown">
+  const done = !exam && !allHidden ? scheduleCompletion(exams, now) : {completed:false,lastDate:null};
+  return <HStack as="section" className="hero" data-completed={done.completed ? '' : undefined} gap={8} vAlign="center" hAlign="between" aria-label={done.completed ? 'Examination status' : 'Next exam countdown'}>
     <VStack gap={3}>
       {exam ? <>
         <Text type="supporting" className="eyebrow">{ongoing ? 'Exam in progress · time until finish' : exam.startTime ? 'Time until next exam' : 'Days until exam date'}</Text>
@@ -110,6 +111,10 @@ function Countdown({exams, showYear, allHidden}) {
           : <>{sessionLabel(exam.session)} · exact time pending</>}{exam.calendarSlot ? ' · '+exam.calendarSlot : exam.slot ? ' · Slot '+exam.slot : ''}</Text>
         {exam.isUnresolved && <Text type="supporting">Check your registered subject code.</Text>}
         {exam.needsChoice && <Text type="supporting">Session confirmed; choose your registered paper below.</Text>}
+      </> : done.completed ? <>
+        <Text type="supporting" className="eyebrow">Completed</Text>
+        <Heading level={2}>Completed — last exam held on <time dateTime={done.lastDate}>{formatExamDate(done.lastDate)}</time></Heading>
+        <Text type="supporting" className="publication"><a href={pickerUrl({university:universityId})}>Browse {universityLabel} timetables</a></Text>
       </> : <>
         <Heading level={2}>{allHidden ? 'All papers are hidden.' : 'No upcoming exams'}</Heading>
       </>}
@@ -389,7 +394,7 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
           <input autoFocus readOnly value={shareFallback} onFocus={event=>event.target.select()}/>
         </label>}
       </VStack>
-      <Countdown exams={exams} showYear={showYear} allHidden={allHidden}/>
+      <Countdown exams={exams} showYear={showYear} allHidden={allHidden} universityId={universityId} universityLabel={identity.universityLabel}/>
       <VStack as="section" gap={4} aria-labelledby="schedule-heading">
         <Heading level={2} id="schedule-heading">Your Schedule</Heading>
         {registered && <Text type="supporting" className="choice-note">Hide papers that aren't on your hall ticket.</Text>}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {parseRoute,validateTimetable,resolveExams,calendarDays,dateKey,examStart,officialDate,BRANCH_IDS} from './timetable-data.mjs';
+import {parseRoute,validateTimetable,resolveExams,calendarDays,dateKey,examStart,officialDate,scheduleCompletion,formatExamDate,BRANCH_IDS} from './timetable-data.mjs';
 const ktuEntries=JSON.parse(fs.readFileSync('public/data/ktu/index.json'));
 let papers=0;
 for(const sem of [3,5])for(const branch of BRANCH_IDS){
@@ -49,4 +49,10 @@ fake.source.revisedOn='2026-11-15';assert.deepEqual(officialDate(fake),{label:'R
 const diff={exams:[],choiceGroups:[{id:'e',label:'Elective',options:[{id:'a',code:'a',date:'2026-12-01',startTime:'13:30'},{id:'b',code:'b',date:'2026-12-03',startTime:'13:30'}]}]};
 assert.equal(resolveExams(diff,{}).length,0);assert.equal(resolveExams(diff,{e:'b'})[0].date,'2026-12-03');
 assert.deepEqual(resolveExams({choiceGroups:[],exams:[{id:'later',date:'2026-12-03',startTime:null},{id:'earlier',date:'2026-12-01',startTime:'13:30'}]}).map(e=>e.id),['earlier','later']);
+assert.deepEqual(scheduleCompletion([],Date.parse('2026-12-24T00:00:00Z')),{completed:false,lastDate:null});
+assert.deepEqual(scheduleCompletion([{date:'2026-12-21',startTime:'14:00',endTime:'17:00'}],Date.parse('2026-12-21T11:29:59Z')),{completed:false,lastDate:'2026-12-21'});
+assert.deepEqual(scheduleCompletion([{date:'2026-12-21',startTime:'14:00',endTime:'17:00'}],Date.parse('2026-12-21T11:30:00Z')),{completed:true,lastDate:'2026-12-21'});
+assert.deepEqual(scheduleCompletion([{date:'2026-12-24'}],Date.parse('2026-12-24T03:00:00Z')),{completed:false,lastDate:'2026-12-24'});
+assert.deepEqual(scheduleCompletion([{date:'2026-12-23'}],Date.parse('2026-12-24T03:00:00Z')),{completed:true,lastDate:'2026-12-23'});
+assert.equal(formatExamDate('2026-12-21'),'21 December 2026');
 console.log(`Passed 16 datasets and ${papers} choice mappings; routing, metadata, timezone, gaps and preference isolation.`);

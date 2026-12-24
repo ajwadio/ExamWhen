@@ -6,12 +6,13 @@ import {VStack} from '@astryxdesign/core/VStack';
 export default function PickerExamTypes({label='Exam type', value, options, onChange}) {
   return <VStack className="picker-exam-types" gap={1}>
     <SegmentedControl label={label} layout="fill" value={value || ''} onChange={onChange}>
-      {options.map(({value,label,disabled})=><SegmentedControlItem key={value} value={value}
-        label={label} isDisabled={disabled} aria-describedby={disabled ? 'exam-pending-'+value : undefined}/>)}
+      {options.map(({value,label,disabled,completed})=><SegmentedControlItem key={value} value={value}
+        label={label} isDisabled={disabled} data-completed={completed ? '' : undefined}
+        aria-describedby={disabled || completed ? 'exam-status-'+value : undefined}/>)}
     </SegmentedControl>
-    {options.filter(option=>option.disabled).map(({value,label,description})=>
-      <Text key={value} id={'exam-pending-'+value} className="exam-type-pending" type="supporting" color="secondary">
-        {label} · {description}
+    {options.filter(option=>option.disabled || option.completed).map(({value,label,description,completed})=>
+      <Text key={value} id={'exam-status-'+value} className="exam-type-pending" type="supporting" color="secondary">
+        {label} · {description || (completed ? 'Completed' : '')}
       </Text>)}
   </VStack>;
 }

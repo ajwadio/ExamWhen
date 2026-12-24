@@ -173,6 +173,26 @@ body{
 .directory-semesters details[open] summary::after{transform:translateY(.125rem) rotate(225deg)}
 .directory-semesters details[open] summary{background:var(--color-overlay-hover,transparent)}
 .directory-count,.directory-group h3 span,.published .directory-group p{color:var(--color-text-secondary,GrayText);font-size:.875rem;font-weight:400}
+.status-tag{
+  display:inline-block;margin-inline-start:var(--spacing-2,.5rem);padding:.1rem .45rem;
+  border:thin solid var(--color-border,GrayText);border-radius:var(--radius-element,.75rem);
+  background:var(--color-background-muted,Canvas);color:var(--color-text-secondary,GrayText);
+  font-size:.75rem;font-weight:500;line-height:1.4;vertical-align:middle
+}
+.directory-semesters details[data-completed] summary,.directory-group[data-completed] h3,.published .directory-branches a[data-completed]{
+  color:var(--color-text-secondary,GrayText)
+}
+.published .directory-branches a[data-completed]{
+  background:var(--color-background-muted,Canvas);border-style:dashed
+}
+.completed-notice{
+  margin-block:var(--spacing-4,1rem);padding:var(--spacing-3,.75rem) var(--spacing-4,1rem);
+  border:thin solid var(--color-border,GrayText);border-radius:var(--radius-element,.75rem);
+  background:var(--color-background-muted,Canvas);color:var(--color-text-secondary,GrayText)
+}
+.completed-notice p{margin:0}
+.completed-notice p+p{margin-block-start:var(--spacing-1,.25rem)}
+.completed-notice strong,.completed-notice a{color:var(--color-text-primary,CanvasText)}
 .directory-group{margin-inline:var(--spacing-4,1rem);padding-block:var(--spacing-4,1rem)}
 .directory-group+.directory-group{border-block-start:thin solid var(--color-border,GrayText)}
 .published .directory-group h3{
