@@ -68,18 +68,34 @@ body{font-family:var(--font-family-body);-webkit-font-smoothing:antialiased}
 @keyframes receipt-in{from{opacity:0;transform:translateY(.2rem)}to{opacity:1;transform:none}}
 @media(max-height:34rem) and (min-width:36rem){.landing{padding-block:var(--spacing-6)}.composition{transform:none;gap:var(--spacing-5)!important}.wordmark{font-size:3.5rem}.options-frame{min-height:0}.choice{height:6rem!important}:is(.branches,.semesters) .choice{height:3.5rem!important}}
 
-.choice:is(:disabled,[aria-disabled="true"]){pointer-events:none;transform:none!important;transition:none}
-.choice[data-completed],.picker-variant [data-completed]{
-  background:var(--color-background-muted)!important;border-style:dashed!important;color:var(--color-text-secondary)!important
+.choice:is(:disabled,[aria-disabled="true"]){
+  pointer-events:none;transform:none!important;transition:none;
+  opacity:.42;background:transparent!important;
+  border:thin solid var(--color-border)!important;color:var(--color-text-secondary)!important;
+  box-shadow:none!important
 }
-.choice[data-completed] .university-logo{opacity:.75}
-.choice-inner{gap:var(--spacing-1)!important}
-.choice-status{
-  font-size:.6875rem;line-height:1.2;font-weight:500;letter-spacing:.01em;
-  color:var(--color-text-secondary)
+.choice[data-completed],.picker-variant [data-completed]{
+  background:var(--color-background-muted)!important;
+  border:thin dashed var(--color-border-emphasized)!important;
+  color:var(--color-text-secondary)!important
+}
+.choice[data-completed] .university-logo{opacity:.75;transition:opacity 200ms ease}
+@media(hover:hover) and (pointer:fine){
+  .choice[data-completed]:hover,.picker-variant [data-completed]:hover{
+    background:var(--ew-hover)!important;
+    border-color:var(--ew-edge)!important;
+    color:var(--color-text-primary)!important
+  }
+  .choice[data-completed]:hover .university-logo{opacity:1}
+}
+.choice[data-completed]:focus-visible,.picker-variant [data-completed]:focus-visible{
+  background:var(--ew-hover)!important;
+  border-color:var(--ew-edge)!important;
+  color:var(--color-text-primary)!important
 }
 .picker-exam-types [role="radio"][data-completed]:not([aria-checked="true"]){color:var(--color-text-secondary)}
 @media(forced-colors:active){
+  .choice:is(:disabled,[aria-disabled="true"]){opacity:1;color:GrayText!important;border-color:GrayText!important}
   .choice[data-completed],.picker-variant [data-completed]{border-color:GrayText!important;color:LinkText!important}
 }
 

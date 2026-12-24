@@ -16,7 +16,7 @@ export function parseRoute(path, ktuEntries=[]) {
     university:'ktu',scheme:match[1],semester:Number(match[2]),branch:match[3],...(match[4] && {cycle:match[4]})};
 }
 export function resolveExams(data, preferences={}) {
-  const unresolved = (data.unresolved || []).filter(row=>row.date && row.startTime);
+  const unresolved = (data.unresolved || []).filter(row=>(row.date && row.startTime) || row.status==='postponed');
   const rows=[...data.exams, ...unresolved.map(row=>({...row, id:row.pattern, name:row.label, isUnresolved:true}))];
   for (const group of data.choiceGroups) {
     const option=group.options.find(o=>o.code===preferences[group.id]);
@@ -27,7 +27,8 @@ export function resolveExams(data, preferences={}) {
       // Different sessions stay unresolved until a student selects a paper.
     }
   }
-  return rows.sort((a,b)=>`${a.date}T${a.startTime||'00:00'}`.localeCompare(`${b.date}T${b.startTime||'00:00'}`)||a.id.localeCompare(b.id));
+  const sortKey = row => row.date ? `${row.date}T${row.startTime||'00:00'}` : '9999-99-99T00:00';
+  return rows.sort((a,b)=>sortKey(a).localeCompare(sortKey(b))||a.id.localeCompare(b.id));
 }
 export const examDateTime = (date, time) => time ? `${date}T${time}:00+05:30` : date;
 export const examStart=e=>e.startTime?Date.parse(examDateTime(e.date,e.startTime)):null;
@@ -38,10 +39,10 @@ export function dateKey(now) {
   return ['year','month','day'].map(type=>parts.find(part=>part.type===type).value).join('-');
 }
 export function calendarDays(exams,now) {
-  if (!exams.length) return [];
+  const dates = [...new Set(exams.filter(exam=>exam.date).map(exam=>exam.date))];
+  if (!dates.length) return [];
   const today = dateKey(now);
   const upcoming = nextExam(exams,now);
-  const dates = [...new Set(exams.map(exam=>exam.date))];
   if (!upcoming) return dates;
   const first = Math.max(Date.parse(today),Date.parse(upcoming.date)-3*86400000);
   const future = [];
@@ -64,12 +65,14 @@ export function timetableIdentity(data) {
   const {university,mode} = timetableScope(data);
   const label = UNIVERSITIES.find(item=>item.id===university).label;
   const kind = {supplementary:'Supplementary',arrear:'Backlog','registered-papers':'Registered Papers'}[mode];
+  const modeLabel = {regular:'Regular',supplementary:'Supplementary',arrear:'Backlogs','registered-papers':'Registered Papers'}[mode];
   const type = kind ? kind+' Exam Timetable' : 'Exam Timetable';
   const scheme = data.curriculumLabel ? data.curriculumLabel+' '+data.scheme : data.scheme+' Scheme';
   const term = data.cycle.label;
   const headingContext = label+' S'+data.semester+' '+type;
   return {
     heading:data.branch.name+' · '+headingContext,headingContext,universityLabel:label,
+    metaLine:[label,'S'+data.semester,scheme,modeLabel,term].filter(Boolean).join(' · '),
     title:label+' S'+data.semester+' '+data.branch.label+' '+type+' · '+term+' · '+scheme+' | ExamWhen?',
     context:[data.programme || (university==='vtu' ? 'B.E. / B.Tech' : 'B.Tech'),scheme,
       kind ? kind+' Exams' : mode==='regular' ? 'Regular Exams' : null,term].filter(Boolean).join(' · '),
@@ -79,6 +82,27 @@ export function timetableIdentity(data) {
 }
 export const isSlotBased = data => data.source.documentKind==='slot-wise-calendar';
 export const slotBasedNotice = 'Subject dates mapped from KTU’s examination calendar and curriculum. Detailed timetable pending.';
+export function choiceCaveats(data) {
+  const note = (data.coverageNote || '').toLowerCase();
+  const out = [];
+  for (const group of data.choiceGroups || []) {
+    if (group.kind === 'open-elective') continue;
+    const slot = group.options?.[0]?.slot;
+    if (group.kind === 'programme-elective') {
+      if (note.includes('elective')) continue;
+      out.push(`Choose your registered ${group.label}.`);
+    } else {
+      if (slot && note.includes('slot '+slot.toLowerCase())) continue;
+      out.push(`Your college assigns the ${slot ? 'Slot '+slot+' ' : ''}common paper (${group.label}).`);
+    }
+  }
+  return [...new Set(out)];
+}
+export const activeNoticeCount = data =>
+  ((data.unresolved || []).filter(row=>row.status==='postponed').length ||
+    (data.source.history || []).filter(item=>['postponement','revision','reschedule'].includes(item.kind)).length) +
+  (data.additionalNotices || []).length +
+  choiceCaveats(data).length;
 
 export function usesRegisteredPapers(data) {
   return ['registered-papers','supplementary','arrear'].includes(timetableScope(data).mode);
@@ -97,20 +121,21 @@ export function validateTimetable(data,route) {
 
 export function nextExam(exams, now) {
   const today=dateKey(now);
-  return exams.find(exam=>exam.endTime ? now<examEnd(exam) : exam.date>=today);
+  return exams.find(exam=>exam.date && (exam.endTime ? now<examEnd(exam) : exam.date>=today));
 }
 const completedDate = new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 export const formatExamDate = value => completedDate.format(Date.parse(value+'T00:00:00Z'));
 export const allTimetableRows = data => [
   ...data.exams,
   ...data.choiceGroups.flatMap(group=>group.options),
-  ...(data.unresolved || []).filter(row=>row.date),
+  ...(data.unresolved || []).filter(row=>row.date || row.status==='postponed'),
 ];
 export function scheduleCompletion(rows, now = Date.now()) {
   if (!rows.length) return {completed:false,lastDate:null};
   const today=dateKey(now);
-  const lastDate=rows.map(row=>row.date).sort().at(-1);
-  return {completed:rows.every(row=>row.endTime ? now>=examEnd(row) : row.date<today),lastDate};
+  const dates=rows.filter(row=>row.date).map(row=>row.date).sort();
+  const lastDate=dates.at(-1) || null;
+  return {completed:rows.every(row=>row.status!=='postponed' && row.date && (row.endTime ? now>=examEnd(row) : row.date<today)),lastDate};
 }
 export function examDaysAway(exam, now) {
   return Math.max(0,(Date.parse(exam.date+'T00:00:00Z')-Date.parse(dateKey(now)+'T00:00:00Z'))/86400000);

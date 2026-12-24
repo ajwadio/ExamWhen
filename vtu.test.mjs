@@ -5,8 +5,12 @@ import {parseRoute, resolveExams, usesRegisteredPapers, validateTimetable} from 
 import {isPublishedVtu, vtuPickerContext} from './vtu-picker.mjs';
 import cycleSettings from './public/data/vtu/cycles.json' with {type:'json'};
 const entries = JSON.parse(fs.readFileSync('public/data/vtu/index.json'));
-assert.equal(entries.length,8);
-for (const entry of entries) {
+const s7Entries = entries.filter(entry=>entry.semester===7);
+const wave1Entries = entries.filter(entry=>[3,4,5,6].includes(entry.semester));
+assert.equal(s7Entries.length,8);
+assert.equal(wave1Entries.length,32);
+assert.equal(entries.length,40);
+for (const entry of s7Entries) {
   const data = JSON.parse(fs.readFileSync('public/data'+entry.path+'.json'));
   validateTimetable(data,parseRoute(entry.path));
   assert.equal(isPublishedVtu(data),true);
@@ -19,6 +23,33 @@ for (const entry of entries) {
   const option=data.choiceGroups[0].options[0].code;
   assert.equal(resolveExams(data,{pec:option})[3].code,option);
   assert.throws(()=>validateTimetable(data,parseRoute(entry.path.replace('2026-dec','2027-dec'))));
+}
+for (const entry of wave1Entries) {
+  const data = JSON.parse(fs.readFileSync('public/data'+entry.path+'.json'));
+  validateTimetable(data,parseRoute(entry.path));
+  assert.equal(isPublishedVtu(data),true);
+  assert.equal(data.source.url,'https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf');
+  assert.equal(data.selectionMode,[4,6].includes(entry.semester)?'arrear':undefined);
+  assert.deepEqual(data.cycle.examTypes,[[4,6].includes(entry.semester)?'arrear':'regular']);
+  const rows = resolveExams(data);
+  if (entry.semester===3) {
+    assert.ok(rows.every(row=>row.startTime==='09:30'&&row.endTime==='12:30'));
+    assert.equal(rows.find(row=>row.slot==='304').date,'2027-01-30');
+    assert.ok(rows.every(row=>row.date!=='2027-01-15'));
+    assert.equal(data.source.noticeUrl,'https://vtu.ac.in/2026/12/42347/');
+  }
+  if (entry.semester===4) {
+    assert.ok(rows.every(row=>row.startTime==='09:30'&&row.endTime==='12:30'));
+    assert.ok(rows.some(row=>row.code==='BUHK408'&&row.date==='2027-01-20'));
+  }
+  if (entry.semester===5) {
+    assert.ok(rows.every(row=>row.startTime==='14:00'&&row.endTime==='17:00'));
+    assert.ok(rows.some(row=>row.code==='BRMK557'&&row.date==='2027-02-02'));
+  }
+  if (entry.semester===6) {
+    assert.ok(rows.every(row=>row.startTime==='09:30'&&row.endTime==='12:30'));
+    assert.equal(rows.find(row=>row.slot==='654').isUnresolved,true);
+  }
 }
 
 const [cycle] = cycleSettings.cycles;

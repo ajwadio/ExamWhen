@@ -5,12 +5,12 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {approvedKtuEntries} from './scripts/ktu-index.mjs';
 import {mappedKtuSchedules, isVerifiedKtuSlotMapping} from './scripts/ktu-slot-mapping.mjs';
-import {parseRoute, resolveExams, usesRegisteredPapers, nextExam, calendarDays, examStart, examEnd, examDaysAway} from './timetable-data.mjs';
+import {parseRoute, resolveExams, usesRegisteredPapers, nextExam, calendarDays, examStart, examEnd, examDaysAway, allTimetableRows, scheduleCompletion} from './timetable-data.mjs';
 import {timetableScope} from './selection.mjs';
 import s7Evidence from './scripts/ktu-reviewed-s7.json' with {type:'json'};
 import slotEvidence from './scripts/ktu-slot-evidence.json' with {type:'json'};
 const entries=approvedKtuEntries();
-assert.equal(entries.length,48);
+assert.equal(entries.length,56);
 assert.equal(parseRoute('/ktu/2024/s1/it',entries).kind,'unavailable');
 for(const item of entries.filter(entry=>[3,5].includes(entry.semester))) {
   const data=JSON.parse(fs.readFileSync('public/data'+item.path+'.json'));
@@ -19,24 +19,59 @@ for(const item of entries.filter(entry=>[3,5].includes(entry.semester))) {
   assert.equal(createHash('sha256').update(fs.readFileSync('public'+data.source.archivedPdf)).digest('hex'),data.source.sha256);
 }
 const s7Entries=approvedKtuEntries('public/data/ktu/2019','2019');
-assert.equal(s7Entries.length,48);
+assert.equal(s7Entries.length,64);
 const load = route => JSON.parse(fs.readFileSync('public/data'+route+'.json'));
 const hash = createHash('sha256').update(fs.readFileSync('public'+slotEvidence.calendar.archivedPdf)).digest('hex');
 const reviewed = mappedKtuSchedules(slotEvidence,hash);
 assert.equal(reviewed.size,56);
+let slotMappedCount = 0;
 for (const [route,data] of reviewed) {
-  assert.deepEqual(load(route),data);
-  assert.equal(timetableScope(data).mode,'supplementary');
-  assert.equal(timetableScope(data).cycle,'november-2026');
-  assert.equal(data.source.sha256,hash);
-  assert.ok(data.exams.every(paper=>paper.timingEvidence.basis==='scheme' &&
-    examEnd(paper)-examStart(paper)===(data.scheme==='2024' ? 150 : 180)*60000 &&
-    paper.curriculumEvidence.page===data.curriculumSource.page));
+  const actual = load(route);
+  // Detailed replacements (2024 S1 Supply, 2019 S6 Supply) own their routes once approved.
+  if (actual.source.documentKind!=='slot-wise-calendar') continue;
+  slotMappedCount++;
+  assert.deepEqual(actual,data);
+  assert.equal(timetableScope(actual).mode,'supplementary');
+  assert.equal(timetableScope(actual).cycle,'november-2026');
+  assert.equal(actual.source.sha256,hash);
+  assert.ok(actual.exams.every(paper=>paper.timingEvidence.basis==='scheme' &&
+    examEnd(paper)-examStart(paper)===(actual.scheme==='2024' ? 150 : 180)*60000 &&
+    paper.curriculumEvidence.page===actual.curriculumSource.page));
 }
+assert.equal(slotMappedCount,40);
+const s1Reg = load('/ktu/2024/s1/cse/december-2026-regular');
+assert.equal(timetableScope(s1Reg).mode,'regular');
+assert.equal(timetableScope(s1Reg).cycle,'november-2026');
+assert.equal(s1Reg.source.documentKind,'detailed-timetable');
+assert.equal(s1Reg.source.noticeNumber,'KTU/EX-II#1/957/2026');
+assert.equal(s1Reg.source.archivedPdf,'/sources/ktu/2024-s1-december-2026.pdf');
+assert.equal(s1Reg.source.noticeUrl,'/sources/ktu/2024-s1-slot-a-postponement-2026-12-12.pdf');
+assert.equal(createHash('sha256').update(fs.readFileSync('public'+s1Reg.source.archivedPdf)).digest('hex'),s1Reg.source.sha256);
+assert.equal(s1Reg.unresolved[0].status,'postponed');
+assert.equal(s1Reg.unresolved[0].originalDate,'2026-12-14');
+assert.equal(s1Reg.unresolved[0].originalStartTime,'09:30');
+assert.equal(s1Reg.unresolved[0].originalEndTime,'12:00');
+assert.equal(s1Reg.unresolved[0].noticeUrl,'/sources/ktu/2024-s1-slot-a-postponement-2026-12-12.pdf');
+assert.equal(scheduleCompletion(allTimetableRows(s1Reg),Date.parse('2027-01-10T00:00:00Z')).completed,false);
+assert.equal(nextExam(resolveExams(s1Reg),Date.parse('2026-12-24T12:00:00+05:30')).date,'2026-12-29');
 const s1 = load('/ktu/2024/s1/ce/december-2026-supplementary');
 assert.deepEqual(s1.cycle.examTypes,['regular','supplementary']);
-assert.equal(s1.curriculumSource.group,'C');
-assert.deepEqual(s1.exams.filter(paper=>paper.slot==='B').map(paper=>paper.code),['GZPHT121','GCCYT122']);
+assert.equal(s1.source.documentKind,'detailed-timetable');
+assert.equal(s1.source.archivedPdf,'/sources/ktu/2024-s1-december-2026.pdf');
+assert.equal(s1.unresolved[0].status,'postponed');
+assert.deepEqual(s1.choiceGroups[0].options.map(paper=>paper.code),['GZPHT121','GCCYT122']);
+const s6 = load('/ktu/2019/s6/it/december-2026-supplementary');
+assert.equal(s6.source.documentKind,'detailed-timetable');
+assert.equal(s6.source.archivedPdf,'/sources/ktu/2019-s6-december-2026-supply.pdf');
+assert.equal(createHash('sha256').update(fs.readFileSync('public'+s6.source.archivedPdf)).digest('hex'),s6.source.sha256);
+assert.equal(s6.exams.find(paper=>paper.code==='ITT308').date,'2026-12-30');
+assert.equal(s6.choiceGroups[0].options.length,5);
+const s1_2019 = load('/ktu/2019/s1/cse/december-2026-supplementary');
+const s2_2019 = load('/ktu/2019/s2/cse/december-2026-supplementary');
+assert.equal(s1_2019.source.archivedPdf,'/sources/ktu/2019-s1-s2-december-2026-supply.pdf');
+assert.equal(createHash('sha256').update(fs.readFileSync('public'+s1_2019.source.archivedPdf)).digest('hex'),s1_2019.source.sha256);
+assert.equal(s1_2019.exams.find(paper=>paper.code==='HUN101').endTime,'11:30');
+assert.equal(s2_2019.exams.find(paper=>paper.code==='EST102').date,'2027-01-16');
 const s2 = load('/ktu/2024/s2/it/january-2027-supplementary');
 assert.equal(s2.curriculumSource.group,'A');
 assert.equal(s2.exams.find(paper=>paper.code==='PCITT205').date,'2027-01-19');

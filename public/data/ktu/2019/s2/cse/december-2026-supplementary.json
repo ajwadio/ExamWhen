@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "universityId": "ktu",
+  "university": "APJ Abdul Kalam Technological University",
+  "scheme": "2019",
+  "semester": 2,
+  "branch": {
+    "id": "cse",
+    "label": "CSE",
+    "name": "Computer Science and Engineering"
+  },
+  "programme": "B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "december-2026-supplementary",
+    "label": "December 2026",
+    "year": 2026,
+    "examTypes": [
+      "supplementary"
+    ]
+  },
+  "selectionMode": "supplementary",
+  "source": {
+    "sha256": "b97465685510b5c5771b98a9884968da60f4fa37fd197d8e5248de9f538ec2ca",
+    "noticeNumber": "KTU/SOEX-IV/2122/2024",
+    "documentDate": "2026-12-02",
+    "publishedOn": "2026-12-02",
+    "documentKind": "detailed-timetable",
+    "cycle": "november-2026",
+    "officialPdfStatus": "public-url-unverified",
+    "dateEvidence": {
+      "page": 1,
+      "location": "Printed date on APJAKTU Controller of Examinations notification"
+    },
+    "archivedPdf": "/sources/ktu/2019-s1-s2-december-2026-supply.pdf"
+  },
+  "coverageNote": "Combined B.Tech S1 (S, FE) and S2 (S, FE) 2019 Scheme timetable (15 December 2026 – 16 January 2027). Select only the papers registered for your semester and group (A/B). Note HUN101 and HUN102 run 09:30–11:30 IST.",
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Cross-checked against two independent public copies of the signed APJAKTU digital-file notification (02 Dec 2026, 2 pages); archived locally for direct PDF access."
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "exams": [
+    {
+      "id": "MAT101",
+      "code": "MAT101",
+      "name": "Linear Algebra and Calculus",
+      "slot": "A",
+      "date": "2026-12-15",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "MAT102",
+      "code": "MAT102",
+      "name": "Vector Calculus, Differential Equations and Transforms",
+      "slot": "A",
+      "date": "2026-12-17",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "CYT100",
+      "code": "CYT100",
+      "name": "Engineering Chemistry",
+      "slot": "B",
+      "date": "2026-12-30",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "EST100",
+      "code": "EST100",
+      "name": "Engineering Mechanics",
+      "slot": "C",
+      "date": "2027-01-01",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "EST110",
+      "code": "EST110",
+      "name": "Engineering Graphics",
+      "slot": "C",
+      "date": "2027-01-04",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "EST120",
+      "code": "EST120",
+      "name": "Basics of Civil and Mechanical Engineering",
+      "slot": "D",
+      "date": "2027-01-06",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "EST130",
+      "code": "EST130",
+      "name": "Basics of Electrical and Electronics Engineering",
+      "slot": "D",
+      "date": "2027-01-08",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "HUN101",
+      "code": "HUN101",
+      "name": "Life Skills",
+      "slot": "E",
+      "date": "2027-01-11",
+      "startTime": "09:30",
+      "endTime": "11:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "HUN102",
+      "code": "HUN102",
+      "name": "Professional Communication",
+      "slot": "E",
+      "date": "2027-01-14",
+      "startTime": "09:30",
+      "endTime": "11:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "EST102",
+      "code": "EST102",
+      "name": "Programming in C",
+      "slot": "F",
+      "date": "2027-01-16",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        2
+      ]
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "physics",
+      "label": "Engineering Physics",
+      "kind": "institution-assigned-common",
+      "required": true,
+      "description": "Select Engineering Physics A (PHT100) or B (PHT110) per your registered course code.",
+      "options": [
+        {
+          "id": "PHT100",
+          "code": "PHT100",
+          "name": "Engineering Physics A",
+          "slot": "B",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "PHT110",
+          "code": "PHT110",
+          "name": "Engineering Physics B",
+          "slot": "B",
+          "date": "2026-12-28",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "additionalNotices": []
+}

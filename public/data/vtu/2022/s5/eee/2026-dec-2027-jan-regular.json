@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 5,
+  "branch": {
+    "id": "eee",
+    "label": "EEE",
+    "name": "Electrical and Electronics Engineering",
+    "programmeCode": "EE"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "regular"
+    ]
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "regular",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BEE501",
+      "code": "BEE501",
+      "name": "Engineering Management and Entrepreneurship",
+      "slot": "501",
+      "date": "2027-01-12",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "HSMS"
+    },
+    {
+      "id": "BEE502",
+      "code": "BEE502",
+      "name": "Signals & DSP",
+      "slot": "502",
+      "date": "2027-01-19",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BEE503",
+      "code": "BEE503",
+      "name": "Power Electronics",
+      "slot": "503",
+      "date": "2027-01-22",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "PCC"
+    },
+    {
+      "id": "BRMK557",
+      "code": "BRMK557",
+      "name": "Research Methodology and IPR",
+      "slot": "557",
+      "date": "2027-02-02",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "AEC"
+    },
+    {
+      "id": "BESK508",
+      "code": "BESK508",
+      "name": "Environmental Studies",
+      "slot": "508",
+      "date": "2027-02-04",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+        "page": 1
+      },
+      "courseCategory": "MC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BEE515A",
+          "code": "BEE515A",
+          "name": "High Voltage Engineering",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEE515B",
+          "code": "BEE515B",
+          "name": "Power Electronics for Renewable Energy Systems",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEE515C",
+          "code": "BEE515C",
+          "name": "Electric Vehicle Fundamentals",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEE515D",
+          "code": "BEE515D",
+          "name": "Fundamentals of VLSI Design",
+          "slot": "515",
+          "date": "2027-01-29",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58eesch.pdf",
+            "page": 2
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 5 theory papers. Choose your registered professional elective (515 series). Check the official notice and college registration.",
+  "additionalNotices": [],
+  "unresolved": []
+}

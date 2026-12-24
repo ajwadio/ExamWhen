@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 6,
+  "branch": {
+    "id": "cv",
+    "label": "CV",
+    "name": "Civil Engineering",
+    "programmeCode": "CV"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-arrear",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "arrear"
+    ]
+  },
+  "selectionMode": "arrear",
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "arrear",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BCV601",
+      "code": "BCV601",
+      "name": "Design of RCC Structures",
+      "slot": "601",
+      "date": "2027-01-21",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+        "page": 3
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BCV602",
+      "code": "BCV602",
+      "name": "Irrigation Engineering and Hydraulic Structures",
+      "slot": "602",
+      "date": "2027-01-27",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+        "page": 3
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCV613A",
+          "code": "BCV613A",
+          "name": "Design of Bridges",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 3
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCV613B",
+          "code": "BCV613B",
+          "name": "Design of Formwork and Scaffolding",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 3
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCV613C",
+          "code": "BCV613C",
+          "name": "Applied Geotechnical Engineering",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 3
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BCV613D",
+          "code": "BCV613D",
+          "name": "Design and Construction of Highway Pavements",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 3
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    },
+    {
+      "id": "aec",
+      "label": "AEC / SDC course",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BCV657A",
+          "code": "BCV657A",
+          "name": "Building Information Modelling - Advanced",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCV657B",
+          "code": "BCV657B",
+          "name": "Structural Health Monitoring Using Sensors",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCV657C",
+          "code": "BCV657C",
+          "name": "Data Analytics for Civil Engineers",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BCV657D",
+          "code": "BCV657D",
+          "name": "Quality Control and Quality Assurance",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/58civsch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 6 backlog (arrear) theory papers. Select only registered papers; the 3 February open elective requires your registered course code from another department.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2027-02-03",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "pattern": "B**654*",
+      "slot": "654",
+      "sourcePages": [
+        3
+      ]
+    }
+  ]
+}

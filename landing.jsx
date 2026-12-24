@@ -294,7 +294,8 @@ export default function Landing() {
       className={option.name ? 'choice university-choice' : option.key === 'anna-university' ? 'choice anna-choice' : 'choice'}
       data-university={option.name ? option.id : undefined}
       data-revealed-branch={revealed ? '' : undefined}
-      label={(option.name ? `${option.label}, ${option.name}, ${option.state}` : option.label) + (option.completed ? ', completed' : '')}
+      label={(option.name ? `${option.label}, ${option.name}, ${option.state}` : option.label) + (option.completed ? ', completed archive' : '')}
+      title={option.completed ? 'Completed archive — click to view' : undefined}
       data-completed={option.completed ? '' : undefined}
       isDisabled={option.unavailable} variant="secondary"
       href={option.href || (option.next && pickerUrl(option.next))}
@@ -308,11 +309,7 @@ export default function Landing() {
         <Text className="choice-label" type="inherit">{option.label}</Text>
         <Text className="university-name" color="secondary">{option.name}</Text>
         <Text className="university-state" color="secondary">{option.state}</Text>
-        {option.completed && <Text as="span" className="choice-status" aria-hidden="true">Completed</Text>}
-      </VStack> : <VStack as="span" className="choice-inner" hAlign="center" gap={1}>
-        <Text className="choice-label" type="inherit">{option.label}</Text>
-        {option.completed && <Text as="span" className="choice-status" aria-hidden="true">Completed</Text>}
-      </VStack>}
+      </VStack> : <Text className="choice-label" type="inherit">{option.label}</Text>}
     </Button>;
   }
 
@@ -350,7 +347,11 @@ export default function Landing() {
             {choosingVariant && isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" hAlign="center">
               {variants.map((option,index)=><Button key={option.path} ref={index===0 ? variantSelector : undefined}
                 variant="secondary" size="sm" data-completed={option.completed ? '' : undefined}
-                label={option.label + (option.completed ? ' · Completed' : '')} href={option.path+'/'}/>)}
+                label={option.label + (option.completed ? ', completed archive' : '')}
+                title={option.completed ? 'Completed archive — click to view' : undefined}
+                href={option.path+'/'}>
+                <Text type="inherit">{option.label}</Text>
+              </Button>)}
             </HStack>}
             {choosingVariant && !isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" vAlign="end" hAlign="center">
               <label className="picker-field">

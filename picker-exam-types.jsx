@@ -10,8 +10,8 @@ export default function PickerExamTypes({label='Exam type', value, options, onCh
         label={label} isDisabled={disabled} data-completed={completed ? '' : undefined}
         aria-describedby={disabled || completed ? 'exam-status-'+value : undefined}/>)}
     </SegmentedControl>
-    {options.filter(option=>option.disabled || option.completed).map(({value,label,description,completed})=>
-      <Text key={value} id={'exam-status-'+value} className="exam-type-pending" type="supporting" color="secondary">
+    {options.filter(option=>option.disabled || option.completed).map(({value,label,description,disabled,completed})=>
+      <Text key={value} id={'exam-status-'+value} className={disabled ? 'exam-type-pending' : 'home-description'} type="supporting" color="secondary">
         {label} · {description || (completed ? 'Completed' : '')}
       </Text>)}
   </VStack>;

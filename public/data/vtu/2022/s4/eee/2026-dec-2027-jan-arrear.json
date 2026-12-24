@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 4,
+  "branch": {
+    "id": "eee",
+    "label": "EEE",
+    "name": "Electrical and Electronics Engineering",
+    "programmeCode": "EE"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-arrear",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "arrear"
+    ]
+  },
+  "selectionMode": "arrear",
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "arrear",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BEE401",
+      "code": "BEE401",
+      "name": "Electric Motors",
+      "slot": "401",
+      "date": "2027-01-05",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "PCC"
+    },
+    {
+      "id": "BEE402",
+      "code": "BEE402",
+      "name": "Transmission and Distribution",
+      "slot": "402",
+      "date": "2027-01-07",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "PCC"
+    },
+    {
+      "id": "BEE403",
+      "code": "BEE403",
+      "name": "Microcontrollers",
+      "slot": "403",
+      "date": "2027-01-13",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BBOK407",
+      "code": "BBOK407",
+      "name": "Biology For Engineers",
+      "slot": "407",
+      "date": "2027-01-28",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "BSC"
+    },
+    {
+      "id": "BUHK408",
+      "code": "BUHK408",
+      "name": "Universal Human Values Course",
+      "slot": "408",
+      "date": "2027-01-20",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "UHV"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "esc",
+      "label": "ESC / ETC / PLC elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BEE405A",
+          "code": "BEE405A",
+          "name": "Electrical Power Generation and Economics",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BEE405B",
+          "code": "BEE405B",
+          "name": "Op-Amp and LIC",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BEE405C",
+          "code": "BEE405C",
+          "name": "Engineering Materials",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        },
+        {
+          "id": "BEE405D",
+          "code": "BEE405D",
+          "name": "Object Oriented Programming",
+          "slot": "405",
+          "date": "2027-01-22",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "ESC"
+        }
+      ]
+    },
+    {
+      "id": "aec",
+      "label": "AEC / SEC course",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BEEL456A",
+          "code": "BEEL456A",
+          "name": "Basics of VHDL Lab",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BEEL456B",
+          "code": "BEEL456B",
+          "name": "Sci Lab / MATLAB for Electrical and Electronic Measurements",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BEEL456C",
+          "code": "BEEL456C",
+          "name": "PCB Design Laboratory",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BEEL456D",
+          "code": "BEEL456D",
+          "name": "Arduino & Raspberry Pi Based Projects",
+          "slot": "456",
+          "date": "2027-01-11",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/34eesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 4 backlog (arrear) theory papers. Select only the papers you have registered for; confirm ESC/ETC/PLC and AEC/SEC course codes with your college.",
+  "additionalNotices": [],
+  "unresolved": []
+}

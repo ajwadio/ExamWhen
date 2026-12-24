@@ -68,10 +68,26 @@ export function verifySite(site) {
     if (!isTimetable) continue;
     visibleSchedules.add(route);
     const data = json('data'+route+'.json');
-    assert.ok([data.source.archivedPdf,data.source.url,data.source.noticeUrl].some(source=>source&&html.includes(source.replaceAll('&','&amp;'))),route);
+    const sourcePdf = data.source.archivedPdf || data.source.url;
+    assert.ok(sourcePdf && /\.pdf(?:#.*)?$/i.test(sourcePdf),route+' must link directly to a PDF');
+    const pdfLabel = data.source.documentKind==='slot-wise-calendar' ? 'Official exam calendar'
+      : data.source.archivedPdf ? 'Source PDF (archived copy)' : 'Source PDF';
+    const escapedPdf = sourcePdf.replaceAll('&','&amp;');
+    assert.ok(html.includes('<a class="source-button" href="'+escapedPdf+'">'),route+' is missing primary direct PDF button');
+    assert.ok(html.includes('<span>'+pdfLabel+'</span></a>'),route+' is missing direct PDF label');
+    assert.ok(html.includes('<details class="source-details">'),route+' is missing source details disclosure');
+    assert.doesNotMatch(html,/timetable-clock/,route+' must not render a live clock');
+    const detailsHtml = html.match(/<details class="source-details">([\s\S]*?)<\/details>/)[1];
+    assert.doesNotMatch(detailsHtml,/Other S\d+ timetables|Report an issue/,route+' has redundant link in Details & notes');
+    assert.ok(!detailsHtml.includes('href="'+escapedPdf+'"'),route+' duplicates Source PDF inside Details & notes');
+    if (sourcePdf.startsWith('/')) assert.ok(fileSet.has(sourcePdf.slice(1).split('#')[0]),route+' links to missing PDF '+sourcePdf);
     for (const row of [...data.exams,...data.choiceGroups.flatMap(group=>group.options)]) {
       assert.ok(html.includes(row.code)&&html.includes('datetime="'+row.date+'"'),route+' is missing '+row.code);
       if (row.startTime) assert.ok(html.includes('datetime="'+examDateTime(row.date,row.startTime)+'"'),route+' is missing IST timing');
+    }
+    for (const row of (data.unresolved || []).filter(item=>item.status==='postponed')) {
+      assert.ok(html.includes(row.pattern||row.code)&&html.includes('Postponed'),route+' is missing postponed paper');
+      if (row.noticeUrl) assert.ok(html.includes('href="'+row.noticeUrl.replaceAll('&','&amp;')+'"'),route+' is missing postponement notice link');
     }
   }
   assert.deepEqual(visibleSchedules,schedules);

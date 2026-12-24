@@ -41,10 +41,11 @@ for (const name of fs.readdirSync('dist',{recursive:true}).filter(name=>name.end
   }
   const footers = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)];
   assert.equal(footers.length,1,name);
+  const expectedReport = html.includes('data-page="timetable"') ? reportUrl('/'+name.replaceAll('\\','/').slice(0,-'index.html'.length)) : '/report/';
   assert.deepEqual([...footers[0][1].matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([,href,label])=>[href,label]),[
     ['/about/','About'],
     ['/timetables/','Timetable directory'],
-    ['/report/','Report an issue'],
+    [expectedReport,'Report an issue'],
     ['/privacy/','Privacy'],
   ],name);
   assert.doesNotMatch(footers[0][1],/github/i,name);
@@ -82,7 +83,7 @@ for (const {id} of PICKER_UNIVERSITIES) {
     const current = semesterPickerContext(metadata,{},'supplementary','Supply Exams');
     assert.equal(current.mode,'regular');
     assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
-    assert.deepEqual(current.semesters,[3,5,7]);
+    assert.deepEqual(current.semesters,[1,3,5,7]);
     assert.equal(current.examTypes[1].disabled,false);
     const supply = semesterPickerContext(metadata,{mode:'supplementary'},'supplementary','Supply Exams');
     assert.deepEqual(supply.displaySemesters,[1,2,3,4,5,6,7,8]);
@@ -101,11 +102,13 @@ for (const {id} of PICKER_UNIVERSITIES) {
     const current = vtuPickerContext(metadata,{});
     assert.equal(current.mode,'regular');
     assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
-    assert.deepEqual(current.semesters,[7]);
-    assert.equal(current.examTypes.find(option=>option.value==='arrear').disabled,true);
-    assert.equal(vtuPickerContext(metadata,{mode:'arrear'}).mode,'regular');
+    assert.deepEqual(current.semesters,[3,5,7]);
+    assert.equal(current.examTypes.find(option=>option.value==='arrear').disabled,false);
+    assert.deepEqual(vtuPickerContext(metadata,{mode:'arrear'}).semesters,[4,6]);
     const fixture = {cycles:[{id:'fixture',modes:{regular:[7],arrear:[4,6]}}]};
     assert.deepEqual(vtuPickerContext(fixture,{mode:'arrear'}).semesters,[4,6]);
+    const regularOnly = {cycles:[{id:'fixture',modes:{regular:[7]}}]};
+    assert.equal(vtuPickerContext(regularOnly,{mode:'arrear'}).mode,'regular');
   }
   if (id==='anna-university') {
     assert.equal(context.cycle.id,'nov-dec-2026');
@@ -122,6 +125,9 @@ for (const {id} of PICKER_UNIVERSITIES) {
     assert.deepEqual(picker.map(entry=>entry.path), index.filter(entry=>entry.semester===semester).map(entry=>entry.path));
     const groupStates = [...disclosure.matchAll(/<section class="directory-group"( data-completed)?>/g)].map(([,done])=>Boolean(done));
     assert.deepEqual(groupStates,[...groupStates].sort((a,b)=>Number(a)-Number(b)),'Active directory groups must precede completed ones');
+    const summaryDone = disclosure.includes('<summary><span>Semester '+semester+' <span class="status-tag">Completed</span></span>');
+    const innerGroupTags = (disclosure.match(/<section class="directory-group"[^>]*>[\s\S]*?<span class="status-tag">Completed<\/span>/g) || []).length;
+    if (summaryDone) assert.equal(innerGroupTags,0,'Completed semester should not repeat Completed tag on inner groups: '+id+'-s'+semester);
     for (const entry of picker) {
       const status = scheduleCompletion(allTimetableRows(json('data'+entry.path+'.json')));
       assert.equal(Boolean(entry.completed),status.completed,entry.path);

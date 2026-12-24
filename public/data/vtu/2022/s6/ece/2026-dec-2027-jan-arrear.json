@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 6,
+  "branch": {
+    "id": "ece",
+    "label": "ECE",
+    "name": "Electronics and Communication Engineering",
+    "programmeCode": "EC"
+  },
+  "cycle": {
+    "id": "2026-dec-2027-jan-arrear",
+    "label": "December 2026 / January 2027",
+    "examTypes": [
+      "arrear"
+    ]
+  },
+  "selectionMode": "arrear",
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "classification": "final",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "examCategory": "arrear",
+    "sourcePages": [
+      3
+    ]
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-24",
+    "method": "Master timetable PDF page 3 (Ref 1425) visually reviewed; 2022 scheme syllabus PDFs read by paper code."
+  },
+  "exams": [
+    {
+      "id": "BEC601",
+      "code": "BEC601",
+      "name": "Embedded System Design",
+      "slot": "601",
+      "date": "2027-01-21",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "IPCC"
+    },
+    {
+      "id": "BEC602",
+      "code": "BEC602",
+      "name": "VLSI Design and Testing",
+      "slot": "602",
+      "date": "2027-01-27",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Morning",
+      "sourcePages": [
+        3
+      ],
+      "courseSource": {
+        "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+        "page": 3
+      },
+      "courseCategory": "PCC"
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "pec",
+      "label": "Professional elective",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BEC613A",
+          "code": "BEC613A",
+          "name": "Multimedia Communication",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 3
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEC613B",
+          "code": "BEC613B",
+          "name": "Computer and Data Security",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEC613C",
+          "code": "BEC613C",
+          "name": "Digital Image Processing",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 3
+          },
+          "courseCategory": "PEC"
+        },
+        {
+          "id": "BEC613D",
+          "code": "BEC613D",
+          "name": "FPGA System Design using Verilog",
+          "slot": "613",
+          "date": "2027-02-01",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "PEC"
+        }
+      ]
+    },
+    {
+      "id": "aec",
+      "label": "AEC / SDC course",
+      "kind": "programme-elective",
+      "required": true,
+      "options": [
+        {
+          "id": "BEC657A",
+          "code": "BEC657A",
+          "name": "FPGA System Design using Verilog Lab",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BEC657B",
+          "code": "BEC657B",
+          "name": "System Modelling using Simulink",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BEC657C",
+          "code": "BEC657C",
+          "name": "IoT Lab",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        },
+        {
+          "id": "BEC657D",
+          "code": "BEC657D",
+          "name": "Python Programming for Machine Learning Applications",
+          "slot": "657",
+          "date": "2027-01-18",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Morning",
+          "sourcePages": [
+            3
+          ],
+          "courseSource": {
+            "url": "https://vtu.ac.in/pdf/2022_3to8/5ecesch.pdf",
+            "page": 4
+          },
+          "courseCategory": "AEC"
+        }
+      ]
+    }
+  ],
+  "coverageNote": "2022 Scheme Semester 6 backlog (arrear) theory papers. Select only registered papers; the 3 February open elective requires your registered course code from another department.",
+  "additionalNotices": [],
+  "unresolved": [
+    {
+      "label": "Registered open elective",
+      "date": "2027-02-03",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "pattern": "B**654*",
+      "slot": "654",
+      "sourcePages": [
+        3
+      ]
+    }
+  ]
+}
