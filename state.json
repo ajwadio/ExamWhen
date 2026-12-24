@@ -12,7 +12,7 @@
       "classification": "revised",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "41852": {
       "id": "41852",
@@ -26,7 +26,7 @@
       "classification": "final-candidate",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "42072": {
       "id": "42072",
@@ -40,7 +40,7 @@
       "classification": "draft",
       "localOnly": false,
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "41716": {
       "id": "41716",
@@ -53,7 +53,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "41354": {
       "id": "41354",
@@ -81,7 +81,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "41335": {
       "id": "41335",
@@ -122,7 +122,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "42211": {
       "id": "42211",
@@ -135,7 +135,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "41082": {
       "id": "41082",
@@ -163,7 +163,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40639": {
       "id": "40639",
@@ -191,7 +191,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40489": {
       "id": "40489",
@@ -219,7 +219,7 @@
       "localOnly": false,
       "classification": "revised",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40380": {
       "id": "40380",
@@ -247,7 +247,7 @@
       "localOnly": false,
       "classification": "revised",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40293": {
       "id": "40293",
@@ -275,7 +275,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40234": {
       "id": "40234",
@@ -303,7 +303,7 @@
       "localOnly": false,
       "classification": "draft",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40157": {
       "id": "40157",
@@ -331,7 +331,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "40154": {
       "id": "40154",
@@ -359,7 +359,7 @@
       "localOnly": false,
       "classification": "revised",
       "firstSeenAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "42353": {
       "id": "42353",
@@ -372,7 +372,7 @@
       "localOnly": false,
       "classification": "final-candidate",
       "firstSeenAt": "2026-12-23T14:06:11.400786+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "42350": {
       "id": "42350",
@@ -385,7 +385,7 @@
       "localOnly": false,
       "classification": "revised",
       "firstSeenAt": "2026-12-23T14:06:11.400786+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     }
   },
   "documents": {
@@ -402,7 +402,7 @@
         "2021:s7"
       ],
       "supersedes": "41852",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "8e33c15f045b9cec": {
       "noticeId": "41852",
@@ -417,7 +417,7 @@
         "2021:s7"
       ],
       "supersedes": null,
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "42fb8d2b91d24614": {
       "noticeId": "42072",
@@ -429,7 +429,7 @@
       "cycle": "December 2026 / January 2027",
       "scope": [],
       "supersedes": null,
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00"
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00"
     },
     "80e9b5132f7c9981": {
       "noticeId": "41716",
@@ -438,7 +438,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "draft-tracked"
     },
@@ -449,7 +449,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "makeup",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -473,7 +473,7 @@
       "previousSha256": "0a1d1d44756f35bc7e968cfd9624861d7dcf910d193741c91746c610c2abcc66",
       "classification": "draft",
       "discoveredAt": "2026-11-30T12:26:43.163050+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -484,7 +484,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "draft-tracked"
     },
@@ -495,7 +495,7 @@
       "previousSha256": "0d69a8946e7471d4e40facc72c1ec6fd9190b7ea784ee2e85e706f869013b6e8",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -507,7 +507,7 @@
       "previousSha256": "ee9de076eb7104f1403a77525652b9d8b498453bf50c0b07dbdcd5222be3ee21",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -519,7 +519,7 @@
       "previousSha256": "d9749ebed080fc4332335fec01f17e1a19ae8038f07084af46cf5c5eb536640f",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -531,7 +531,7 @@
       "previousSha256": "6042e5f1cf259f8ef80bcbcd5f3b3cd3b30167678dbb22b91c8cc0a1eb33874c",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -543,7 +543,7 @@
       "previousSha256": "9344064b3aead3bec56f791f269a66acf37453263282a319624e9c6273b1b190",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -555,7 +555,7 @@
       "previousSha256": "d8e46470b19f7cf0ee2df62138241da0b22ef4ba7f6ac8ec96fdb824685f36d2",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -567,7 +567,7 @@
       "previousSha256": "4891aafeaeb4612d79a511558e950c08ffaa621fdb87b8db2669b0cf46dbf872",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -579,7 +579,7 @@
       "previousSha256": "a3b7f8e330a35ca020a59d437bf364f0fe1b31d5b04c073a95d9a3e13339e3eb",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -591,7 +591,7 @@
       "previousSha256": "80534290839a621cd601eedc9e6e3cf754ba9e9e667b31284298254a099393db",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -603,7 +603,7 @@
       "previousSha256": "7078a8e80f75704c5f58e2604a024e13fd717c73047b18ef68a2e9ffb231de39",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -615,7 +615,7 @@
       "previousSha256": "5cf47d38543d5db3989de61d24c1650f2be3d1bc1cc5b5b4676adaf2c408507e",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -627,7 +627,7 @@
       "previousSha256": "e30d29acfdecaf0e8adb1656c7914111d3883f65cd75506b53ef42823ca0bea9",
       "classification": "revised",
       "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -639,7 +639,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "makeup",
       "status": "draft-tracked"
     },
@@ -650,7 +650,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -662,7 +662,7 @@
       "previousSha256": null,
       "classification": "revised",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -674,7 +674,7 @@
       "previousSha256": null,
       "classification": "revised",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -686,7 +686,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -698,7 +698,7 @@
       "previousSha256": null,
       "classification": "draft",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "draft-tracked"
     },
@@ -709,7 +709,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -721,7 +721,7 @@
       "previousSha256": null,
       "classification": "revised",
       "discoveredAt": "2026-12-22T00:51:11.222305+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -733,7 +733,7 @@
       "previousSha256": null,
       "classification": "final-candidate",
       "discoveredAt": "2026-12-23T14:06:11.400786+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
@@ -745,7 +745,7 @@
       "previousSha256": null,
       "classification": "revised",
       "discoveredAt": "2026-12-23T14:06:11.400786+00:00",
-      "lastSuccessfulCheck": "2026-12-23T23:17:27.923745+00:00",
+      "lastSuccessfulCheck": "2026-12-24T06:26:55.668639+00:00",
       "examCategory": "unspecified",
       "status": "needs-ai-or-manual-transcription",
       "scope": []
