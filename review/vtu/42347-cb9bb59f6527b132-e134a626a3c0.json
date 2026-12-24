@@ -1,0 +1,34 @@
+{
+  "noticeId": "42347",
+  "url": "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_15JanHol_D26J27.pdf",
+  "sha256": "e134a626a3c0a654e273d433fe827daf5650b7c9834a2ca07f357d29f04fbf5a",
+  "previousSha256": null,
+  "classification": "revised",
+  "discoveredAt": "2026-12-24T18:59:32.734252+00:00",
+  "lastSuccessfulCheck": "2026-12-24T18:59:32.734252+00:00",
+  "examCategory": "unspecified",
+  "notice": {
+    "id": "42347",
+    "url": "https://vtu.ac.in/2026/12/42347/",
+    "title": "CIRCULAR – Rescheduling of UG/PG Examinations scheduled on 15/01/2027.",
+    "rssPublishedAt": "2026-12-23T09:33:40+00:00",
+    "pdfs": [
+      "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_15JanHol_D26J27.pdf"
+    ],
+    "localOnly": false,
+    "classification": "revised",
+    "firstSeenAt": "2026-12-24T18:59:32.734252+00:00",
+    "lastSuccessfulCheck": "2026-12-24T18:59:32.734252+00:00"
+  },
+  "status": "needs-ai-or-manual-transcription",
+  "validation": "requires-source-review",
+  "rows": [],
+  "university": "vtu",
+  "reviewNotes": [
+    "Check the original PDF, course eligibility and cycle before promoting any row.",
+    "A partial revision never removes a paper solely because it is absent."
+  ],
+  "proposedByBranch": {},
+  "againstCurrentCycle": {},
+  "candidateDatasets": {}
+}
