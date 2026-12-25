@@ -140,6 +140,49 @@ class MonitorTests(TestCase):
             self.assertEqual(len(reviews),1)
             self.assertEqual(json.loads(reviews[0].read_text())["status"],"needs-ai-or-manual-transcription")
 
+    def test_attachments_article_only_skips_nav_pdfs(self):
+        nav = '<nav><a href="https://vtu.ac.in/pdf/affiliation/AntiRagging.pdf">Anti</a><a href="https://vtu.ac.in/wp-content/uploads/2021/10/details.pdf">Dead</a></nav>'
+        body = f'<article><div class="entry-content"><a href="{REVISED}">TT</a></div></article>'
+        page = f"<html><body>{nav}{body}<footer>{nav}</footer></body></html>"
+        self.assertEqual(monitor.attachments(page, LINK, article_only=True), [REVISED])
+        self.assertEqual(monitor.attachments(f'<p><a href="{REVISED}">TT</a></p>', LINK), [REVISED])
+
+    def test_gemini_invalid_rows_dedupe_and_retry_cap(self):
+        bad_row = {**ROW, "date": "2026-02-30"}
+        link2 = "https://vtu.ac.in/2026/11/41961/"
+        feed2 = FEED.replace(b"</channel>",
+            f'<item><title>{TITLE}</title><link>{link2}</link><content:encoded><![CDATA[<a href="{REVISED}">Read</a>]]></content:encoded></item></channel>'.encode())
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            state, review = folder/"state.json", folder/"review"
+            def fetch(url):
+                return feed2 if url.endswith("feed/") else b"%PDF-mocked"
+            with patch.object(monitor,"fetch",side_effect=fetch), patch.object(monitor.delay,"sleep"), patch.object(
+                monitor,"load_json",side_effect=lambda path,fallback:
+                    json.loads(path.read_text()) if path != Path("scripts/vtu-seed.json") and path.exists() else fallback
+            ), patch.object(monitor,"parsed_pdf",return_value=[""]), patch.object(
+                monitor,"local_setting",side_effect=lambda key,default=None: "placeholder" if key=="GEMINI_API_KEY" else default
+            ), patch.object(monitor,"gemini",return_value=[bad_row]) as gemini:
+                self.assertFalse(monitor.monitor(state,review,0,True))
+                self.assertEqual(gemini.call_count,1)  # deduped across two notices in the same run
+                self.assertFalse(monitor.monitor(state,review,0,True))
+                self.assertEqual(gemini.call_count,2)  # retried once on next run
+                self.assertFalse(monitor.monitor(state,review,0,True))
+                self.assertEqual(gemini.call_count,2)  # capped after 2 failures
+            doc = next(iter(json.loads(state.read_text())["documents"].values()))
+            self.assertEqual(doc["status"],"needs-ai-or-manual-transcription")
+            self.assertEqual(doc["aiAttempts"],2)
+
+    def test_fetch_bounds_attempts_and_retry_after(self):
+        from urllib.error import HTTPError
+        error = HTTPError(REVISED, 429, "Too Many Requests", {"Retry-After": "60"}, None)
+        with patch.object(monitor.OPENER,"open",side_effect=error) as opener, patch.object(monitor.delay,"sleep") as sleep:
+            with self.assertRaises(HTTPError):
+                monitor.fetch(REVISED)
+            self.assertEqual(opener.call_count,2)
+            self.assertEqual(sleep.call_count,1)
+            self.assertLessEqual(sleep.call_args.args[0],10)
+
 
 if __name__ == "__main__":
     main()

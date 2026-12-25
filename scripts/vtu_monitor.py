@@ -55,9 +55,11 @@ def fetch(url, *, api_body=None, key=None):
         raise ValueError("URL is outside the official university hosts")
     if api_body is not None:
         headers.update({"Content-Type": "application/json", "x-goog-api-key": key})
-    for attempt in range(3):
+    attempts = 2
+    timeout = 20 if api_body is not None else 15
+    for attempt in range(attempts):
         try:
-            with OPENER.open(Request(url, data=api_body, headers=headers), timeout=25) as response:
+            with OPENER.open(Request(url, data=api_body, headers=headers), timeout=timeout) as response:
                 if api_body is None and not (official(response.url) or ktu_adapter.official(response.url) or anna_adapter.official(response.url)):
                     raise ValueError("Response is outside the official university hosts")
                 data = response.read(LIMIT + 1)
@@ -65,28 +67,32 @@ def fetch(url, *, api_body=None, key=None):
                     raise ValueError("Source exceeds download limit")
                 return data
         except HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
                 raise
             retry = error.headers.get("Retry-After", "")
-            wait = min(60, int(retry)) if retry.isdigit() else 2 ** (attempt + 1)
+            wait = min(10, int(retry)) if retry.isdigit() else 2 ** (attempt + 1)
         except (URLError, TimeoutError):
-            if attempt == 2:
+            if attempt == attempts - 1:
                 raise
             wait = 2 ** (attempt + 1)
         delay.sleep(wait)
 
 
 class Links(HTMLParser):
-    def __init__(self, markup, base=HOST, allowed=official):
+    def __init__(self, markup, base=HOST, allowed=official, *, article_only=False):
         super().__init__(convert_charrefs=True)
         self.base = base
         self.allowed = allowed
+        self.article_only = article_only
+        self.article_depth = 0
         self.links = []
         self.current = None
         self.feed(markup)
 
     def handle_starttag(self, tag, attrs):
-        if tag == "a":
+        if tag == "article":
+            self.article_depth += 1
+        if tag == "a" and (not self.article_only or self.article_depth > 0):
             values = dict(attrs)
             href = urljoin(self.base, values.get("href", ""))
             self.current = [href, "", values.get("rel") or ""] if self.allowed(href) else None
@@ -99,10 +105,12 @@ class Links(HTMLParser):
         if tag == "a" and self.current:
             self.links.append(self.current)
             self.current = None
+        if tag == "article" and self.article_depth:
+            self.article_depth -= 1
 
 
-def attachments(markup, base=HOST):
-    return sorted({url for url, _, _ in Links(markup, base).links
+def attachments(markup, base=HOST, *, article_only=False):
+    return sorted({url for url, _, _ in Links(markup, base, article_only=article_only).links
                    if urlsplit(url).path.lower().endswith(".pdf")})
 
 
@@ -450,6 +458,7 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
         if university!="anna" and intake is None and identity not in discovered and not known.get("localOnly"):
             discovered[identity] = known
     ordered = sorted(discovered.items(), key=lambda item: (item[1].get("activeUntil","") >= today.isoformat(), item[1]["url"]), reverse=True)
+    seen_docs = set()
     for identity,row in ordered[:40]:
         known = state["notices"].get(identity,{})
         # Limit historical monitoring. Active backfill seeds carry an explicit recheck date.
@@ -460,7 +469,7 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
             continue
         try:
             if university=="vtu" and (not row["pdfs"] or (known and identity not in observed_ids)):
-                linked = attachments(fetch(row["url"]).decode("utf-8","replace"), row["url"])
+                linked = attachments(fetch(row["url"]).decode("utf-8","replace"), row["url"], article_only=True)
                 if linked:
                     row["pdfs"] = linked
             if not row["pdfs"] and not row.get("localFile"):
@@ -479,6 +488,9 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
         pdf_urls = [row["pdfs"][0] if row["pdfs"] else None] if row.get("localFile") else row["pdfs"]
         for url in pdf_urls:
             doc_id = hashlib.sha256((url or "intake:"+identity).encode()).hexdigest()[:16]
+            if doc_id in seen_docs:
+                continue
+            seen_docs.add(doc_id)
             old = state["documents"].get(doc_id,{})
             kind = updated["classification"]
             try:
@@ -488,7 +500,9 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                 if not pdf.startswith(b"%PDF-"):
                     raise ValueError("Attachment is not a PDF")
                 digest = hashlib.sha256(pdf).hexdigest()
-                retry_ai = old.get("status")=="needs-ai-or-manual-transcription" and ai and local_setting("GEMINI_API_KEY")
+                prior_ai_attempts = old.get("aiAttempts", 0) if old.get("sha256") == digest else 0
+                retry_ai = (old.get("status")=="needs-ai-or-manual-transcription"
+                            and ai and local_setting("GEMINI_API_KEY") and prior_ai_attempts < 2)
                 notice_changed = bool(known and any(known.get(key)!=updated.get(key)
                     for key in ("title","rssPublishedAt","pdfs","officialDate","curriculumId")))
                 if (digest,kind)==(old.get("sha256"),old.get("classification")) and not (retry_ai or notice_changed):
@@ -553,6 +567,8 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                             document["officialNoticeNumber"] = number[0]
                     extracted = ktu_adapter.deterministic_rows(pages) if university=="ktu" else deterministic_rows(pages)
                     page_count, status = len(pages), "deterministic-transcription"
+                valid = None
+                ai_attempts = 0
                 if not extracted:
                     key = local_setting("GEMINI_API_KEY") if ai else None
                     if key:
@@ -560,14 +576,19 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                             extracted = gemini(pdf,key,local_setting("GEMINI_MODEL",MODEL),university.upper())
                             if not extracted:
                                 raise ValueError("No timetable rows in model transcription")
+                            valid = validate_rows(extracted,page_count)
                             status = "model-transcription"
                         except Exception as error:
                             print(f"::warning::notice {identity}, PDF {doc_id}: model transcription failed ({type(error).__name__}); falling back to manual review")
-                            extracted = []
+                            valid = []
+                            ai_attempts = prior_ai_attempts + 1
                             status = "needs-ai-or-manual-transcription"
                     else:
+                        valid = []
+                        ai_attempts = prior_ai_attempts
                         status = "needs-ai-or-manual-transcription"
-                valid = validate_rows(extracted,page_count)
+                if valid is None:
+                    valid = validate_rows(extracted,page_count)
                 proposal = {**document,"notice":updated,"status":status,"validation":"requires-source-review",
                             "rows":valid,"university":university,
                             "reviewNotes":["Check the original PDF, course eligibility and cycle before promoting any row.",
@@ -580,8 +601,11 @@ def monitor(state_path, review, archive_pages, ai, university="vtu", intake=None
                     candidates = candidate_datasets(mapped,changes,proposal)
                 proposal.update(proposedByBranch=mapped,againstCurrentCycle=changes,candidateDatasets=candidates)
                 save_json(review/f"{identity}-{doc_id}-{digest[:12]}.json",proposal)
-                state["documents"][doc_id] = {**document,"status":status,"scope":sorted({
+                doc_state = {**document,"status":status,"scope":sorted({
                     f'{r["scheme"]}:s{r["semester"]}:{r["category"]}' for r in valid})}
+                if ai_attempts:
+                    doc_state["aiAttempts"] = ai_attempts
+                state["documents"][doc_id] = doc_state
             except Exception as error:
                 # Avoid printing remote response bodies, headers, or API credentials.
                 errors.append(f"notice {identity}, PDF {doc_id}: {type(error).__name__}")
