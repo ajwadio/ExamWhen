@@ -11,6 +11,7 @@ import ThemeChoice from './theme-choice.jsx';
 import {BRANCHES, PICKER_UNIVERSITIES, universityNames, pickerUrl, pickerBreadcrumbs, pickerContext, semesterPickerContext, applicableSchedules, ktuSchemePicker, examModeLabels} from './selection.mjs';
 import {taglines} from './homepage.mjs';
 import {vtuPickerContext} from './vtu-picker.mjs';
+import PickerExamTypes from './picker-exam-types.jsx';
 import './examwhen.css';
 import './landing.css';
 
@@ -19,7 +20,6 @@ const collapsedBranchCount = 8;
 const validSlug = value => /^[a-z0-9-]+$/.test(value || '') ? value : undefined;
 const completedUniversities = new Set((document.getElementById('published')?.dataset.completedUniversities || '').split(/\s+/).filter(Boolean));
 const PickerBreadcrumbs = lazy(()=>import('./picker-breadcrumbs.jsx'));
-const PickerExamTypes = lazy(()=>import('./picker-exam-types.jsx'));
 
 function readStep() {
   const query = new URLSearchParams(location.search);
@@ -335,15 +335,11 @@ export default function Landing() {
               </select>
             </label>}
             {!validSemester && examTypes.length>0 && (showsExamTypes || modes.length>1 || !mode) &&
-              <Suspense fallback={<VStack className="picker-exam-types" aria-hidden="true"/>}>
-                <PickerExamTypes value={mode} options={examTypes}
-                  onChange={value=>updateStep({...scope,cycle:cycle.id,mode:value},null)}/>
-              </Suspense>}
+              <PickerExamTypes value={mode} options={examTypes}
+                onChange={value=>updateStep({...scope,cycle:cycle.id,mode:value},null)}/>}
             {schemeOptions?.length > 1 && !loading && !error &&
-              <Suspense fallback={<VStack className="picker-exam-types" aria-hidden="true"/>}>
-                <PickerExamTypes label="Scheme" value={schemePicker.scheme} options={schemeOptions}
-                  onChange={scheme=>updateStep({...scope,cycle:cycle.id,mode,semester,scheme},null)}/>
-              </Suspense>}
+              <PickerExamTypes label="Scheme" value={schemePicker.scheme} options={schemeOptions}
+                onChange={scheme=>updateStep({...scope,cycle:cycle.id,mode,semester,scheme},null)}/>}
             {choosingVariant && isKtu && <HStack className="picker-variant" gap={3} wrap="wrap" hAlign="center">
               {variants.map((option,index)=><Button key={option.path} ref={index===0 ? variantSelector : undefined}
                 variant="secondary" size="sm" data-completed={option.completed ? '' : undefined}

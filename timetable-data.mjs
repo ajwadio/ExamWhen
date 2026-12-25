@@ -86,15 +86,10 @@ export function choiceCaveats(data) {
   const note = (data.coverageNote || '').toLowerCase();
   const out = [];
   for (const group of data.choiceGroups || []) {
-    if (group.kind === 'open-elective') continue;
+    if (group.kind === 'open-elective' || group.kind === 'programme-elective') continue;
     const slot = group.options?.[0]?.slot;
-    if (group.kind === 'programme-elective') {
-      if (note.includes('elective')) continue;
-      out.push(`Choose your registered ${group.label}.`);
-    } else {
-      if (slot && note.includes('slot '+slot.toLowerCase())) continue;
-      out.push(`Your college assigns the ${slot ? 'Slot '+slot+' ' : ''}common paper (${group.label}).`);
-    }
+    if (slot && note.includes('slot '+slot.toLowerCase())) continue;
+    out.push(`Your college assigns the ${slot ? 'Slot '+slot+' ' : ''}common paper (${group.label}).`);
   }
   return [...new Set(out)];
 }

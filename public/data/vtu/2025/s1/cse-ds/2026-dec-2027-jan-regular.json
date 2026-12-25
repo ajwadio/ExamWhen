@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2025",
+  "semester": 1,
+  "branch": {
+    "id": "cse-ds",
+    "label": "CSE-DS",
+    "name": "CSE (Data Science)"
+  },
+  "programme": "B.E. / B.Tech",
+  "programmeMode": "full-time",
+  "cycle": {
+    "id": "2026-dec-2027-jan-regular",
+    "label": "December 2026 / January 2027",
+    "year": 2026,
+    "examTypes": [
+      "regular"
+    ]
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/RTT_I_SEM_D26J27.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42350/",
+    "sha256": "b7146d4c35de4a8184d59249b97976c60fc4e91b3227931144ae3077387fd92e",
+    "noticeNumber": "VTU/Exam/QPDS/CW(1)/2026-2027/1585",
+    "documentDate": "2026-12-22",
+    "publishedOn": "2026-12-23",
+    "revisedOn": "2026-12-22",
+    "classification": "revised",
+    "examCategory": "regular",
+    "cycle": "2026-dec-2027-jan",
+    "dateEvidence": {
+      "page": 1,
+      "location": "Signed Ref 1585 circular date (22 Dec 2026)"
+    }
+  },
+  "coverageNote": "2025 Scheme Semester 1 revised schedule (CSE Stream). First-year Physics/Chemistry cycle, ESC, PLC, and Kannada courses depend on college allocation; confirm your registered papers on your hall ticket.",
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-25",
+    "method": "Transcribed directly from signed VTU Ref 1585 (RTT_I_SEM_D26J27.pdf, page 2) and cross-checked with VTU stream.pdf and the official 2025 scheme syllabus page."
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "revised"
+  },
+  "exams": [
+    {
+      "id": "1BENG106",
+      "code": "1BENG106",
+      "name": "Communication Skills",
+      "slot": "106",
+      "date": "2027-01-14",
+      "startTime": "14:00",
+      "endTime": "15:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "1BEIT105",
+      "code": "1BEIT105",
+      "name": "Programming in C",
+      "slot": "105",
+      "date": "2027-01-25",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "1BMATS101",
+      "code": "1BMATS101",
+      "name": "Calculus & Linear Algebra : CSE Stream",
+      "slot": "101",
+      "date": "2027-01-28",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "1BPHYS102",
+      "code": "1BPHYS102",
+      "name": "Quantum Physics and Applications",
+      "slot": "102",
+      "date": "2027-02-08",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "1BCHES102",
+      "code": "1BCHES102",
+      "name": "Applied Chemistry for Smart Systems",
+      "slot": "102",
+      "date": "2027-02-09",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "id": "1BAIA103",
+      "code": "1BAIA103",
+      "name": "Introduction to AI and Applications",
+      "slot": "103",
+      "date": "2027-02-11",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        2
+      ]
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "esc",
+      "label": "ESC course (1BESC104)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "1BESC104A",
+          "code": "1BESC104A",
+          "name": "Building Sciences & Mechanics",
+          "slot": "104",
+          "date": "2027-01-20",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "1BESC104B",
+          "code": "1BESC104B",
+          "name": "Introduction to Electrical Engineering",
+          "slot": "104",
+          "date": "2027-01-20",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "1BESC104C",
+          "code": "1BESC104C",
+          "name": "Introduction to Electronics & Communication Engineering",
+          "slot": "104",
+          "date": "2027-01-20",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "1BESC104D",
+          "code": "1BESC104D",
+          "name": "Introduction to Mechanical Engineering",
+          "slot": "104",
+          "date": "2027-01-20",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "1BESC104E",
+          "code": "1BESC104E",
+          "name": "Essentials of Information Technology",
+          "slot": "104",
+          "date": "2027-01-20",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plc",
+      "label": "PLC course (1BPLC105)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "1BPLC105B",
+          "code": "1BPLC105B",
+          "name": "Python Programming",
+          "slot": "105",
+          "date": "2027-02-05",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "1BPLC105E",
+          "code": "1BPLC105E",
+          "name": "Introduction to C Programming",
+          "slot": "105",
+          "date": "2027-02-05",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kannada",
+      "label": "Kannada course (1BKSK/1BKBK109)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "1BKSK109",
+          "code": "1BKSK109",
+          "name": "Samskrutika Kannada",
+          "slot": "109",
+          "date": "2027-02-10",
+          "startTime": "14:00",
+          "endTime": "15:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        },
+        {
+          "id": "1BKBK109",
+          "code": "1BKBK109",
+          "name": "Balake Kannada",
+          "slot": "109",
+          "date": "2027-02-10",
+          "startTime": "14:00",
+          "endTime": "15:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "additionalNotices": []
+}

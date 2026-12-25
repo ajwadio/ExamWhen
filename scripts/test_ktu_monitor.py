@@ -114,7 +114,14 @@ class KtuTests(unittest.TestCase):
         revised = {**accepted,"sha256":"1"*64}
         changes = ktu.slot_source_reconciliation(revised)
         self.assertEqual(changes["status"],"requires-source-review")
-        self.assertEqual(len(changes["affectedRoutes"]),56)
+        expected = [
+            f'/{f.relative_to(Path("public/data")).with_suffix("").as_posix()}'
+            for f in Path("public/data/ktu").rglob("*.json")
+            if f.name != "index.json" and f.name != "cycles.json"
+            and json.loads(f.read_text(encoding="utf-8")).get("source", {}).get("documentKind") == "slot-wise-calendar"
+        ]
+        self.assertEqual(len(changes["affectedRoutes"]),len(expected))
+        self.assertEqual(set(changes["affectedRoutes"]),set(expected))
         self.assertIn("/ktu/2024/s2/it/january-2027-supplementary",changes["affectedRoutes"])
         self.assertTrue(all("/s7/" not in route for route in changes["affectedRoutes"]))
         notice["officialDate"] = "2026-10-13"
@@ -123,7 +130,8 @@ class KtuTests(unittest.TestCase):
         self.assertEqual(ktu.slot_source_reconciliation(revised)["status"],"calendar-tracked")
         notice["curriculumId"] = "it"
         updates = ktu.slot_source_reconciliation(revised)
-        self.assertEqual(len(updates["affectedRoutes"]),3)
+        expected_it = [route for route in expected if "/2024/" in route and "/it/" in route]
+        self.assertEqual(set(updates["affectedRoutes"]),set(expected_it))
         self.assertTrue(all("/2024/" in route and "/it/" in route for route in updates["affectedRoutes"]))
 
     def test_detailed_reconciliation_keeps_the_slot_route_and_review_gate(self):

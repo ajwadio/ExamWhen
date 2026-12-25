@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "universityId": "vtu",
+  "university": "Visvesvaraya Technological University",
+  "scheme": "2022",
+  "semester": 1,
+  "branch": {
+    "id": "ise",
+    "label": "ISE",
+    "name": "Information Science and Engineering"
+  },
+  "programme": "B.E. / B.Tech",
+  "programmeMode": "full-time",
+  "selectionMode": "arrear",
+  "cycle": {
+    "id": "2026-dec-2027-jan-arrear",
+    "label": "December 2026 / January 2027",
+    "year": 2026,
+    "examTypes": [
+      "arrear"
+    ]
+  },
+  "source": {
+    "url": "https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf",
+    "noticeUrl": "https://vtu.ac.in/2026/12/42178/",
+    "sha256": "b586c5c8fb0ce8c15cb4c33d2e8b2ce1092a736eb4da7fa51c8bd6041d71e792",
+    "noticeNumber": "VTU/Exam/QPDS/CW(1)/2026-2027/1425",
+    "documentDate": "2026-11-30",
+    "publishedOn": "2026-12-01",
+    "classification": "final",
+    "examCategory": "arrear",
+    "cycle": "2026-dec-2027-jan",
+    "dateEvidence": {
+      "page": 1,
+      "location": "Signed Ref 1425 circular date (30 Nov 2026)"
+    }
+  },
+  "coverageNote": "2022 Scheme Semester 1 backlog schedule (CSE Stream). First-year P/C cycle papers depend on college registration; hide papers not on your hall ticket.",
+  "verification": {
+    "status": "verified-listed-papers",
+    "lastVerifiedOn": "2026-12-25",
+    "method": "Transcribed directly from signed VTU Ref 1425 (TT_UG_PG_D26J27_30_11_2026.pdf, pages 4–5) and matched to official VTU streams."
+  },
+  "publication": {
+    "status": "approved",
+    "classification": "final"
+  },
+  "exams": [
+    {
+      "id": "BIDTK158",
+      "code": "BIDTK158",
+      "name": "Innovation and Design Thinking",
+      "slot": "158",
+      "date": "2027-02-02",
+      "startTime": "09:30",
+      "endTime": "10:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        4
+      ]
+    },
+    {
+      "id": "BENGK106",
+      "code": "BENGK106",
+      "name": "Communicative English",
+      "slot": "106",
+      "date": "2027-02-04",
+      "startTime": "09:30",
+      "endTime": "10:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        4
+      ]
+    },
+    {
+      "id": "BMATS101",
+      "code": "BMATS101",
+      "name": "Mathematics-I for CSE Stream",
+      "slot": "101",
+      "date": "2027-02-12",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "BCHES102",
+      "code": "BCHES102",
+      "name": "Applied Chemistry for CSE Stream",
+      "slot": "102",
+      "date": "2027-02-09",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        4
+      ]
+    },
+    {
+      "id": "BPHYS102",
+      "code": "BPHYS102",
+      "name": "Applied Physics for CSE Stream",
+      "slot": "102",
+      "date": "2027-02-11",
+      "startTime": "09:30",
+      "endTime": "12:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "BPOPS103",
+      "code": "BPOPS103",
+      "name": "Principles of Programming Using C",
+      "slot": "103",
+      "date": "2027-02-10",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        4
+      ]
+    },
+    {
+      "id": "BPWSK106",
+      "code": "BPWSK106",
+      "name": "Professional Writing Skills in English",
+      "slot": "106",
+      "date": "2027-02-17",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "BSFHK158",
+      "code": "BSFHK158",
+      "name": "Scientific Foundations of Health",
+      "slot": "158",
+      "date": "2027-02-18",
+      "startTime": "14:00",
+      "endTime": "15:00",
+      "timezone": "Asia/Kolkata",
+      "session": "Afternoon",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "BICOK107",
+      "code": "BICOK107",
+      "name": "Indian Constitution",
+      "slot": "107",
+      "date": "2027-02-19",
+      "startTime": "09:30",
+      "endTime": "10:30",
+      "timezone": "Asia/Kolkata",
+      "session": "Forenoon",
+      "sourcePages": [
+        5
+      ]
+    }
+  ],
+  "choiceGroups": [
+    {
+      "id": "esc",
+      "label": "ESC course (BESCK104)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "BESCK104A",
+          "code": "BESCK104A",
+          "name": "Introduction to Civil Engineering",
+          "slot": "104",
+          "date": "2027-02-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BESCK104B",
+          "code": "BESCK104B",
+          "name": "Introduction to Electrical Engineering",
+          "slot": "104",
+          "date": "2027-02-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BESCK104C",
+          "code": "BESCK104C",
+          "name": "Introduction to Electronics & Communication",
+          "slot": "104",
+          "date": "2027-02-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BESCK104D",
+          "code": "BESCK104D",
+          "name": "Introduction to Mechanical Engineering",
+          "slot": "104",
+          "date": "2027-02-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BESCK104E",
+          "code": "BESCK104E",
+          "name": "Introduction to C Programming",
+          "slot": "104",
+          "date": "2027-02-10",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etc",
+      "label": "ETC course (BETCK105)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "BETCK105A",
+          "code": "BETCK105A",
+          "name": "Smart Materials and Systems",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105B",
+          "code": "BETCK105B",
+          "name": "Green Buildings",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105C",
+          "code": "BETCK105C",
+          "name": "Introduction to Nano Technology",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105D",
+          "code": "BETCK105D",
+          "name": "Introduction to Sustainable Engineering",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105E",
+          "code": "BETCK105E",
+          "name": "Renewable Energy Sources",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105F",
+          "code": "BETCK105F",
+          "name": "Waste Management",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105G",
+          "code": "BETCK105G",
+          "name": "Emerging Applications of Biosensors",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105H",
+          "code": "BETCK105H",
+          "name": "Introduction to Internet of Things (IoT)",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105I",
+          "code": "BETCK105I",
+          "name": "Introduction to Cyber Security",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "id": "BETCK105J",
+          "code": "BETCK105J",
+          "name": "Introduction to Embedded Systems",
+          "slot": "105",
+          "date": "2027-02-08",
+          "startTime": "14:00",
+          "endTime": "17:00",
+          "timezone": "Asia/Kolkata",
+          "session": "Afternoon",
+          "sourcePages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plc",
+      "label": "PLC course (BPLCK105)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "BPLCK105A",
+          "code": "BPLCK105A",
+          "name": "Introduction to Web Programming",
+          "slot": "105",
+          "date": "2027-02-17",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "id": "BPLCK105B",
+          "code": "BPLCK105B",
+          "name": "Introduction to Python Programming",
+          "slot": "105",
+          "date": "2027-02-17",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "id": "BPLCK105C",
+          "code": "BPLCK105C",
+          "name": "Basics of JAVA Programming",
+          "slot": "105",
+          "date": "2027-02-17",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "id": "BPLCK105D",
+          "code": "BPLCK105D",
+          "name": "Introduction to C++ Programming",
+          "slot": "105",
+          "date": "2027-02-17",
+          "startTime": "09:30",
+          "endTime": "12:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kannada",
+      "label": "Kannada course (BKSKK/BKBKK107)",
+      "kind": "programme-elective",
+      "required": false,
+      "options": [
+        {
+          "id": "BKSKK107",
+          "code": "BKSKK107",
+          "name": "Samskrutika Kannada",
+          "slot": "107",
+          "date": "2027-02-15",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "id": "BKBKK107",
+          "code": "BKBKK107",
+          "name": "Balake Kannada",
+          "slot": "107",
+          "date": "2027-02-15",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "timezone": "Asia/Kolkata",
+          "session": "Forenoon",
+          "sourcePages": [
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "additionalNotices": []
+}
