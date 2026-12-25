@@ -5,7 +5,7 @@
   "previousSha256": "a3b7f8e330a35ca020a59d437bf364f0fe1b31d5b04c073a95d9a3e13339e3eb",
   "classification": "final-candidate",
   "discoveredAt": "2026-12-04T21:00:47.816310+00:00",
-  "lastSuccessfulCheck": "2026-12-24T18:59:32.734252+00:00",
+  "lastSuccessfulCheck": "2026-12-25T06:33:32.730214+00:00",
   "examCategory": "unspecified",
   "notice": {
     "id": "41852",
@@ -34,7 +34,7 @@
     "classification": "final-candidate",
     "localOnly": false,
     "firstSeenAt": "2026-11-30T12:26:43.163050+00:00",
-    "lastSuccessfulCheck": "2026-12-24T18:59:32.734252+00:00"
+    "lastSuccessfulCheck": "2026-12-25T06:33:32.730214+00:00"
   },
   "status": "needs-ai-or-manual-transcription",
   "validation": "requires-source-review",
