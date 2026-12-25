@@ -6,6 +6,7 @@ import {dateKey, examDateTime, nextExam, allTimetableRows, scheduleCompletion, f
 import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
 import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
+import {isMobileOrWebView, pdfFilename} from './print-pdf.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
@@ -266,4 +267,12 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
 }
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',platform:'Win32',maxTouchPoints:0}), false);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15',platform:'MacIntel',maxTouchPoints:0}), false);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131.0.0.0 Mobile Safari/537.36'}), true);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Version/4.0 Chrome/131.0.0.0 Safari/537.36'}), true);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Instagram 350.0.0'}), true);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15',platform:'MacIntel',maxTouchPoints:5}), true);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (X11; Linux x86_64)',userAgentData:{mobile:true}}), true);
+assert.equal(pdfFilename('KTU S1 IT · Dec 2026 Exam Timetable'), 'ktu-s1-it-dec-2026-exam-timetable.pdf');
 console.log('Verified generated fallback schedules, picker data, IST midnight, metadata and mocked issue reporting.');

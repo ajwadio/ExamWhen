@@ -17,6 +17,7 @@ import {useThemeChoice} from './app-theme.js';
 import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
 import {pickerUrl, timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, scheduleCompletion, formatExamDate, usesRegisteredPapers, isSlotBased, slotBasedNotice, choiceCaveats, activeNoticeCount, timetableIdentity, verifiedOn} from './timetable-data.mjs';
+import {isMobileOrWebView, pdfFilename, downloadTimetablePdf} from './print-pdf.mjs';
 import './timetable.css';
 import './style.css';
 
@@ -297,8 +298,10 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
   const [hidden,setHidden] = useState([]);
   const [expanded,setExpanded] = useState(false);
   const [shareFallback,setShareFallback] = useState('');
+  const [exportingPdf,setExportingPdf] = useState(false);
   const now = useClock(60000);
   const showToast = useToast();
+  const pageRef = useRef(null);
   const removalToasts = useRef(new Map());
   const nextFocus = useRef(null);
   const today = dateKey(now);
@@ -381,12 +384,33 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
     }
   }
 
+  async function handlePrint() {
+    if (exportingPdf) return;
+    if (typeof window.print === 'function' && !isMobileOrWebView()) {
+      window.print();
+      return;
+    }
+    const target = pageRef.current || document.querySelector('main.page');
+    if (!target) {
+      showToast({body:'Could not find timetable content to export.'});
+      return;
+    }
+    setExportingPdf(true);
+    try {
+      await downloadTimetablePdf(target, pdfFilename(`${identity.universityLabel} ${data.branch.label} ${data.cycle.label} exam timetable`));
+    } catch {
+      showToast({body:'Could not generate PDF. Please try again.'});
+    } finally {
+      setExportingPdf(false);
+    }
+  }
+
   const shareSlot = document.getElementById('timetable-share-slot');
   return <>
     {shareSlot && createPortal(<IconButton size="lg" variant="ghost" className="timetable-share"
       label="Share timetable" tooltip="Share timetable" onClick={shareTimetable}
       icon={<Icon icon="upload" color="secondary"/>}/>,shareSlot)}
-    <VStack as="main" className="page" gap={8}>
+    <VStack as="main" ref={pageRef} className="page" gap={8}>
       <Text as="p" className="print-title">{identity.universityLabel} BTECH {data.branch.label} Sem. Exam TimeTable</Text>
       <VStack as="section" className="screen-intro" gap={3}>
         <PickerBreadcrumbs items={timetableBreadcrumbs(data,hasBranchPicker)}/>
@@ -430,9 +454,10 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
             onClick={()=>setExpanded(value=>!value)}/>}
           <HStack gap={3} wrap="wrap" vAlign="center">
             {removed.length>0 && <Button id="restore-papers" label={allHidden ? 'Show all papers' : 'Show all'} variant="ghost" size="sm" onClick={restorePapers}/>}
-            <Button className="print-button" label="Print" variant="secondary" size="sm"
+            <Button className="print-button" label={exportingPdf ? 'Generating PDF…' : 'Print'} variant="secondary" size="sm"
+              isLoading={exportingPdf}
               icon={<svg className="print-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v5h-2"/><rect x="4" y="9" width="8" height="5"/></svg>}
-              onClick={()=>window.print()}/>
+              onClick={handlePrint}/>
           </HStack>
         </HStack>
         {removed.length>0 && <details className="removed-papers">

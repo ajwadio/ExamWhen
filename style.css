@@ -140,9 +140,23 @@ body{font-family:var(--font-family-body,system-ui);background:var(--color-backgr
   .schedule-table{display:table!important;min-width:0!important;font-size:8pt;line-height:1.2}
   .schedule-table thead{position:static!important;display:table-header-group!important;inline-size:auto!important;block-size:auto!important;overflow:visible!important;clip-path:none!important}
   .schedule-table tbody{display:table-row-group!important}
-  .schedule-table tr{display:table-row!important;break-inside:avoid;box-shadow:none!important;background:white!important}
+  .schedule-table tr{display:table-row!important;break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:white!important}
   .schedule-table :is(td,th){padding:2mm!important;border-bottom:thin solid #ddd!important;background:white!important;color:black!important;box-shadow:none!important}
   .schedule-table :is(td,th) *{font-size:8pt!important;line-height:1.2!important;color:black!important}
   .schedule-table .column-head th:first-child{width:28mm}
   .schedule-table .column-head th:nth-child(3){width:32mm}
 }
+.pdf-export,.pdf-export body,.pdf-export #root{margin:0!important;padding:0!important;background:white!important;color:black!important}
+.pdf-export :is(.site-header,.site-footer,.screen-intro,.hero,.schedule-toolbar,.source-footer,.today-label,.remaining,.elective,.action-cell,.mobile-field,.removed-papers,.astryx-toast,.leave-row,.schedule-choices,.choice-note,#schedule-heading){display:none!important}
+.pdf-export .print-title{display:block!important;font-size:18pt!important;line-height:1.2!important;font-weight:700!important;color:black!important;margin-bottom:4mm!important}
+.pdf-export .page{width:100%!important;max-width:none!important;padding:0!important;gap:0!important;background:white!important;color:black!important}
+.pdf-export .page>section{gap:0!important}
+.pdf-export .schedule{container-type:normal;overflow:visible;border-top:thin solid var(--timetable-accent,black)}
+.pdf-export .schedule-table{display:table!important;width:100%!important;min-width:0!important;font-size:8pt;line-height:1.25;border-collapse:collapse}
+.pdf-export .schedule-table thead{position:static!important;display:table-header-group!important;inline-size:auto!important;block-size:auto!important;overflow:visible!important;clip-path:none!important}
+.pdf-export .schedule-table tbody{display:table-row-group!important}
+.pdf-export .schedule-table tr{display:table-row!important;break-inside:avoid;page-break-inside:avoid;box-shadow:none!important;background:white!important}
+.pdf-export .schedule-table :is(td,th){padding:2mm!important;border-bottom:thin solid #ddd!important;background:white!important;color:black!important;box-shadow:none!important}
+.pdf-export .schedule-table :is(td,th) *{font-size:8pt!important;line-height:1.25!important;color:black!important}
+.pdf-export .schedule-table .column-head th:first-child{width:28mm}
+.pdf-export .schedule-table .column-head th:nth-child(3){width:32mm}
