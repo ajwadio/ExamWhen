@@ -7,9 +7,11 @@ import cycleSettings from './public/data/vtu/cycles.json' with {type:'json'};
 const entries = JSON.parse(fs.readFileSync('public/data/vtu/index.json'));
 const s7Entries = entries.filter(entry=>entry.semester===7);
 const wave1Entries = entries.filter(entry=>[3,4,5,6].includes(entry.semester));
+const wave2Entries = entries.filter(entry=>[1,2].includes(entry.semester));
 assert.equal(s7Entries.length,8);
 assert.equal(wave1Entries.length,32);
-assert.equal(entries.length,40);
+assert.equal(wave2Entries.length,24);
+assert.equal(entries.length,64);
 for (const entry of s7Entries) {
   const data = JSON.parse(fs.readFileSync('public/data'+entry.path+'.json'));
   validateTimetable(data,parseRoute(entry.path));
@@ -49,6 +51,25 @@ for (const entry of wave1Entries) {
   if (entry.semester===6) {
     assert.ok(rows.every(row=>row.startTime==='09:30'&&row.endTime==='12:30'));
     assert.equal(rows.find(row=>row.slot==='654').isUnresolved,true);
+  }
+}
+for (const entry of wave2Entries) {
+  const data = JSON.parse(fs.readFileSync('public/data'+entry.path+'.json'));
+  validateTimetable(data,parseRoute(entry.path));
+  assert.equal(isPublishedVtu(data),true);
+  const rows = resolveExams(data);
+  if (data.scheme==='2025') {
+    assert.equal(entry.semester,1);
+    assert.equal(data.source.url,'https://vtu.ac.in/wp-content/uploads/2026/12/RTT_I_SEM_D26J27.pdf');
+    assert.ok(rows.every(row=>row.date!=='2027-01-15'));
+    assert.equal(rows.find(row=>row.code==='1BENG106').date,'2027-01-14');
+    assert.equal(rows.find(row=>row.code==='1BAIA103').date,'2027-02-11');
+  } else {
+    assert.equal(data.scheme,'2022');
+    assert.equal(data.selectionMode,'arrear');
+    assert.equal(data.source.url,'https://vtu.ac.in/wp-content/uploads/2026/12/TT_UG_PG_D26J27_30_11_2026.pdf');
+    assert.equal(rows.find(row=>row.code===`BIDTK${entry.semester}58`).date,'2027-02-02');
+    assert.equal(rows.find(row=>row.code===`BICOK${entry.semester}07`).date,'2027-02-19');
   }
 }
 

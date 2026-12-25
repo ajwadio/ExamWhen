@@ -238,7 +238,7 @@ siteInfo('/about/', 'About ExamWhen?', 'An independent exam timetable tool for s
 siteInfo('/privacy/', 'Privacy', 'How ExamWhen? handles browser preferences and issue reports.',
   '<p class="support-lead">How ExamWhen? handles your information.</p>'+
   '<section class="support-section"><h2>Browser preferences</h2><p>Theme and elective preferences are saved in this browser. Papers you hide return when you refresh the page. Clear this site’s data in your browser to remove saved preferences.</p></section>'+
-  '<section class="support-section"><h2>Accounts and website usage</h2><p>ExamWhen? does not require an account. The hosting provider may log standard requests. The hosted site uses Cloudflare Web Analytics to measure visits and site performance.</p></section>'+
+  '<section class="support-section"><h2>Accounts and website usage</h2><p>ExamWhen? does not require an account and does not currently load client-side analytics scripts. The site is hosted on Cloudflare Workers Static Assets, which may process standard request data.</p></section>'+
   '<section class="support-section"><h2>Issue reports</h2><p>If you send an issue report, you voluntarily share your email address and description through Formspree. Reports opened from a timetable may also include published timetable details. The maintainer uses reports to investigate problems and respond when appropriate. See '+
   link('https://formspree.io/legal/privacy-policy/', 'Formspree’s Privacy Policy') + '.</p></section>'+
   '<section class="support-section"><h2>External websites</h2><p>University source links and other external websites are subject to their own privacy practices.</p></section>');

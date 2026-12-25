@@ -110,14 +110,16 @@ jobs:
       - name: Persist monitor state
         run: |
           set -euo pipefail
-          test -s .${UNIVERSITY}-work/state.json || exit 1
+          test -s ".${UNIVERSITY}-work/state.json" || exit 0
           state_worktree=$(mktemp -d)
           cd "$state_worktree"
           git init -q
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          auth=$(git -C "$GITHUB_WORKSPACE" config --get "http.$GITHUB_SERVER_URL/.extraheader")
-          if git -c "http.$GITHUB_SERVER_URL/.extraheader=$auth" ls-remote --exit-code --heads origin "${UNIVERSITY}-monitor-state"; then
-            git -c "http.$GITHUB_SERVER_URL/.extraheader=$auth" fetch origin "${UNIVERSITY}-monitor-state"
+          auth=$(git -C "$GITHUB_WORKSPACE" config --get "http.$GITHUB_SERVER_URL/.extraheader" || true)
+          git_auth=()
+          if [ -n "$auth" ]; then git_auth=(-c "http.$GITHUB_SERVER_URL/.extraheader=$auth"); fi
+          if git "${git_auth[@]}" ls-remote --exit-code --heads origin "${UNIVERSITY}-monitor-state"; then
+            git "${git_auth[@]}" fetch origin "${UNIVERSITY}-monitor-state"
             git checkout --detach FETCH_HEAD
           else
             status=$?
@@ -127,7 +129,7 @@ jobs:
           git add state.json
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Record $UNIVERSITY check state"
-          git -c "http.$GITHUB_SERVER_URL/.extraheader=$auth" push origin "HEAD:refs/heads/${UNIVERSITY}-monitor-state"
+          git "${git_auth[@]}" push origin "HEAD:refs/heads/${UNIVERSITY}-monitor-state"
       - name: Flag incomplete monitoring
         if: steps.monitor.outcome == 'failure'
         run: |

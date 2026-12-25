@@ -1,15 +1,115 @@
 [
   {
-    "path": "/vtu/2022/s3/cse/2026-dec-2027-jan-regular",
-    "branch": "cse",
-    "semester": 3,
-    "label": "2022 · Dec 2026 / Jan 2027"
+    "path": "/vtu/2022/s1/aiml/2026-dec-2027-jan-arrear",
+    "branch": "aiml",
+    "branchLabel": "AIML",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
   },
   {
-    "path": "/vtu/2022/s3/ise/2026-dec-2027-jan-regular",
+    "path": "/vtu/2022/s1/cse-ds/2026-dec-2027-jan-arrear",
+    "branch": "cse-ds",
+    "branchLabel": "CSE-DS",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s1/cse/2026-dec-2027-jan-arrear",
+    "branch": "cse",
+    "branchLabel": "CSE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s1/cv/2026-dec-2027-jan-arrear",
+    "branch": "cv",
+    "branchLabel": "CV",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s1/ece/2026-dec-2027-jan-arrear",
+    "branch": "ece",
+    "branchLabel": "ECE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s1/eee/2026-dec-2027-jan-arrear",
+    "branch": "eee",
+    "branchLabel": "EEE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s1/ise/2026-dec-2027-jan-arrear",
     "branch": "ise",
-    "semester": 3,
-    "label": "2022 · Dec 2026 / Jan 2027"
+    "branchLabel": "ISE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s1/me/2026-dec-2027-jan-arrear",
+    "branch": "me",
+    "branchLabel": "ME",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/aiml/2026-dec-2027-jan-arrear",
+    "branch": "aiml",
+    "branchLabel": "AIML",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/cse-ds/2026-dec-2027-jan-arrear",
+    "branch": "cse-ds",
+    "branchLabel": "CSE-DS",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/cse/2026-dec-2027-jan-arrear",
+    "branch": "cse",
+    "branchLabel": "CSE",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/cv/2026-dec-2027-jan-arrear",
+    "branch": "cv",
+    "branchLabel": "CV",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/ece/2026-dec-2027-jan-arrear",
+    "branch": "ece",
+    "branchLabel": "ECE",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/eee/2026-dec-2027-jan-arrear",
+    "branch": "eee",
+    "branchLabel": "EEE",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/ise/2026-dec-2027-jan-arrear",
+    "branch": "ise",
+    "branchLabel": "ISE",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2022/s2/me/2026-dec-2027-jan-arrear",
+    "branch": "me",
+    "branchLabel": "ME",
+    "semester": 2,
+    "label": "December 2026 / January 2027"
   },
   {
     "path": "/vtu/2022/s3/aiml/2026-dec-2027-jan-regular",
@@ -20,6 +120,18 @@
   {
     "path": "/vtu/2022/s3/cse-ds/2026-dec-2027-jan-regular",
     "branch": "cse-ds",
+    "semester": 3,
+    "label": "2022 · Dec 2026 / Jan 2027"
+  },
+  {
+    "path": "/vtu/2022/s3/cse/2026-dec-2027-jan-regular",
+    "branch": "cse",
+    "semester": 3,
+    "label": "2022 · Dec 2026 / Jan 2027"
+  },
+  {
+    "path": "/vtu/2022/s3/cv/2026-dec-2027-jan-regular",
+    "branch": "cv",
     "semester": 3,
     "label": "2022 · Dec 2026 / Jan 2027"
   },
@@ -36,8 +148,8 @@
     "label": "2022 · Dec 2026 / Jan 2027"
   },
   {
-    "path": "/vtu/2022/s3/cv/2026-dec-2027-jan-regular",
-    "branch": "cv",
+    "path": "/vtu/2022/s3/ise/2026-dec-2027-jan-regular",
+    "branch": "ise",
     "semester": 3,
     "label": "2022 · Dec 2026 / Jan 2027"
   },
@@ -48,18 +160,6 @@
     "label": "2022 · Dec 2026 / Jan 2027"
   },
   {
-    "path": "/vtu/2022/s4/cse/2026-dec-2027-jan-arrear",
-    "branch": "cse",
-    "semester": 4,
-    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
-  },
-  {
-    "path": "/vtu/2022/s4/ise/2026-dec-2027-jan-arrear",
-    "branch": "ise",
-    "semester": 4,
-    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
-  },
-  {
     "path": "/vtu/2022/s4/aiml/2026-dec-2027-jan-arrear",
     "branch": "aiml",
     "semester": 4,
@@ -68,6 +168,18 @@
   {
     "path": "/vtu/2022/s4/cse-ds/2026-dec-2027-jan-arrear",
     "branch": "cse-ds",
+    "semester": 4,
+    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
+  },
+  {
+    "path": "/vtu/2022/s4/cse/2026-dec-2027-jan-arrear",
+    "branch": "cse",
+    "semester": 4,
+    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
+  },
+  {
+    "path": "/vtu/2022/s4/cv/2026-dec-2027-jan-arrear",
+    "branch": "cv",
     "semester": 4,
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
@@ -84,8 +196,8 @@
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
   {
-    "path": "/vtu/2022/s4/cv/2026-dec-2027-jan-arrear",
-    "branch": "cv",
+    "path": "/vtu/2022/s4/ise/2026-dec-2027-jan-arrear",
+    "branch": "ise",
     "semester": 4,
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
@@ -96,18 +208,6 @@
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
   {
-    "path": "/vtu/2022/s5/cse/2026-dec-2027-jan-regular",
-    "branch": "cse",
-    "semester": 5,
-    "label": "2022 · Dec 2026 / Jan 2027"
-  },
-  {
-    "path": "/vtu/2022/s5/ise/2026-dec-2027-jan-regular",
-    "branch": "ise",
-    "semester": 5,
-    "label": "2022 · Dec 2026 / Jan 2027"
-  },
-  {
     "path": "/vtu/2022/s5/aiml/2026-dec-2027-jan-regular",
     "branch": "aiml",
     "semester": 5,
@@ -116,6 +216,18 @@
   {
     "path": "/vtu/2022/s5/cse-ds/2026-dec-2027-jan-regular",
     "branch": "cse-ds",
+    "semester": 5,
+    "label": "2022 · Dec 2026 / Jan 2027"
+  },
+  {
+    "path": "/vtu/2022/s5/cse/2026-dec-2027-jan-regular",
+    "branch": "cse",
+    "semester": 5,
+    "label": "2022 · Dec 2026 / Jan 2027"
+  },
+  {
+    "path": "/vtu/2022/s5/cv/2026-dec-2027-jan-regular",
+    "branch": "cv",
     "semester": 5,
     "label": "2022 · Dec 2026 / Jan 2027"
   },
@@ -132,8 +244,8 @@
     "label": "2022 · Dec 2026 / Jan 2027"
   },
   {
-    "path": "/vtu/2022/s5/cv/2026-dec-2027-jan-regular",
-    "branch": "cv",
+    "path": "/vtu/2022/s5/ise/2026-dec-2027-jan-regular",
+    "branch": "ise",
     "semester": 5,
     "label": "2022 · Dec 2026 / Jan 2027"
   },
@@ -144,18 +256,6 @@
     "label": "2022 · Dec 2026 / Jan 2027"
   },
   {
-    "path": "/vtu/2022/s6/cse/2026-dec-2027-jan-arrear",
-    "branch": "cse",
-    "semester": 6,
-    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
-  },
-  {
-    "path": "/vtu/2022/s6/ise/2026-dec-2027-jan-arrear",
-    "branch": "ise",
-    "semester": 6,
-    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
-  },
-  {
     "path": "/vtu/2022/s6/aiml/2026-dec-2027-jan-arrear",
     "branch": "aiml",
     "semester": 6,
@@ -164,6 +264,18 @@
   {
     "path": "/vtu/2022/s6/cse-ds/2026-dec-2027-jan-arrear",
     "branch": "cse-ds",
+    "semester": 6,
+    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
+  },
+  {
+    "path": "/vtu/2022/s6/cse/2026-dec-2027-jan-arrear",
+    "branch": "cse",
+    "semester": 6,
+    "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
+  },
+  {
+    "path": "/vtu/2022/s6/cv/2026-dec-2027-jan-arrear",
+    "branch": "cv",
     "semester": 6,
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
@@ -180,8 +292,8 @@
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
   {
-    "path": "/vtu/2022/s6/cv/2026-dec-2027-jan-arrear",
-    "branch": "cv",
+    "path": "/vtu/2022/s6/ise/2026-dec-2027-jan-arrear",
+    "branch": "ise",
     "semester": 6,
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
@@ -192,32 +304,20 @@
     "label": "2022 · Dec 2026 / Jan 2027 · Backlogs"
   },
   {
-    "path": "/vtu/2022/s7/cse/2026-dec-2027-jan-regular",
-    "branch": "cse",
-    "semester": 7,
-    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
-  },
-  {
-    "path": "/vtu/2022/s7/ece/2026-dec-2027-jan-regular",
-    "branch": "ece",
-    "semester": 7,
-    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
-  },
-  {
-    "path": "/vtu/2022/s7/ise/2026-dec-2027-jan-regular",
-    "branch": "ise",
-    "semester": 7,
-    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
-  },
-  {
     "path": "/vtu/2022/s7/aiml/2026-dec-2027-jan-regular",
     "branch": "aiml",
     "semester": 7,
     "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
   },
   {
-    "path": "/vtu/2022/s7/eee/2026-dec-2027-jan-regular",
-    "branch": "eee",
+    "path": "/vtu/2022/s7/cse-ds/2026-dec-2027-jan-regular",
+    "branch": "cse-ds",
+    "semester": 7,
+    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/cse/2026-dec-2027-jan-regular",
+    "branch": "cse",
     "semester": 7,
     "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
   },
@@ -228,15 +328,83 @@
     "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
   },
   {
+    "path": "/vtu/2022/s7/ece/2026-dec-2027-jan-regular",
+    "branch": "ece",
+    "semester": 7,
+    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/eee/2026-dec-2027-jan-regular",
+    "branch": "eee",
+    "semester": 7,
+    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
+  },
+  {
+    "path": "/vtu/2022/s7/ise/2026-dec-2027-jan-regular",
+    "branch": "ise",
+    "semester": 7,
+    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
+  },
+  {
     "path": "/vtu/2022/s7/me/2026-dec-2027-jan-regular",
     "branch": "me",
     "semester": 7,
     "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
   },
   {
-    "path": "/vtu/2022/s7/cse-ds/2026-dec-2027-jan-regular",
+    "path": "/vtu/2025/s1/aiml/2026-dec-2027-jan-regular",
+    "branch": "aiml",
+    "branchLabel": "AIML",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/cse-ds/2026-dec-2027-jan-regular",
     "branch": "cse-ds",
-    "semester": 7,
-    "label": "2022 · Dec 2026 / Jan 2027 · Scheme A"
+    "branchLabel": "CSE-DS",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/cse/2026-dec-2027-jan-regular",
+    "branch": "cse",
+    "branchLabel": "CSE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/cv/2026-dec-2027-jan-regular",
+    "branch": "cv",
+    "branchLabel": "CV",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/ece/2026-dec-2027-jan-regular",
+    "branch": "ece",
+    "branchLabel": "ECE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/eee/2026-dec-2027-jan-regular",
+    "branch": "eee",
+    "branchLabel": "EEE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/ise/2026-dec-2027-jan-regular",
+    "branch": "ise",
+    "branchLabel": "ISE",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
+  },
+  {
+    "path": "/vtu/2025/s1/me/2026-dec-2027-jan-regular",
+    "branch": "me",
+    "branchLabel": "ME",
+    "semester": 1,
+    "label": "December 2026 / January 2027"
   }
 ]

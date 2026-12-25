@@ -102,9 +102,9 @@ for (const {id} of PICKER_UNIVERSITIES) {
     const current = vtuPickerContext(metadata,{});
     assert.equal(current.mode,'regular');
     assert.deepEqual(current.displaySemesters,[1,2,3,4,5,6,7,8]);
-    assert.deepEqual(current.semesters,[3,5,7]);
+    assert.deepEqual(current.semesters,[1,3,5,7]);
     assert.equal(current.examTypes.find(option=>option.value==='arrear').disabled,false);
-    assert.deepEqual(vtuPickerContext(metadata,{mode:'arrear'}).semesters,[4,6]);
+    assert.deepEqual(vtuPickerContext(metadata,{mode:'arrear'}).semesters,[1,2,4,6]);
     const fixture = {cycles:[{id:'fixture',modes:{regular:[7],arrear:[4,6]}}]};
     assert.deepEqual(vtuPickerContext(fixture,{mode:'arrear'}).semesters,[4,6]);
     const regularOnly = {cycles:[{id:'fixture',modes:{regular:[7]}}]};
