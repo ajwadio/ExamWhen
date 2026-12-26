@@ -7,6 +7,7 @@ import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
 import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
 import {isMobileOrWebView, pdfFilename} from './print-pdf.mjs';
+import {posterDateSpan, posterDensity, posterTitleTier, buildQrPath} from './poster-utils.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
@@ -275,4 +276,15 @@ assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15',platform:'MacIntel',maxTouchPoints:5}), true);
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (X11; Linux x86_64)',userAgentData:{mobile:true}}), true);
 assert.equal(pdfFilename('KTU S1 IT · Dec 2026 Exam Timetable'), 'ktu-s1-it-dec-2026-exam-timetable.pdf');
+assert.equal(posterDateSpan([{date:'2026-12-17'},{date:'2027-01-05'}]), 'DEC 2026 \u2013 JAN 2027');
+assert.equal(posterDateSpan([{date:'2026-12-17'},{date:'2026-12-29'}]), 'DEC 2026');
+assert.equal(posterDateSpan([], 'December 2026'), 'DECEMBER 2026');
+assert.equal(posterDensity(5), 'relaxed');
+assert.equal(posterDensity(7), 'medium');
+assert.equal(posterDensity(10), 'compact');
+assert.equal(posterDensity(14), 'dense');
+assert.equal(posterTitleTier('Information Technology (IT)'), 'normal');
+assert.equal(posterTitleTier('Computer Science and Engineering (CSE)'), 'long');
+assert.equal(posterTitleTier('Computer Science and Engineering (Artificial Intelligence and Machine Learning) (ML)'), 'xlong');
+assert.deepEqual(buildQrPath({getModuleCount:()=>2,isDark:(r,c)=>r===0||c===1}), {size:2,d:'M0 0h2v1h-2zM1 1h1v1h-1z'});
 console.log('Verified generated fallback schedules, picker data, IST midnight, metadata and mocked issue reporting.');

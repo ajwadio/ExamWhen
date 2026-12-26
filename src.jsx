@@ -18,6 +18,8 @@ import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
 import {pickerUrl, timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, scheduleCompletion, formatExamDate, usesRegisteredPapers, isSlotBased, slotBasedNotice, choiceCaveats, activeNoticeCount, timetableIdentity, verifiedOn} from './timetable-data.mjs';
 import {isMobileOrWebView, pdfFilename, downloadTimetablePdf} from './print-pdf.mjs';
+import {generateQrSvgData} from './poster-utils.mjs';
+import PrintPoster from './poster.jsx';
 import './timetable.css';
 import './style.css';
 
@@ -299,6 +301,7 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
   const [expanded,setExpanded] = useState(false);
   const [shareFallback,setShareFallback] = useState('');
   const [exportingPdf,setExportingPdf] = useState(false);
+  const [qrData,setQrData] = useState(null);
   const now = useClock(60000);
   const showToast = useToast();
   const pageRef = useRef(null);
@@ -386,7 +389,15 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
 
   async function handlePrint() {
     if (exportingPdf) return;
+    const canonical = document.querySelector('link[rel="canonical"]')?.href ||
+      'https://examwhen.info' + (location.pathname.endsWith('/') ? location.pathname : location.pathname + '/');
     if (typeof window.print === 'function' && !isMobileOrWebView()) {
+      if (!qrData) {
+        try {
+          setQrData(await generateQrSvgData(canonical));
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        } catch {}
+      }
       window.print();
       return;
     }
@@ -482,6 +493,7 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
           icon={<Icon icon="externalLink"/>}/>
       </HStack>}
     </VStack>
+    <PrintPoster data={data} exams={exams} identity={identity} qrData={qrData}/>
   </>;
 }
 
