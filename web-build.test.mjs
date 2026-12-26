@@ -6,8 +6,9 @@ import {dateKey, examDateTime, nextExam, allTimetableRows, scheduleCompletion, f
 import {vtuPickerContext} from './vtu-picker.mjs';
 import {reportUrl, reportContext, sendReport} from './report.mjs';
 import {buildTarget, siteOrigin} from './scripts/site-origin.mjs';
-import {isMobileOrWebView, pdfFilename} from './print-pdf.mjs';
+import {isMobileOrWebView, isRestrictedWebView, pdfFilename} from './print-pdf.mjs';
 import {posterDateSpan, posterDensity, posterTitleTier, buildQrPath} from './poster-utils.mjs';
+import {createSinglePageA4Pdf} from './poster-canvas.mjs';
 
 const file = name => fs.readFileSync('dist/' + name, 'utf8');
 const json = name => JSON.parse(file(name));
@@ -273,8 +274,22 @@ assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS 
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131.0.0.0 Mobile Safari/537.36'}), true);
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Version/4.0 Chrome/131.0.0.0 Safari/537.36'}), true);
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Instagram 350.0.0'}), true);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/345.0.0 Mobile/15E148 Safari/604.1'}), true);
+assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'}), true);
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15',platform:'MacIntel',maxTouchPoints:5}), true);
 assert.equal(isMobileOrWebView({userAgent:'Mozilla/5.0 (X11; Linux x86_64)',userAgentData:{mobile:true}}), true);
+assert.equal(isRestrictedWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'}), false);
+assert.equal(isRestrictedWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/345.0.0 Mobile/15E148 Safari/604.1'}), true);
+assert.equal(isRestrictedWebView({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'}), true);
+assert.equal(isRestrictedWebView({userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131.0.0.0 Mobile Safari/537.36'}), false);
+assert.equal(isRestrictedWebView({userAgent:'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Version/4.0 Chrome/131.0.0.0 Safari/537.36'}), true);
+const testPdf = createSinglePageA4Pdf(new Uint8Array([0xff,0xd8,0xff,0xd9]), 10, 14);
+assert.equal(testPdf.type, 'application/pdf');
+const testPdfText = await testPdf.text();
+assert.match(testPdfText, /^%PDF-1\.4\n/);
+assert.match(testPdfText, /\/MediaBox \[0 0 595\.28 841\.89\]/);
+assert.match(testPdfText, /\/Filter \/DCTDecode/);
+assert.match(testPdfText, /%%EOF\n$/);
 assert.equal(pdfFilename('KTU S1 IT · Dec 2026 Exam Timetable'), 'ktu-s1-it-dec-2026-exam-timetable.pdf');
 assert.equal(posterDateSpan([{date:'2026-12-17'},{date:'2027-01-05'}]), 'DEC 2026 \u2013 JAN 2027');
 assert.equal(posterDateSpan([{date:'2026-12-17'},{date:'2026-12-29'}]), 'DEC 2026');

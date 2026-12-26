@@ -296,5 +296,10 @@ body{
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:120ms}
 }
-@media print{.theme-toggle,.enhancement-status,.published nav,.published .published-note,.published .source-footer,.published .source-details{display:none!important}.published{padding:0;color:black}.published>:first-child{padding-inline-end:0}.published tr{break-inside:avoid}}
-@media print{body{display:block;min-block-size:0}.site-header,.site-footer{display:none!important}}
+@media print{
+  body:not(:has(.print-poster)){display:block;min-block-size:0}
+  body:not(:has(.print-poster)) .published{padding:0;color:black}
+  body:not(:has(.print-poster)) .published>:first-child{padding-inline-end:0}
+  body:not(:has(.print-poster)) .published tr{break-inside:avoid}
+  .theme-toggle,.enhancement-status,.published nav,.published .published-note,.published .source-footer,.published .source-details,.site-header,.site-footer{display:none!important}
+}

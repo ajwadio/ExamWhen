@@ -4,6 +4,7 @@ import {Theme} from '@astryxdesign/core/theme';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Button} from '@astryxdesign/core/Button';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {Icon} from '@astryxdesign/core/Icon';
 import {IconButton} from '@astryxdesign/core/IconButton';
 import {ToastViewport, useToast} from '@astryxdesign/core/Toast';
@@ -17,8 +18,8 @@ import {useThemeChoice} from './app-theme.js';
 import PickerBreadcrumbs from './picker-breadcrumbs.jsx';
 import {pickerUrl, timetableBreadcrumbs, timetableScope} from './selection.mjs';
 import {resolveExams, examStart, examEnd, examDateTime, dateKey, calendarDays, officialDate, nextExam, examDaysAway, scheduleCompletion, formatExamDate, usesRegisteredPapers, isSlotBased, slotBasedNotice, choiceCaveats, activeNoticeCount, timetableIdentity, verifiedOn} from './timetable-data.mjs';
-import {isMobileOrWebView, pdfFilename, downloadTimetablePdf} from './print-pdf.mjs';
-import {generateQrSvgData} from './poster-utils.mjs';
+import {isMobileOrWebView, isRestrictedWebView, posterBaseName, triggerBlobDownload} from './print-pdf.mjs';
+import {buildPosterModel, generateQrSvgData} from './poster-utils.mjs';
 import PrintPoster from './poster.jsx';
 import './timetable.css';
 import './style.css';
@@ -302,6 +303,8 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
   const [shareFallback,setShareFallback] = useState('');
   const [exportingPdf,setExportingPdf] = useState(false);
   const [qrData,setQrData] = useState(null);
+  const [posterAsset,setPosterAsset] = useState(null);
+  const posterAssetRef = useRef(null);
   const now = useClock(60000);
   const showToast = useToast();
   const pageRef = useRef(null);
@@ -387,6 +390,26 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
     }
   }
 
+  useEffect(()=>()=>{posterAssetRef.current?.dispose();},[]);
+
+  function closePoster() {
+    posterAssetRef.current?.dispose();
+    posterAssetRef.current = null;
+    setPosterAsset(null);
+  }
+
+  async function shareOrDownload(file, url, filename) {
+    if (navigator.canShare?.({files:[file]})) {
+      try {
+        await navigator.share({files:[file], title:identity.title});
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+    triggerBlobDownload(url, filename);
+  }
+
   async function handlePrint() {
     if (exportingPdf) return;
     const canonical = document.querySelector('link[rel="canonical"]')?.href ||
@@ -401,14 +424,27 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
       window.print();
       return;
     }
-    const target = pageRef.current || document.querySelector('main.page');
-    if (!target) {
-      showToast({body:'Could not find timetable content to export.'});
-      return;
-    }
     setExportingPdf(true);
     try {
-      await downloadTimetablePdf(target, pdfFilename(`${identity.universityLabel} ${data.branch.label} ${data.cycle.label} exam timetable`));
+      const {exportPosterBundle} = await import('./poster-canvas.mjs');
+      const model = buildPosterModel(data, exams, identity);
+      const baseName = posterBaseName(`${identity.universityLabel} ${data.branch.label} ${data.cycle.label} exam timetable`);
+      const asset = await exportPosterBundle(model, canonical, baseName);
+      if (!isRestrictedWebView() && navigator.canShare?.({files:[asset.pdfFile]})) {
+        try {
+          await navigator.share({files:[asset.pdfFile], title:identity.title});
+          asset.dispose();
+          return;
+        } catch (error) {
+          if (error?.name === 'AbortError') {
+            asset.dispose();
+            return;
+          }
+        }
+      }
+      posterAssetRef.current?.dispose();
+      posterAssetRef.current = asset;
+      setPosterAsset(asset);
     } catch {
       showToast({body:'Could not generate PDF. Please try again.'});
     } finally {
@@ -422,7 +458,6 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
       label="Share timetable" tooltip="Share timetable" onClick={shareTimetable}
       icon={<Icon icon="upload" color="secondary"/>}/>,shareSlot)}
     <VStack as="main" ref={pageRef} className="page" gap={8}>
-      <Text as="p" className="print-title">{identity.universityLabel} BTECH {data.branch.label} Sem. Exam TimeTable</Text>
       <VStack as="section" className="screen-intro" gap={3}>
         <PickerBreadcrumbs items={timetableBreadcrumbs(data,hasBranchPicker)}/>
         <Heading level={1} className="page-title">{data.branch.name}</Heading>
@@ -494,6 +529,18 @@ function TimetableContent({data,registered,hasBranchPicker,archived}) {
       </HStack>}
     </VStack>
     <PrintPoster data={data} exams={exams} identity={identity} qrData={qrData}/>
+    <Dialog isOpen={Boolean(posterAsset)} onOpenChange={open => {if (!open) closePoster();}} width={420} maxHeight="90dvh" purpose="info">
+      <DialogHeader title="Poster ready" subtitle="Save or share your A4 timetable" onOpenChange={open => {if (!open) closePoster();}}/>
+      {posterAsset && <VStack gap={4} className="poster-dialog-body">
+        <img className="poster-preview" src={posterAsset.previewUrl} alt="Exam timetable poster preview"/>
+        <VStack gap={2}>
+          <Button variant="primary" width="100%" label="Share / Save PDF"
+            onClick={()=>shareOrDownload(posterAsset.pdfFile, posterAsset.pdfUrl, posterAsset.pdfName)}/>
+          <Button variant="secondary" width="100%" label="Save Poster Image (PNG)"
+            onClick={()=>shareOrDownload(posterAsset.pngFile, posterAsset.pngUrl, posterAsset.pngName)}/>
+        </VStack>
+      </VStack>}
+    </Dialog>
   </>;
 }
 
